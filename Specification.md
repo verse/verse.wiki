@@ -25,4 +25,4 @@ Following sections contains specification of commands:
 * [[Node Commands|Specification-of-Node-Commands]]
 * [[Tag Group Commands|Specification-of-Tag-Group-Commands]]
  * [[Tag Commands|Specification-of-Tag-Commands]]
-* [[Layer Commands|Specification/Layer_Commands]]
+* [[Layer Commands|Specification-of-Layer-Commands]]
