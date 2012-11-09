@@ -1,0 +1,5 @@
+# Transport Layer #
+
+TCP protocol is proposed only for user authentication and negotiatiation of port for datagram communication. The main reason is the state of implementation of DTLS in OpenSSL library. TCP connection could be potentionaly used for some other things, but this is not included in this proposal.
+
+If TCP protocol was used for sharing of data, then reliability would be automatically guaranteed at the cost of high latencies during packet loss. High latencies of TCP are caused by TCP design because it has to guarantee delivery of data in right order. This feature is not required in the Verse protocol, but low latency is required and datagram protocols serve well for this purpose. Theoretically any datagram protocol can be used in the transport layer. The UDP protocol is considered in the design, because it is simple and widely used on all platforms and network devices.
