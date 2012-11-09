@@ -1,7 +1,5 @@
 # Node Functions
 
-[[PageOutline]]
-
 Node commands are used to create and destroy nodes. These functions are used for sending and receiving data stored in nodes.
 
 ## Basic Node Functions
