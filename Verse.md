@@ -1,7 +1,7 @@
 ## Verse API ##
- * [[[C_API | C/C++ API]]]
- * [[[Python_API | Python API]]]
- * [[[JavaScript API | JavaScript API]]
+ * [[C_API | C/C++ API]]
+ * [[Python_API | Python API]]
+ * [[JavaScript API | JavaScript API]]
 
 ## Specification ##
- * [[[Specification | Protocol specification]]]
+ * [[Specification | Protocol specification]]
