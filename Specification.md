@@ -8,21 +8,21 @@ The Verse protocol uses client-server architecture. The server holds data and di
 
 The specification of Verse protocol is split into several parts:
 
-* [[Data Types|Specification/Data_Types]]
-* [[Transport Layer|Specification/Transport_Layer]]
-* [[Security|Specification/Security]]
-* [[Structure of Packet and Message|Specification/Structure_of_Packet_and_Message]]
-* [[User Authentication|Specification/User_Authentication]]
-* [[Negotiation|Specification/Negotiation]]
-* [[Handshake of Datagrame Connection|Specification/Handshake]]
-* [[Teardown of Datagrame Connection|Specification/Teardown]]
-* [[Resend Mechanism|Specification/Resend_Mechanism]]
-* [[Congestion Control|Specification/Congestion_Control]]
-* [[Flow Control|Specification/Flow_Control]]
+* [[Data Types|Specification-of-Data-Types]]
+* [[Transport Layer|Specification-of-Transport-Layer]]
+* [[Security|Specification-of-Security]]
+* [[Structure of Packet and Message|Specification-of-Structure-of-Packet-and-Message]]
+* [[User Authentication|Specification-of-User-Authentication]]
+* [[Negotiation|Specification-of-Negotiation]]
+* [[Handshake of Datagrame Connection|Specification-of-Handshake]]
+* [[Teardown of Datagrame Connection|Specification-of-Teardown]]
+* [[Resend Mechanism|Specification-of-Resend-Mechanism]]
+* [[Congestion Control|Specification-of-Congestion-Control]]
+* [[Flow Control|Specification-of-Flow-Control]]
 
 Following sections contains specification of commands:
 
-* [[Node Commands|Specification/Node_Commands]]
-* [[Tag Group Commands|Specification/Tag_Group_Commands]]
- * [[Tag Commands|Specification/Tag_Commands]]
+* [[Node Commands|Specification-of-Node-Commands]]
+* [[Tag Group Commands|Specification-of-Tag-Group-Commands]]
+ * [[Tag Commands|Specification-of-Tag-Commands]]
 * [[Layer Commands|Specification/Layer_Commands]]
