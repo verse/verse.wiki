@@ -1,18 +1,16 @@
-Verse 2.0 is network protocol for real-time sharing of 3D data. It is successor of old Verse protocol developed at KTH. Keep in mind that Verse 2.0 is still in alpha version.
+## Verse API ##
+* [[C/C++ API|C-API]]
+* [[Python API|Python-API]]
+* [[JavaScript API|JavaScript-API]]
 
-## Features
+## Tutorials ##
+* [[C Verse client|Tutorial-C-Client]]
+* [[Python Verse client|Tutorial-Python-Client]]
 
-Verse protocol has been designed keeping in mind that this protocol will be used only for real-time sharing of 3D data in applications of virtual reality. There is list of essential features:
+## Specification ##
+* [[Specification of Verse protocol|Specification]]
 
-* Client-server architecture
-* Effective semi-reliable data transport
-  * Low latency
-  * UDP connection uses own Flow Control and Congestion Control (TODO)
-  * It uses TLS to secure TCP connection and optionally DTLS to secure UDP connection
-* Strong user authentication
-* Access permissions for shared data
-* Locking of shared data
-* Support for versing (TODO)
-* Generic data mode that could be used for 2D/3D graphics
-* C/C++ API
-* Python API
+## Papers ##
+* Hnidek, J. [Network Protocols for Applications of Shared Virtual Reality](http://wscg.zcu.cz/WSCG2011/!_2011_WSCG-Short_Papers.pdf) Communications proceedings of 19th International Conference on Computer Graphics, Visualization and Computer Vision, ISBN 978-80-86943-82-4. Plzen, 2011, pp. 31-38.
+* Hnidek, J. Introduction of New Verse protocol. International Blender Conference in Amsterdam. Netherlands, 2010
+* Hnidek, J. Integration of Verse protocol to Blender. International Blender Conference in Amsterdam. Netherlands, 2005
