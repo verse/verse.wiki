@@ -66,6 +66,8 @@ if __name__ == '__main__':
 
 Python Verse client will subscribe to node 0 in previous example after full connection with server is established.
 
+## Constants ##
+
 Verse module has simple content. It contains several constants:
 
     CONN_TERM_AUTH_FAILED, CONN_TERM_CLIENT, CONN_TERM_ERROR, CONN_TERM_HOST_DOWN
@@ -75,6 +77,8 @@ Verse module has simple content. It contains several constants:
     VALUE_TYPE_REAL16, VALUE_TYPE_REAL32, VALUE_TYPE_REAL64, VALUE_TYPE_STRING8
     VALUE_TYPE_UINT16, VALUE_TYPE_UINT32, VALUE_TYPE_UINT64, VALUE_TYPE_UINT8, VERSION
 
+## Functions ##
+
 It has only one function _set_debug_level_ and one class Session. Function _set_debug_level_ is used for setting debug level. There is 5 debug levels:
 
  * PRINT_DEBUG_MSG
@@ -83,7 +87,22 @@ It has only one function _set_debug_level_ and one class Session. Function _set_
  * PRINT_NONE
  * PRINT_WARNING
 
-Methods of class Session could be split to several several sections:
+## Errors ##
+
+When something in verse module goes wron, then _verse.VerseError_ error is raised.
+
+## Class Session ##
+
+### Members ###
+
+When client connects to Verse server, then hostname and port of Verse server is stored in two members of class:
+
+ * hostname
+ * service
+
+### Methods ###
+
+There are two types of methods: _send_ methods, _receive_ methods and _callback_update_ method. _Send_ methods are called directly from Verse client. _Receive_ methods should never be called directly from Verse client. _Receive_ methods are callback functions. Default _receive_ methods of Session class do only debug print, when appropriate command is received and _callback_update()_ method is called. _Receive_ methods should be overloaded to do something useful in child class as it is demonstrated in previous example. All methods of Session class could be split to several several "sections":
 
  * [[System methods|Python-API-System]]
  * [[Node methods|Python-API-Nodes]]
