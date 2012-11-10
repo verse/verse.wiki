@@ -21,7 +21,7 @@ while(True):
     time.sleep(1)
 ```
 
-The method _callback_update_ calls all callback objects. Callback function are not registered using special functions. The object _session_ contains predefined callback functions that do only basic debug print. If you want to define your own callback functions, then child class of _verse.session_ has to be created:
+The method _callback_update_ calls all callback functions. Callback function are not registered using special functions like [[C API|C-API]]. The object _session_ contains predefined callback methods which do only basic debug print. If you want to define your own callback functions, then child class of _verse.session_ has to be created:
 
 ```python
 import verse as vrs
@@ -65,3 +65,23 @@ if __name__ == '__main__':
 ```
 
 Python Verse client will subscribe to node 0 in previous example after full connection with server is established.
+
+Verse module has simple content. It contains several constants:
+
+    CONN_TERM_AUTH_FAILED, CONN_TERM_CLIENT, CONN_TERM_ERROR, CONN_TERM_HOST_DOWN, CONN_TERM_HOST_UNKNOWN, CONN_TERM_SERVER, CONN_TERM_SERVER_DOWN, CONN_TERM_TIMEOUT, DEFAULT_PRIORITY, DGRAM_SEC_DTLS, DGRAM_SEC_NONE, PRINT_DEBUG_MSG, PRINT_ERROR, PRINT_INFO, PRINT_NONE, PRINT_WARNING, Session, TIMEOUT, UA_METHOD_NONE, UA_METHOD_PASSWORD, VALUE_TYPE_REAL16, VALUE_TYPE_REAL32, VALUE_TYPE_REAL64, VALUE_TYPE_STRING8, VALUE_TYPE_UINT16, VALUE_TYPE_UINT32, VALUE_TYPE_UINT64, VALUE_TYPE_UINT8, VERSION
+
+It has only one function _set_debug_level_ and one class Session. Function _set_debug_level_ is used for setting debug level. There is 5 debug levels:
+
+ * PRINT_DEBUG_MSG
+ * PRINT_ERROR
+ * PRINT_INFO
+ * PRINT_NONE
+ * PRINT_WARNING
+
+Methods of class Session could be split to several several sections:
+
+ * [[System methods|Python-API-System]]
+ * [[Node methods|Python-API-Nodes]]
+ * [[TagGroup methods|Python-API-TagGroup]]
+ * [[Tag methods|Python-API-Tag]]
+ * [[Layer methods|Python-API-Layer]]
