@@ -1,8 +1,6 @@
 # Python Verse API
 
-Keep in mind that this page is only proposal of new Python API
-
-This Python API allows to communication with verse server using _verse_ module
+This Python API allows to communication with verse server using _verse_ module. Keep in mind that this module is coded in C and it available only for Linux platform now.
 
 ```python
 import verse
