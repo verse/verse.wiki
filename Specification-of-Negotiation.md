@@ -81,11 +81,11 @@ Following feature numbers are defined:
 * *0*: Reserved
  * Value size: _0_ octet (0 bytes)
 * *1*: Flow Control ID (FCID)
- * Default value: _0_
+ * Default value: _1_ (None Control)
  * Value size: _1_ octet (1 byte)
  * Value range: _0_ - _255_
 * *2*: Congestion Control ID (CCID)
- * Default value: _0_
+ * Default value: _1_ (None Control)
  * Value size: _1_ octet (1 byte)
  * Value range: _0_ - _255_
 * *3*: URL of host defined in [RFC 1738](http://tools.ietf.org/html/rfc1738)
@@ -94,10 +94,18 @@ Following feature numbers are defined:
  * Value size: variable (string)
 * *5*: Data Exchange Definition (DED)
  * Value size: variable (string8)
-* *6*: Ack Ratio
- * Default value: _2_
+* *6*: Scale factor of RWIN used in Flow Control
+ * Default value: _1_
  * Value size: _1_
  * Value range: _1_ - _255_
+* *7*: Frames per Seconds 
+ * Default value: 60.0
+ * Value size: _4_ octets (4 bytes)
+ * Value range: _Float min_ - _Float max_
+* *8*: Command Compression
+ * Default value: _1_ (None Compression)
+ * Value size: _1_ octet (1 byte)
+ * Value range: _0_ - _255_
 
 ## Reconcilation Rule ##
 
