@@ -11,13 +11,13 @@ Type of flow control is negotiated between client and server during handshake at
 
 ## Windows Size ##
 
-_Windows Size_ from Verse packet header is used for flow control, but there is only 16 bits reserved for this purpose. Thus, _Window Size_ could be only 2**16 Bytes. It is not enough for high speed network that are used in these days. For these reason Verse server and client could negotiate shifting _FTR_RWIN_SCALE_ of _Window Size_ at datagram connection.
+_Windows Size_ from Verse packet header is used for flow control, but there is only 16 bits reserved for this purpose. Thus, _Window Size_ could be only 2**16 Bytes. It is not enough for high speed network that are used in these days. For these reason Verse server and client could negotiate shifting _RWIN_SCALE_ of _Window Size_ at datagram connection.
 
 > More details about negotiation of flow control type and _Window Size_ shifting could be found in [[Negotiation|Specification-of-Negotiation]] section.
 
 ## Rules ##
 
-Every receiver should set maximal size of each incoming queue. Receiver should send actual amount of free space in incoming queue to sender in every packet (item _Window size_). Sender should not send more unacknowledged data, than received _Window size_ << _FTR_RWIN_SCALE_.
+Every receiver should set maximal size of each incoming queue. Receiver should send actual amount of free space in incoming queue to sender in every packet (item _Window size_). Sender should not send more unacknowledged data, than received _Window size_ << _RWIN_SCALE_.
 
 ## Benefits of Flow Control ##
 * Many clients will not be able to congest server.
