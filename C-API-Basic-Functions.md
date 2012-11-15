@@ -56,6 +56,16 @@ Descriptions of API follows:
 
 This function is used for connecting to the server. *hostaneme* could be hostname or ip address of server. *service* is port number or service name defined in _/etc/services_. This function set up *session_id*, which is unique ID of session. This ID is used in other callback function.
 
+The argument _flags_ could be set to following bits ():
+
+```c
+#define VRS_DGRAM_SEC_NONE      1   /* No security at datagram connection */
+#define VRS_DGRAM_SEC_DTLS      2   /* DTLS at datagram connection */
+#define VRS_TP_UDP              4   /* Transport protocol: UDP*/
+#define VRS_TP_TCP              8   /* Transport protocol: TCP */
+#define VRS_NO_CMD_CMPR         16  /* No command compression */
+```
+
 ```c
  void vrs_register_receive_user_authenticate(void (*func)(const uint8_t session_id,
       const char *username,
@@ -63,7 +73,7 @@ This function is used for connecting to the server. *hostaneme* could be hostnam
       const uint8_t *methods))
 ```
 
-This function is used for registration a callback function, that is called, when user is asked for password. When username has zero length (this callback function is called at the first time), then we are asked only for username and we have to send only username in following function call:
+This function is used for registration a callback function, which is called, when user is asked for password. When username has zero length (this callback function is called at the first time), then client is asked by server only for username and client has to send only username in following function call:
 
 ```c
  int vrs_send_user_authenticate(const uint8_t session_id,
