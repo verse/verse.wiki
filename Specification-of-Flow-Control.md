@@ -19,7 +19,7 @@ _Windows Size_ from Verse packet header is used for flow control, but there is o
 
 Every receiver should set maximal size of each incoming queue. Receiver should send actual amount of free space in incoming queue to sender in every packet (item _Window size_). Sender should not send more unacknowledged data, than received _Window Size_ << _RWIN_SCALE_.
 
-When receiver receives packet with more data, than it is possible to store in incoming queue, then it should drop this packet. When there is no free space in incoming queue, then receiver should send _Window Size_ equal to zero. If sender receive packet with _Window Size_ == 0, then it doesn't mean that sender should not send any packet to receiver. Sender has to send at least empty keep alive packets. Thus it is possible to recovery from situation, when receiver has full incoming queue.
+When receiver receives packet with more data, than it is possible to store in incoming queue, then it should drop this packet. When there is no free space in incoming queue, then receiver should send _Window Size_ equal to zero. If sender receive packet with _Window Size_ == 0, then it doesn't mean that sender should not send any packet to receiver. Sender has to send at least empty keep alive packets. Thus it is possible to recovery from situation, when receiver has full incoming queue. When incoming queue became not full, then sender will be informed about it in response on keep alive packet.
 
 ## Benefits of Flow Control ##
 * Many clients will not be able to congest server.
