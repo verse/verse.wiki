@@ -59,11 +59,11 @@ This function is used for connecting to the server. *hostaneme* could be hostnam
 The argument _flags_ could be set to following bits ():
 
 ```c
-#define VRS_DGRAM_SEC_NONE      1   /* No security at datagram connection */
-#define VRS_DGRAM_SEC_DTLS      2   /* DTLS at datagram connection */
-#define VRS_TP_UDP              4   /* Transport protocol: UDP*/
-#define VRS_TP_TCP              8   /* Transport protocol: TCP */
-#define VRS_NO_CMD_CMPR         16  /* No command compression */
+ #define VRS_DGRAM_SEC_NONE      1   /* No security at datagram connection */
+ #define VRS_DGRAM_SEC_DTLS      2   /* DTLS at datagram connection */
+ #define VRS_TP_UDP              4   /* Transport protocol: UDP*/
+ #define VRS_TP_TCP              8   /* Transport protocol: TCP */
+ #define VRS_NO_CMD_CMPR         16  /* No command compression */
 ```
 
 ```c
@@ -105,10 +105,22 @@ This function is called from main thread to terminate connection.
 
 ```c
  void vrs_register_receive_connect_terminate(void (*cb_connect_terminate)(const uint8_t session_id,
-       const uint8_t error_num));
+       const uint8_t error_code));
 ```
 
-This function is used for registering *cb_connect_terminate()* callback function. *cb_connect_terminate()* is executed, when teardown between client and server is finished or, when connection to the server is lost, or handshake was not finished for some reason.
+This function is used for registering *cb_connect_terminate()* callback function. *cb_connect_terminate()* is executed, when teardown between client and server is finished or, when connection to the server is lost, or handshake was not finished for some reason. This reason is stored in _error_code_ and it could have following values:
+
+```c
+ #define VRS_CONN_TERM_RESERVED      0 /* Reserved code */
+ #define VRS_CONN_TERM_HOST_UNKNOWN  1 /* Host could not be found */
+ #define VRS_CONN_TERM_HOST_DOWN     2 /* Host is not accessible */
+ #define VRS_CONN_TERM_SERVER_DOWN   3 /* Server isn't running */
+ #define VRS_CONN_TERM_AUTH_FAILED   4 /* Bad username or password */
+ #define VRS_CONN_TERM_TIMEOUT       5 /* Connection timed out */
+ #define VRS_CONN_TERM_ERROR         6 /* Connection was broken */
+ #define VRS_CONN_TERM_CLIENT        7 /* Connection terminated by client */
+ #define VRS_CONN_TERM_SERVER        8 /* Connection terminated by server */
+```
 
 ```c
  int vrs_callback_update(uint8_t session_id);
