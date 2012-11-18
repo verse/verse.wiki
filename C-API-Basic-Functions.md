@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This section describes basic function that are intended for connection to verse server and user authentication. When you want to use verse library in your code, then you have to include apropriate header file:
+This section describes basic function that are intended for connection to verse server and user authentication. When you want to use verse library in your code, then you have to include appropriate header file:
 
 ```c
 #include <verse.h>
@@ -54,7 +54,7 @@ Descriptions of API follows:
       uint8_t *session_id);
 ```
 
-This function is used for connecting to the server. *hostaneme* could be hostname or ip address of server. *service* is port number or service name defined in _/etc/services_. This function set up *session_id*, which is unique ID of session. This ID is used in other callback function.
+This function is used for connecting to the server. *hostaneme* could be hostname or IP address of server. *service* is port number or service name defined in _/etc/services_. This function set up *session_id*, which is unique ID of session. This ID is used in other callback function.
 
 The argument _flags_ could be set to following bits ():
 
@@ -139,3 +139,10 @@ Some functions called from main thread can return some int variable with error n
 		const uint8_t prio,
 		const float fps)
 ```
+
+> _Note: Following functions are only proposals._
+>
+> Client should be able to set maximal size of outgoing queue and it should be able to get information about current maximal size of outgoing queue and free space in outgoing queue.
+> It is important, when client want to 'upload' big data to Verse server. Client should not send everything in one step (put everything to outgoing queue). Proposed default size of outgoing queue is 1MB.
+>
+> Client should be able to control maximal size of incoming queue due to [[Flow Control|Specification-of-Flow-Control]].
