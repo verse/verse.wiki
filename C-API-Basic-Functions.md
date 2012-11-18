@@ -135,9 +135,9 @@ This function is called from main application thread. When this function is call
 Some functions called from main thread can return some int variable with error number. This function could be used to get the string of the error. (Not fully implemented yet)
 
 ```c
- int verse_send_fps(const uint8_t session_id,
+ int vrs_send_fps(const uint8_t session_id,
 		const uint8_t prio,
-		const float fps)
+		const float fps);
 ```
 
 > _Note: Following functions are only proposals._
@@ -146,3 +146,30 @@ Some functions called from main thread can return some int variable with error n
 > It is important, when client want to 'upload' big data to Verse server. Client should not send everything in one step (put everything to outgoing queue). Proposed default size of outgoing queue is 1MB.
 >
 > Client should be able to control maximal size of incoming queue due to [[Flow Control|Specification-of-Flow-Control]].
+
+```c
+ int32_t vrs_get(const uint8_t session_id,
+    const uint8_t flag);
+```
+
+Previous function could set some parameters of session. The _flag_ could have following values:
+
+```c
+#define VRS_SESSION_IN_QUEUE_MAXSIZE    1
+#define VRS_SESSION_IN_QUEUE_FREE_SIZE  2
+#define VRS_SESSION_OUT_QUEUE_MAXSIZE   3
+#define VRS_SESSION_OUT_QUEUE_FREE_SIZE 4
+```
+
+```c
+ int32_t vrs_set(const uint8_t session_id,
+    const uint8_t flag,
+    const uint32_t value);
+```
+
+Previous function could be used for setting some parameters of session. The _flag_ could have following values:
+
+```c
+#define VRS_SESSION_IN_QUEUE_MAXSIZE    1
+#define VRS_SESSION_OUT_QUEUE_MAXSIZE   3
+```
