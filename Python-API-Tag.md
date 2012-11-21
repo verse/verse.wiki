@@ -4,17 +4,17 @@
 def send_tag_create(self, )
 ```
 ```python
-def receive_tag_create(self, )
+def _receive_tag_create(self, )
 ```
 ```python
 def send_tag_destroy(self, )
 ```
 ```python
-def receive_tag_destroy(self, )
+def _receive_tag_destroy(self, )
 ```
 ```python
 def send_tag_set_value(self, )
 ```
 ```python
-def receive_tag_set_value(self, )
+def _receive_tag_set_value(self, )
 ```

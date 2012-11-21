@@ -7,13 +7,13 @@ def send_user_authenticate(self, username, methods)
 ```
 
 ```python
-def receive_user_authenticate(self, username, methods)
+def _receive_user_authenticate(self, username, methods)
 ```
 
 ### Connect Accept ###
 
 ```python
-def receive_connect_accept(self, user_id, avatar_id)
+def _receive_connect_accept(self, user_id, avatar_id)
 ```
 
 ### Connect Terminate ###
@@ -23,7 +23,7 @@ def send_connect_terminate(self, error)
 ```
 
 ```python
-def receive_connect_terminate(self, error)
+def _receive_connect_terminate(self, error)
 ```
 
 ### Frames per Seconds ###
