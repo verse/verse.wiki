@@ -25,7 +25,7 @@ The method _callback_update_ calls all callback functions. Callback function are
 import verse as vrs
 
 class MySession(vrs.Session):
-    def receive_user_authenticate(self, username, methods):
+    def _receive_user_authenticate(self, username, methods):
         """Callback function for user authenticate"""
         print("MY user_authenticate(): ",
               "username: ", username,
@@ -40,12 +40,12 @@ class MySession(vrs.Session):
             else:
                 print("Unsuported authenticate method")
 
-    def receive_connect_accept(self, user_id, avatar_id):
+    def _receive_connect_accept(self, user_id, avatar_id):
         """Custom callback function for connect accept"""
         # Subscribe to node that is root of node tree
         self.send_node_subscribe(prion=vrs.DEFAULT_PRIORITY, node_id=0, version=0)
 
-    def receive_node_create(self, node_id, parent_id, user_id, type):
+    def _receive_node_create(self, node_id, parent_id, user_id, type):
         """Custom callback function that is called, when client received"""
         """command node_create"""
         self.send_node_subscribe(vrs.DEFAULT_PRIORITY, node_id, 0)
