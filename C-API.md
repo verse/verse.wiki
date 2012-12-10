@@ -63,7 +63,6 @@ void cb_receive_connect_terminate(const uint8_t session_id,
 int main(void)
 {
     int error_num;
-    int session_id;
 
     /* Register basic callback functions */
     vrs_register_receive_user_authenticate(cb_receive_user_authenticate);
