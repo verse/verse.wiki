@@ -21,7 +21,7 @@ This is minimal terminal verse client that connect to the verse server running a
 #include <stdlib.h>
 
 /* My session ID */
-static uint8_t session_id = -1;
+static uint8_t my_session_id = -1;
 
 /* My callback function for user authentication */
 void cb_receive_user_authenticate(const uint8_t session_id,
@@ -70,7 +70,7 @@ int main(void)
     vrs_register_receive_connect_terminate(cb_receive_connect_terminate);
 
     /* Send connect request to the server */
-    error_num = vrs_send_connect_request("localhost", "12345", 0, &session_id);
+    error_num = vrs_send_connect_request("localhost", "12345", 0, &my_session_id);
     if(error_num != VRS_SUCCESS) {
         printf("ERROR: %s\n", vrs_strerror(error_num));
         return EXIT_FAILURE;
@@ -78,7 +78,7 @@ int main(void)
 
     /* Never ending loop */
     while(1) {
-        vrs_callback_update(session_id);
+        vrs_callback_update(my_session_id);
         sleep(1);
     }
 
