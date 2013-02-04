@@ -20,8 +20,9 @@ The specification of Verse protocol is split into several parts:
 * [[Congestion Control|Specification-of-Congestion-Control]]
 * [[Flow Control|Specification-of-Flow-Control]]
 
-Proposal of WebSocket variant
+Proposal of WebSocket and TCP variant
 
+* [[TCP Variant|TCP-Variant]]
 * [[Websocket Variant|WebSocket-Variant]]
 
 Following sections contains specification of commands:
