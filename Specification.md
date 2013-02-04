@@ -1,6 +1,6 @@
 # Proposal of New Verse Protocol
 
-This page contains new concept of verse resend mechanism, handshake, teardown etc. Keep in mind, that following text is work in progress. Copyright 2008-2012 Jiří Hnídek.
+This page contains new concept of verse resend mechanism, handshake, teardown etc. Keep in mind, that following text is work in progress. Copyright 2008-2013 Jiří Hnídek.
 
 ## Principles of Verse
 
@@ -19,6 +19,10 @@ The specification of Verse protocol is split into several parts:
 * [[Resend Mechanism|Specification-of-Resend-Mechanism]]
 * [[Congestion Control|Specification-of-Congestion-Control]]
 * [[Flow Control|Specification-of-Flow-Control]]
+
+Proposal of WebSocket variant
+
+* [[Websocket Variant|WebSocket-Variant]]
 
 Following sections contains specification of commands:
 
