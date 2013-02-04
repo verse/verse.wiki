@@ -204,12 +204,12 @@ There is example of negotiation of new UDP connection using DTLS.
        data    |                                                  |    |
                |                USER_AUTH_SUCCESS                 |    V 
           ₊----+<--------Change_R(COOKIE(Rt5#i0^f@&z2))-----------+ NEGOTIATE
-          |    |  Change_L(DED(http://khronos.org/collada.ded)) | cookie,ded
+          |    |  Change_L(DED(http://khronos.org/collada.ded))   | cookie,ded
           |    |                                                  |
           V    |   Change_R(HOST(verse-udp-dtls://5.6.7.8:*))     |
      NEGOTIATE +---------Confirm_R(COOKIE(Rt5#i0^f@&z2))--------->+-NEGOTIATE--+
      cookie,ded|         Change_R(COOKIE(^DD31*$cZ6#t))           | newhost    |
-               | Confirm_L(DED(http://khronos.org/collada.ded)) |            |
+               | Confirm_L(DED(http://khronos.org/collada.ded))   |            |
                |                                                  |            |
                |                  Confirm_R(HOST())               |            |
           +----+<-Change_L(HOST(verse-udp-dtls://5.6.7.8:1234))---+<-----------|--+
