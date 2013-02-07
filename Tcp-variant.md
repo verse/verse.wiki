@@ -4,7 +4,7 @@ What is motivation for using TCP for data connection? It is not possible to use 
 
 How to achieve similar performance with TCP as with UDP at data connection? The biggest bottleneck of TCP protocol is it's reliability: delivery all data in right order. Why this is problem for real-time sharing? Despite receiver received some data, then TCP layer doesn't pass these data to application layer until all previous data has been received too.
 
-When some packet is lost, then it is usual indication that congestion of link or receiver occurs. Congestion usually occurs, when sender sends lot of data. TCP layer can not pass this information about any congestion to application layer. To detect congestion it is recommended to have two connection. The first connection will be used only for data and the second connection will be used for acknowledgement. Every message sent at data connection is acknowledged at acknowledgement connection.
+When some packet is lost, then it is usual indication that congestion of link or receiver occurs. Congestion usually occurs, when sender sends lot of data. TCP layer can not pass this information about any congestion to application layer. To detect congestion it is recommended to have two connection. The first connection will be used only for data and the second connection will be used for acknowledgement. Every [[message|Specification-of-Structure-of-Packet-and-Message]] sent at data connection is acknowledged at acknowledgement connection.
 
 ```
 sender                 receiver
