@@ -38,7 +38,7 @@ Data connection -->|   |   |   |   |---X--->|   |   |   |   |------> send
 
 ##Negotiation
 
-[[User authentication|Specification-of-User-Authentication]] is the same, when UDP is used for data connection. Difference is in negotiation of data connection, because data connection will be the existing TCP connection. It is necessary to negotiate connection for acknowledgement.
+[[User authentication|Specification-of-User-Authentication]] is the same, when UDP is used for data connection. Difference is in [[negotiation|Specification-of-Negotiation]] of data connection, because data connection will be the existing TCP connection. It is necessary to negotiate connection for acknowledgement.
 
 ##References
 
