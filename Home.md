@@ -3,7 +3,7 @@ These wiki pages contains information about API for supported languages, proposa
 ## Verse API ##
 * [[C/C++ API|C-API]]
 * [[Python API|Python-API]]
-* [[Proposal of JavaScript API|JavaScript-API]]
+* [[JavaScript API|JavaScript-API]] **(Proposal)**
 
 ## Tutorials ##
 * [[C Verse client|Tutorial-C-Client]]
