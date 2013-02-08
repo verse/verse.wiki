@@ -9,8 +9,12 @@ When some packet is lost, then it is usual indication that congestion of link or
 When TCP socket is in non-blocking mode, then it is recommended to periodically check size of outgoing queue. It is platform dependent; e.g. Linux uses:
 
 ```c
+#include <sys/ioctl.h> /* ioctl() */
+#include <linux/sockios.h> /* SIOCOUTQ */
+
+int tcp_socket_fd;
 int error, value;
-error = ioctl(tcp_socket, SIOCOUTQ, &value);
+error = ioctl(tcp_socket_fd, SIOCOUTQ, &value);
 ```
 
 The value should be low. When the value is increasing faster then size of data pushed to TCP stack with send(), then it denotes congestion on link or congestion of receiver.
