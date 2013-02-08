@@ -1,7 +1,9 @@
+These wiki pages contains information about API for supported languages, proposals of future API. You can find here some basic tutorials and complete specification of Verse protocol.
+
 ## Verse API ##
 * [[C/C++ API|C-API]]
 * [[Python API|Python-API]]
-* [[JavaScript API|JavaScript-API]]
+* [[JavaScript API|Proposal of JavaScript-API]]
 
 ## Tutorials ##
 * [[C Verse client|Tutorial-C-Client]]
