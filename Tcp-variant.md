@@ -46,43 +46,43 @@ When congestion is detected, then passing more data to TCP stack is useless. Pas
 
 [[User authentication|Specification-of-User-Authentication]] is the same, when UDP is used for data connection. Difference is in [[negotiation|Specification-of-Negotiation]] of data connection, because data connection will be the existing TCP connection.
 
-           (1.2.3.4)                                          (5.6.7.8)
-         TCP:[client]:A                                     TCP:[server]:B
-               o                                                  o
-               |                                                  |
-        CLOSED +                                                  + LISTEN
-               |                                                  |
-           TLS O----------------OPEN TLS Connection-------------->O TLS
-               |                                                  |
-               +                                                  + RESPOND
-               |                                                  | methods
-               | USER_AUTH_REQUEST user_name=joe auth_method=NONE |
-       USRAUTH +------------------------------------------------->+----+
-       none    |                                                  |    |
-               |  USER_AUTH_FAILURE count=1 auth_method=PASSWORD  |    V
-          +----+<-------------------------------------------------+ RESPOND
-          |    |                                                  | usrauth
-          V    |        USER_AUTH_REQUEST user_name=joe           |
-       USRAUTH +------auth_method=PASSWORD password=QX9#amD1----->+----+
-       data    |                                                  |    |
-               |                USER_AUTH_SUCCESS                 |    V 
-          ₊----+<--------Change_R(COOKIE(Rt5#i0^f@&z2))-----------+ NEGOTIATE
-          |    |  Change_L(DED(http://khronos.org/collada.ded))   | cookie,ded
-          |    |                                                  |
-          V    |   Change_R(HOST(verse-tcp-tls://5.6.7.8:*))      |
-     NEGOTIATE +---------Confirm_R(COOKIE(Rt5#i0^f@&z2))--------->+-NEGOTIATE--+
-     cookie,ded|         Change_R(COOKIE(^DD31*$cZ6#t))           | newhost    |
-               | Confirm_L(DED(http://khronos.org/collada.ded))   |            |
-               |                                                  |            |
-               |                  Confirm_R(HOST())               |            |
-   STREAM_OPEN +<---Change_L(HOST(verse-tcp-tls://5.6.7.8:B))-----+<-----------+
-          |    |         Confirm_R(COOKIE(^DD31*$cZ6#t))          |
-          |    |                                                  |
-          |    |    Confirm_L(HOST(verse-tcp-tls://5.6.7.8:B))    |
-          +--->+------------------------------------------------->+ OPEN
-               |                                                  |
-               .                                                  .
-               .                                                  .
+            (1.2.3.4)                                          (5.6.7.8)
+          TCP:[client]:A                                     TCP:[server]:B
+                o                                                  o
+                |                                                  |
+         CLOSED +                                                  + LISTEN
+                |                                                  |
+            TLS O----------------OPEN TLS Connection-------------->O TLS
+                |                                                  |
+                +                                                  + RESPOND
+                |                                                  | methods
+                | USER_AUTH_REQUEST user_name=joe auth_method=NONE |
+        USRAUTH +------------------------------------------------->+----+
+        none    |                                                  |    |
+                |  USER_AUTH_FAILURE count=1 auth_method=PASSWORD  |    V
+           +----+<-------------------------------------------------+ RESPOND
+           |    |                                                  | usrauth
+           V    |        USER_AUTH_REQUEST user_name=joe           |
+        USRAUTH +------auth_method=PASSWORD password=QX9#amD1----->+----+
+        data    |                                                  |    |
+                |                USER_AUTH_SUCCESS                 |    V 
+           ₊----+<--------Change_R(COOKIE(Rt5#i0^f@&z2))-----------+ NEGOTIATE
+           |    |  Change_L(DED(http://khronos.org/collada.ded))   | cookie,ded
+           |    |                                                  |
+           V    |   Change_R(HOST(verse-tcp-tls://5.6.7.8:*))      |
+      NEGOTIATE +---------Confirm_R(COOKIE(Rt5#i0^f@&z2))--------->+-NEGOTIATE--+
+      cookie,ded|         Change_R(COOKIE(^DD31*$cZ6#t))           | newhost    |
+                | Confirm_L(DED(http://khronos.org/collada.ded))   |            |
+                |                                                  |            |
+                |                  Confirm_R(HOST())               |            |
+    STREAM_OPEN +<---Change_L(HOST(verse-tcp-tls://5.6.7.8:B))-----+<-----------+
+           |    |         Confirm_R(COOKIE(^DD31*$cZ6#t))          |
+           |    |                                                  |
+           |    |    Confirm_L(HOST(verse-tcp-tls://5.6.7.8:B))    |
+           +--->+------------------------------------------------->+ STREAM_OPEN
+                |                                                  |
+                .                                                  .
+                .                                                  .
 
 ##References
 
