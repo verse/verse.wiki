@@ -75,7 +75,7 @@ When congestion is detected, then passing more data to TCP stack is useless. Pas
                | Confirm_L(DED(http://khronos.org/collada.ded))   |            |
                |                                                  |            |
                |                  Confirm_R(HOST())               |            |
-          OPEN +<---Change_L(HOST(verse-tcp-tls://5.6.7.8:B))-----+<-----------+
+   STREAM_OPEN +<---Change_L(HOST(verse-tcp-tls://5.6.7.8:B))-----+<-----------+
           |    |         Confirm_R(COOKIE(^DD31*$cZ6#t))          |
           |    |                                                  |
           |    |    Confirm_L(HOST(verse-tcp-tls://5.6.7.8:B))    |
