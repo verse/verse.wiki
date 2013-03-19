@@ -87,7 +87,7 @@ It has only one function _set_debug_level_ and one class Session. Function _set_
 
 ## Errors ##
 
-When something in verse module goes wron, then _verse.VerseError_ error is raised.
+When something in verse module goes wrong, then _verse.VerseError_ error is raised.
 
 ## Class Session ##
 
