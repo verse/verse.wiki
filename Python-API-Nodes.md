@@ -1,59 +1,59 @@
 ## Node Commands ##
 
 ```python
-def send_node_create(self, )
+def send_node_create(self, custom_type)
 ```
 ```python
-def _receive_node_create(self, ) 
+def _receive_node_create(self, node_id, parent_id, user_id, custom_type) 
 ```
 ```python
-def send_node_destroy(self, ) 
+def send_node_destroy(self, prio, node_id) 
 ```
 ```python
-def _receive_node_destroy(self, ) 
+def _receive_node_destroy(self, node_id) 
 ```
 ```python
-def send_node_link(self, ) 
+def send_node_link(self, prio, parent_node_id, child_node_id) 
 ```
 ```python
-def _receive_node_link(self, ) 
+def _receive_node_link(self, parent_node_id, child_node_id)
 ```
 ```python
-def send_node_lock(self, ) 
+def send_node_lock(self, prio, node_id) 
 ```
 ```python
-def _receive_node_lock(self, ) 
+def _receive_node_lock(self, node_id, avatar_id) 
 ```
 ```python
-def send_node_owner(self, ) 
+def send_node_owner(self, prio, node_id, user_id) 
 ```
 ```python
-def _receive_node_owner(self, ) 
+def _receive_node_owner(self, node_id, user_id)
 ```
 ```python
-def send_node_perm(self, ) 
+def send_node_perm(self, prio, node_id, user_id, perm) 
 ```
 ```python
-def _receive_node_perm(self, ) 
+def _receive_node_perm(self, node_id, user_id, perm)
 ```
 ```python
-def send_node_priority(self, ) 
+def send_node_priority(self, prio, node_id, priority)
 ```
 ```python
-def send_node_subscribe(self, ) 
+def send_node_subscribe(self, prio, node_id, version, crc32)
 ```
 ```python
-def _receive_node_subscribe(self, ) 
+def _receive_node_subscribe(self, node_id, version, crc32)
 ```
 ```python
-def send_node_unlock(self, ) 
+def send_node_unsubscribe(self, prio, node_id, versioning) 
 ```
 ```python
-def _receive_node_unlock(self, ) 
+def _receive_node_unsubscribe(self, node_id, version, crc32)
 ```
 ```python
-def send_node_unsubscribe(self, ) 
+def send_node_unlock(self, prio, node_id) 
 ```
 ```python
-def _receive_node_unsubscribe(self, ) 
+def _receive_node_unlock(self, node_id, avatar_id)
 ```
