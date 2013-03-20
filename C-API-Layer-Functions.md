@@ -11,7 +11,7 @@ When client wants to create new layer, then following function has to be called:
       const uint16_t parent_layer_id,
       const uint8_t data_type,
       const uint8_t count,
-      const uint16_t type)
+      const uint16_t custom_type)
 ```
 
 The argument _parent_layer_id_ is the id of layer that can drive values in new layer. When client wants to create layer that doesn't have any parent layer, then it has to set _parent_layer_id_ to -1. When some value in parent layer is destroyed, then value in child layer is automatically destroyed too. E.g. when position of vertex is destroyed, then color of vertex is considered as destroyed too. The name has to be unique in the node. One item of layer could contain following number of values: 1, 2, 3, 4 (argument _count_). So, it could be used for scalar, 2D vector, 3D vector and quaternion. More number of values is not supported.
@@ -22,7 +22,7 @@ Layer could be following _data_type_:
 * uint32_t, binary32
 * uint64_t, binary64
 
-Layers are unnamed too and the _type_ has same meaning as _type_ of nodes, tag groups and tags. The _type_ has to be unique inside one node and developer can define several types of layer (e.g. #define VERTEX_COORDS_LAYER 1)
+Layers are unnamed too and the _custom_type_ has same meaning as _custom_type_ of nodes, tag groups and tags. The _custom_type_ has to be unique inside one node and developer can define several types of layer (e.g. #define VERTEX_COORDS_LAYER 1)
 
 Previous function has corresponding registration of callback function:
 
@@ -33,7 +33,7 @@ Previous function has corresponding registration of callback function:
       const uint16_t layer_id,
       const uint8_t data_type,
       const uint8_t count,
-      const uint16_t type))
+      const uint16_t custom_type))
 ```
 
 ## Destroy Layer
