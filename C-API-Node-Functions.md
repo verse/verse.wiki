@@ -9,10 +9,10 @@ When we want to create new nodes, then it is necessary to call following functio
 ```c
  int vrs_send_node_create(const uint8_t session_id,
       const int8_t prio,
-      const uint16_t type);
+      const uint16_t custom_type);
 ```
 
-The _session_id_ is the unique identifier of session, where we want to create new node. We can specify _type_ of the node. This can help us with implementation and subscribing to the content of the node. Nodes are unnamed, but developer can specify several types (e.g. #define OBJECT_NODE 4) of nodes to distinguish node types. The _type_ is used for this purpose.
+The _session_id_ is the unique identifier of session, where we want to create new node. We can specify _custom_type_ of the node. This can help us with implementation and subscribing to the content of the node. Nodes are unnamed, but developer can specify several types (e.g. #define OBJECT_NODE 4) of nodes to distinguish node types. The _custom_type_ is used for this purpose.
 
 Previous function has corresponding registration of callback function. It means, that this function will be executed, when the client received _node_create_ command.
 
@@ -21,7 +21,7 @@ Previous function has corresponding registration of callback function. It means,
       const uint32_t node_id,
       const uint32_t parent_id,
       const uint16_t user_id,
-      const uint16_t type));
+      const uint16_t custom_type));
 ```
 
 When we receive _node_create_ command, then we know id assigned to the new node by the verse server. If _parent_id_ is the same as avatar_id of our client, then we know, that our client is author of this node. When _parent_id_ is bigger then 0, then somebody else just created new node and parent we know parent of this node.
