@@ -14,7 +14,7 @@ Tag could be grouped to groups with unique id and name. Each group could include
 
 ### Create Tag Group
 
-Tags have to be grouped to tag groups. Tag groups could be created inside nodes and are not named like nodes, but developer can define several types to distinguish tag groups (e.g. #define TRANSFORMATION_TAG_GROUP 5). The _type_ has to be unique inside the node.
+Tags have to be grouped to tag groups. Tag groups could be created inside nodes and are not named like nodes, but developer can define several types to distinguish tag groups (e.g. #define TRANSFORMATION_TAG_GROUP 5). The _custom_type_ has to be unique inside the node.
 
 ```c
  int vrs_send_taggroup_create(const uint8_t session_id,
@@ -72,7 +72,6 @@ Previous function would have corresponding registration of callback function:
  void vrs_register_receive_taggroup_subscribe((*func)(const uint8_t session_id,
       const uint32_t node_id,
       const uint16_t group_id,
-      const uint16_t type,
       const uint32_t version,
       const uint32_t crc32));
 ```
@@ -95,7 +94,6 @@ Previous function has corresponding registration of callback function:
  void vrs_register_receive_taggroup_unsubscribe((*func)(const uint8_t session_id,
       const uint32_t node_id,
       const uint16_t group_id,
-      const uint16_t type,
       const uint32_t version,
       const uint32_t crc32));
 ```
@@ -113,7 +111,7 @@ When client wants to create some tag, then it has to call following function:
       const uint16_t group_id,
       const uint8_t data_type,
       const uint8_t count,
-      const uint16_t type);
+      const uint16_t custom_type);
 ```
 
 Tag could have following data_type:
@@ -123,9 +121,9 @@ Tag could have following data_type:
 * uint64_t, real64
 * string8
 
-One tag could contain following number of values: 1, 2, 3, 4 (argument _count_). So, it could be used for scalar, 2D vector, 3D vector and quaternion. More number of values is not supported and tag containing string8 value can have only one value. The _count_ of values could not be changed, when tag was created once. The _type_ or _data_type_ of tag could not be changed too.
+One tag could contain following number of values: 1, 2, 3, 4 (argument _count_). So, it could be used for scalar, 2D vector, 3D vector and quaternion. More number of values is not supported and tag containing string8 value can have only one value. The _count_ of values could not be changed, when tag was created once. The _custom_type_ or _data_type_ of tag could not be changed too.
 
-The _type_ value is application specific and it has to be unique inside one tag group. The developer could define several constants for this purpose (e.g. #define POSITION_TAG 1)
+The _custom_type_ value is application specific and it has to be unique inside one tag group. The developer could define several constants for this purpose (e.g. #define POSITION_TAG 1)
 
 Previous function has corresponding registration of callback function:
 
@@ -136,7 +134,7 @@ Previous function has corresponding registration of callback function:
       const uint16_t tag_id,
       const uint8_t data_type,
       const uint8_t count,
-      const uint16_t type));
+      const uint16_t custom_type));
 ```
 
 ### Destroy Tag
