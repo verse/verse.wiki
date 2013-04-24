@@ -1,7 +1,7 @@
 ## TagGroup Commands ##
 
 ```python
-def send_taggroup_create(self, prio, node_id, taggroup_id, custom_type)
+def send_taggroup_create(self, prio, node_id, custom_type)
 ```
 ```python
 def _receive_taggroup_create(self, node_id, taggroup_id, custom_type)
