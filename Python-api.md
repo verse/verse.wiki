@@ -23,6 +23,7 @@ The method _callback_update_ calls all callback functions. Callback function are
 
 ```python
 import verse as vrs
+import time
 
 class MySession(vrs.Session):
     def _receive_user_authenticate(self, username, methods):
