@@ -1,7 +1,7 @@
 ## Tag Commands ##
 
 ```python
-def send_tag_create(self, prio, node_id, taggroup_id, tag_id, data_type, count, custom_type)
+def send_tag_create(self, prio, node_id, taggroup_id, data_type, count, custom_type)
 ```
 ```python
 def _receive_tag_create(self, node_id, taggroup_id, tag_id, data_type, count, custom_type)
