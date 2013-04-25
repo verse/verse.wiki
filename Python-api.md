@@ -46,7 +46,7 @@ class MySession(vrs.Session):
         # Subscribe to node that is root of node tree
         self.send_node_subscribe(prio=vrs.DEFAULT_PRIORITY, node_id=0, version=0)
 
-    def _receive_node_create(self, node_id, parent_id, user_id, type):
+    def _receive_node_create(self, node_id, parent_id, user_id, custom_type):
         """Custom callback function that is called, when client received"""
         """command node_create"""
         self.send_node_subscribe(vrs.DEFAULT_PRIORITY, node_id, 0)
