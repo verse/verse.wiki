@@ -6,7 +6,7 @@ How to achieve similar performance with TCP as with UDP at data connection? The 
 
 When some packet is lost, then it is usual indication that congestion of link or receiver occurs. Congestion usually occurs, when sender sends lot of data. TCP layer can not pass this information about any congestion to application layer.
 
-When TCP socket is in non-blocking mode, then it is recommended to periodically check size of outgoing queue. It is platform dependent; e.g. Linux uses:
+When TCP socket is in non-blocking mode, then it is recommended to periodically check size of outgoing TCP queue. It is platform dependent; e.g. Linux uses:
 
 ```c
 #include <sys/ioctl.h> /* ioctl() */
@@ -31,16 +31,24 @@ int_size = sizeof(int_size);
 getsockopt(tcp_socket_fd, SOL_SOCKET, SO_RCVBUF, (void *)&buffer_size, &int_size);
 ```
 
-When congestion is detected, then passing more data to TCP stack is useless. Passing data to TCP stack will be delayed until congestion pass (the `queue_size` is decreased under limit). Thus obsolete data could be filtered out using queue in application layer:
+When congestion is detected, then passing more data to TCP stack is useless. Passing data to TCP stack will be delayed until congestion pass (the `queue_size` is decreased under limit). Thus obsolete data could be filtered out using queue in application layer (Command queue).
 
-
-                      Application queue             TCP stack
+                                                pushed offset   poped offset
+                                                |               |
+                       Command queue            |   TCP stack   |
                      --+---+---+---+---+        +---+---+---+---+
-    Data connection -->|   |   |   |   |---X--->|   |   |   |   |------> send 
-                     --+---+---+---+---+   ^    +---+---+---+---+
+    Data connection -->|   |   |   |   |---+--->|   |   |   |   |------> send 
+                     --+---+---+---+---+   |    +---+---+---+---+
                                            |
-                           ioctl(tcp_socket, SIOCOUTQ, &value);
+                                           |    +---+---+---+---+
+                                           +--->|   |   |   |   | History of commands
+                                                +---+---+---+---+
 
+The `poped offset` and `pushed offset` are equal to zero before communication starts. When first command is pushed to TCP stack, then `pushed offset` is increased of the command size. The command is added to the history of commands. This history of commands needn't include full command, but it has to include command address and current comman offset. The command offset is computed using: `command offset` = `poped offset` + `command size`.
+
+Presumption: commands are pushed periodicaly to TCP stack in chunks influenced by negotiated FPS. Thus it is enough to check current TCP queue size using `ioctl()` before this chunk.
+
+When current TCP queue size is different from previous TCP queue size, then it means that some commands were sent. This difference is used for computation of current `poped offset` = `poped offset` + `last queue size` - `current queue size`. Then it is also possible to remove commands with smaller command offset then current poped offset from history of commands.
 
 ##Negotiation
 
