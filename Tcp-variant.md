@@ -6,6 +6,8 @@ How to achieve similar performance with TCP as with UDP at data connection? The 
 
 When some packet is lost, then it is usual indication that congestion of link or receiver occurs. Congestion usually occurs, when sender sends lot of data. TCP layer can not pass this information about any congestion to application layer.
 
+### Size of Outgoing TCP Queue
+
 When TCP socket is in non-blocking mode, then it is recommended to periodically check size of outgoing TCP queue. It is platform dependent; e.g. Linux uses:
 
 ```c
@@ -33,6 +35,9 @@ getsockopt(tcp_socket_fd, SOL_SOCKET, SO_RCVBUF, (void *)&buffer_size, &int_size
 
 When congestion is detected, then passing more data to TCP stack is useless. Passing data to TCP stack will be delayed until congestion pass (the `queue_size` is decreased under limit). Thus obsolete data could be filtered out using queue in application layer (Command queue).
 
+### Sending of Data
+Verse library should try to push data from _Command queue_ periodically each frame. The period is influenced by FPS of client application. All commands pushed from _Command queue_ in one "push" should be encapsulated into the [Message](https://github.com/verse/verse/wiki/Specification-of-Structure-of-Packet-and-Message#structure-of-message)
+
                                                 pushed offset   poped offset
                                                 |               |
                        Command queue            |   TCP stack   |
@@ -44,11 +49,21 @@ When congestion is detected, then passing more data to TCP stack is useless. Pas
                                            +--->|   |   |   |   | History of commands
                                                 +---+---+---+---+
 
-The `poped offset` and `pushed offset` are equal to zero before communication starts. When first command is pushed to TCP stack, then `pushed offset` is increased of the command size. The command is added to the history of commands. This history of commands needn't include full command, but it has to include command address and current comman offset. The command offset is computed using: `command offset` = `poped offset` + `command size`.
+The _poped offset_ and _pushed offset_ are equal to zero before communication starts. When first command is pushed to TCP stack, then _pushed offset_ is increased of the command size. The command is added to the history of commands. This history of commands needn't include full command, but it has to include command address and current comman offset. The command offset is computed using:
 
-Presumption: commands are pushed periodicaly to TCP stack in chunks influenced by negotiated FPS. Thus it is enough to check current TCP queue size using `ioctl()` before this chunk.
+    command offset = poped offset + command size.
 
-When current TCP queue size is different from previous TCP queue size, then it means that some commands were sent. This difference is used for computation of current `poped offset` = `poped offset` + `last queue size` - `current queue size`. Then it is also possible to remove commands with smaller command offset then current poped offset from history of commands.
+_Presumption: commands are pushed periodically to TCP stack influenced by negotiated FPS. Thus it is enough to check current TCP queue size using `ioctl()` before pushing commands to TCP._
+
+When current TCP queue size is different from previous TCP queue size, then it means that some commands were sent. This difference is used for computation of current _poped offset_:
+
+    poped offset = poped offset + last queue size - current queue size
+
+Then it is also possible to remove commands with smaller command offset then current _poped offset_ from history of commands.
+
+### TODO
+* Estimate congestions
+* Fragmentation of messages and commands
 
 ##Negotiation
 
