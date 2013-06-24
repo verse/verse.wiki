@@ -23,11 +23,11 @@ def _receive_tag_destroy(self, node_id, taggroup_id, tag_id)
 The callback method `_receive_tag_destroy()` is called, when Verse server destroyed existing tag.
 
 ```python
-def send_tag_set_value(self, prio, node_id, taggroup_id, tag_id, data_type, values)
+def send_tag_set_values(self, prio, node_id, taggroup_id, tag_id, data_type, values)
 ```
-When client wants to set new value of tag, then it has to call `send_tag_set_value()` method. It may seems that parameter `data_type` is useless, but keep in mind that Python can distinguish between `char`, `short`, `int`, `long int`. Similar problem raises with `float` and `double`. The parameter has to be there to set data precision.
+When client wants to set new value of tag, then it has to call `send_tag_set_value()` method. It may seems that parameter `data_type` is useless, but keep in mind that Python can distinguish between `char`, `short`, `int`, `long int`. Similar problem raises with `float` and `double`. The parameter has to be there to set data precision. The parameter `values` has to be tuple. The maximal length of tuple could be four. If you want to set single with previous value, then you have to use following notation: `(10,)`. Finally, when you use string tag, then there could be only one value (not two, three or four).
 
 ```python
-def _receive_tag_set_value(self, node_id, taggroup_id, tag_id, values)
+def _receive_tag_set_values(self, node_id, taggroup_id, tag_id, values)
 ```
 The method `_receive_tag_set_value()` is called, when Verse server set new value of the tag.
