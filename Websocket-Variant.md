@@ -6,8 +6,72 @@ Verse server should use secured (TLS) variant of WebSocket. Unsecured variant sh
 ### HTTP Handshake ###
 When HTTP handshake is performed, then Web client should propose following names of protocol **v1.verse.tul.cz**, **v2.verse.tul.cz** (only v1.verse.tul.cz is supported now).
 
+Handshake from client looks like this:
+
+    GET / HTTP/1.1
+    Host: verse.tul.cz
+    Upgrade: websocket
+    Connection: Upgrade
+    Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==
+    Origin: http://verse.tul.com
+    Sec-WebSocket-Protocol: v1.verse.tul.cz
+    Sec-WebSocket-Version: 13
+
+The handshake from the server looks as follows:
+
+    HTTP/1.1 101 Switching Protocols
+    Upgrade: websocket
+    Connection: Upgrade
+    Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
+    Sec-WebSocket-Protocol: v1.verse.tul.cz
+
 ### Framing ###
 TODO
 
 ### Verse Handshake ###
-TODO
+
+            (1.2.3.4)                                          (5.6.7.8)
+          TCP:[client]:A                                     TCP:[server]:B
+                o                                                  o
+                |                                                  |
+         CLOSED +                                                  + LISTEN
+                |                                                  |
+            TLS O----------------OPEN TLS Connection-------------->O TLS
+                |                                                  |
+                |          GET / HTTP/1.1                          |
+           HTTP +----------Host: 5.6.7.8-------------------------->+----+
+      handshake |          ...                                     |    |
+                |                                                  |    |
+                |          HTTP/1.1 101 Switching Protocols        |    V
+           +----+<---------Upgrade: websocket----------------------+ HTTP
+           |    |          ...                                     | handshake
+           |    |                                                  |
+           |    |                                                  + RESPOND
+           |    |                                                  | methods
+           V    | USER_AUTH_REQUEST user_name=joe auth_method=NONE |
+        USRAUTH +------------------------------------------------->+----+
+        none    |                                                  |    |
+                |  USER_AUTH_FAILURE count=1 auth_method=PASSWORD  |    V
+           +----+<-------------------------------------------------+ RESPOND
+           |    |                                                  | usrauth
+           V    |        USER_AUTH_REQUEST user_name=joe           |
+        USRAUTH +------auth_method=PASSWORD password=QX9#amD1----->+----+
+        data    |                                                  |    |
+                |                USER_AUTH_SUCCESS                 |    V 
+           ₊----+<--------Change_R(COOKIE(Rt5#i0^f@&z2))-----------+ NEGOTIATE
+           |    |  Change_L(DED(http://khronos.org/collada.ded))   | cookie,ded
+           |    |                                                  |
+           V    |   Change_R(HOST(verse-web-tls://5.6.7.8:*))      |
+      NEGOTIATE +---------Confirm_R(COOKIE(Rt5#i0^f@&z2))--------->+-NEGOTIATE--+
+      cookie,ded|         Change_R(COOKIE(^DD31*$cZ6#t))           | newhost    |
+                | Confirm_L(DED(http://khronos.org/collada.ded))   |            |
+                |                                                  |            |
+                |                  Confirm_R(HOST())               |            |
+    STREAM_OPEN +<---Change_L(HOST(verse-web-tls://5.6.7.8:B))-----+<-----------+
+           |    |         Confirm_R(COOKIE(^DD31*$cZ6#t))          |
+           |    |                                                  |
+           |    |    Confirm_L(HOST(verse-tcp-tls://5.6.7.8:B))    |
+           +--->+------------------------------------------------->+ STREAM_OPEN
+                |                                                  |
+                .                                                  .
+                .                                                  .
