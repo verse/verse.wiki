@@ -13,7 +13,7 @@ Handshake from client looks like this:
     Upgrade: websocket
     Connection: Upgrade
     Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==
-    Origin: http://verse.tul.com
+    Origin: http://verse.tul.cz
     Sec-WebSocket-Protocol: v1.verse.tul.cz
     Sec-WebSocket-Version: 13
 
