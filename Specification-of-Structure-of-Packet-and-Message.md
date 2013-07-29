@@ -4,7 +4,7 @@ Verse protocol uses UDP and TCP transport protocol. When UDP protocol is used, t
 
 ## Structure of Message ##
 
-When TCP is used during authentication, then each message in the stream has following format:
+When TCP is used during authentication and data exchange, then each message in the stream has following format:
 
         0             0 0   1         1         2                   3
         0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
