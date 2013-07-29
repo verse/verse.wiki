@@ -42,7 +42,7 @@ Data are sent over WebSocket in [message](https://github.com/verse/verse/wiki/Sp
 
 ### Verse Handshake ###
 
-Verse handshake over WebSocket is similar to handshake, when [TCP protocol](https://github.com/verse/verse/wiki/Tcp-variant#negotiation) is used for data exchange.
+Verse handshake over WebSocket is similar to handshake, when [TCP protocol](https://github.com/verse/verse/wiki/Tcp-variant#negotiation) is used for data exchange. This handshake includes [user authentication](https://github.com/verse/verse/wiki/Specification-of-User-Authentication) and [negotiation](https://github.com/verse/verse/wiki/Specification-of-Negotiation) of some features. Verse handshake contains negotiation of URI for two reason. Original Verse protocol uses TCP connection for user authentication and UDP for data exchange. Thus UDP connection has to be negotiated. The second reason is ability to delegate data connection to different server (it is not implemented now).
 
 Scheme of proposed URI has to contain string **web** on the position of 'transport protocol' (e.g. verse-web-tls://verse.tul.cz:23456).
 
