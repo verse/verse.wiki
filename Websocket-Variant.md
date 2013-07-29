@@ -1,4 +1,4 @@
-Verse can be used on top of WebSocket protocol defined in [RFC 6455](http://tools.ietf.org/html/rfc6455).
+Verse can be used on top of WebSocket protocol defined in [RFC 6455](http://tools.ietf.org/html/rfc6455). Basic principles of data exchange are similar to data exchange over [TCP](https://github.com/verse/verse/wiki/Tcp-variant).
 
 ### Security ###
 Verse server should use secured (TLS) variant of WebSocket. Unsecured variant should be used only for testing, because username and password are sent unsecured.
@@ -25,10 +25,26 @@ The handshake from the server looks as follows:
     Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
     Sec-WebSocket-Protocol: v1.verse.tul.cz
 
-### Framing ###
-TODO
+### Messages ###
+Data are sent over WebSocket in [message](https://github.com/verse/verse/wiki/Specification-of-Structure-of-Packet-and-Message#structure-of-message). Each message send from client (Web browser) to Verse server and vice versa has to have following structure:
+
+        0             0 0   1         1         2                   3
+        0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+       +-------+-------+---------------+---------------+---------------+
+     0 |Version|      Reservation      |          Message Size         |
+       +-------+-------+---------------+---------------+---------------+
+     1 |                            Commands                           |
+       .                                                               .
+       
+       .                                                               .
+       |                                                               |
+       +---------------------------------------------------------------+
 
 ### Verse Handshake ###
+
+Verse handshake over WebSocket is similar to handshake, when [TCP protocol](https://github.com/verse/verse/wiki/Tcp-variant#negotiation) is used for data exchange.
+
+Scheme of proposed URI has to contain string **web** on the position of 'transport protocol' (e.g. verse-web-tls://verse.tul.cz:23456).
 
             (1.2.3.4)                                          (5.6.7.8)
           TCP:[client]:A                                     TCP:[server]:B
@@ -70,7 +86,7 @@ TODO
     STREAM_OPEN +<---Change_L(HOST(verse-web-tls://5.6.7.8:B))-----+<-----------+
            |    |         Confirm_R(COOKIE(^DD31*$cZ6#t))          |
            |    |                                                  |
-           |    |    Confirm_L(HOST(verse-tcp-tls://5.6.7.8:B))    |
+           |    |    Confirm_L(HOST(verse-web-tls://5.6.7.8:B))    |
            +--->+------------------------------------------------->+ STREAM_OPEN
                 |                                                  |
                 .                                                  .
