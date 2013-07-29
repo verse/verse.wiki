@@ -4,6 +4,7 @@ These wiki pages contains information about API for supported languages, proposa
 * [[C/C++ API|C-API]]
 * [[Python API|Python-API]]
 * [[JavaScript API|JavaScript-API]] **(Proposal)**
+* [[Java API|Java-API]] **(WIP)**
 
 ## Tutorials ##
 * [[C Verse client|Tutorial-C-Client]]
