@@ -31,3 +31,12 @@ Following sections contains specification of commands:
 * [[Tag Group Commands|Specification-of-Tag-Group-Commands]]
  * [[Tag Commands|Specification-of-Tag-Commands]]
 * [[Layer Commands|Specification-of-Layer-Commands]]
+
+## Data Model
+Verse uses generic data model. All data are stored in Nodes organized to tree data structure. Each node could be identified by unique ID. Each node has also its parent node except root node. Nodes can contain tag groups and layers. Tag groups can contain tags used for sharing scalar or vector values. Layers are intended for sharing dictionaries or arrays of scalar or vector values.
+
+## Special Nodes
+Verse server automatically creates several nodes during start. It is **root node** with _ID=0_, **parent node of avatar nodes** with _ID=1_, **parent node of user nodes** with _ID=2_, **parent node of scene nodes** with _ID=3_ and **user nodes**. These special nodes are read-only except _parent node of scene nodes_. On the contrary everybody can write to this parent of scene nodes. It means that everybody can make child node there and create own scene.
+
+### User Nodes
+ID of user node is equal to ID of user. Such node includes special tag group holding other information about user (e.g. name)
