@@ -1,4 +1,4 @@
-# Proposal of New Verse Protocol
+# Draft of Verse Protocol
 
 This page contains new concept of verse resend mechanism, handshake, teardown etc. Keep in mind, that following text is work in progress. Copyright 2008-2013 Jiří Hnídek.
 
