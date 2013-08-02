@@ -79,13 +79,17 @@ Verse module has simple content. It contains several constants:
 
 ## Functions ##
 
-It has only one function _set_debug_level_ and one class Session. Function _set_debug_level_ is used for setting debug level. There is 5 debug levels:
+Module verse has only two functions: `set_debug_level`, `set_client_info` and one class `Session`.
+
+Function `set_debug_level(debug_level)` is used for setting debug level. There is 5 debug levels:
 
  * PRINT_DEBUG_MSG
  * PRINT_ERROR
  * PRINT_INFO
  * PRINT_NONE
  * PRINT_WARNING
+
+Function `set_client_info(name, version)` is used for setting information about client.
 
 ## Errors ##
 
