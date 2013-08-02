@@ -134,13 +134,26 @@ This function is called from main application thread. When this function is call
 
 Some functions called from main thread can return some int variable with error number. This function could be used to get the string of the error. (Not fully implemented yet)
 
+Following function could be used to set current FPS of client application. This value is then negotiated with Verse server and Verse server will send with negotiated FPS rate (higher rate of sending then negotiated FPS would be useless).
+
 ```c
  int vrs_send_fps(const uint8_t session_id,
 		const uint8_t prio,
 		const float fps);
 ```
 
-> _Note: Following functions are only proposals._
+When you want to see more debug messages, then you can adjust it with following function:
+
+```c
+int vrs_set_debug_level(uint8_t debug_level);
+```
+
+The parameter `debug_level` could have following values:
+
+    VRS_PRINT_NONE, VRS_PRINT_INFO, VRS_PRINT_ERROR, VRS_PRINT_WARNING, VRS_PRINT_DEBUG_MSG:
+
+
+> _Note: Following functions are only proposals and are not implemented yet._
 >
 > Client should be able to set maximal size of outgoing queue and it should be able to get information about current maximal size of outgoing queue and free space in outgoing queue.
 > It is important, when client want to 'upload' big data to Verse server. Client should not send everything in one step (put everything to outgoing queue). Proposed default size of outgoing queue is 1MB.
