@@ -44,7 +44,7 @@ int main(void)
 ```
 
 ## Connection and User Authentication
-Before you connect to Verse server can set some information (name and version number) about your Verse client. These information will be visible to other users in special info node. This information can be set only once. Setting these information after connecting to Verse server, because this information is negotiated only during handshake with Verse server.
+Before you connect to Verse server, you can set some **optional** information about your Verse client (name and version number). These information will be visible to other users in special info node then. This information can be set only once. Setting these information after connecting to Verse server is useless, because this information is negotiated only during handshake with Verse server.
 
 ```c
 int vrs_set_client_info(char *name, char *version);
@@ -59,7 +59,7 @@ You can connect to Verse server with following function:
       uint8_t *session_id);
 ```
 
-This function is used for connecting to the server. *hostaneme* could be hostname or IP address of server. *service* is port number or service name defined in _/etc/services_. This function set up *session_id*, which is unique ID of session. This ID is used in other callback function.
+Parameter *hostaneme* could be hostname or IP address of server. *service* is port number or service name defined in _/etc/services_. This function set up *session_id*, which is unique ID of session. This ID is used in other callback function.
 
 The argument _flags_ could be set to following bits ():
 
