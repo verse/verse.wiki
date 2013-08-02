@@ -44,8 +44,13 @@ int main(void)
 ```
 
 ## Connection and User Authentication
+Before you connect to Verse server can set some information (name and version number) about your Verse client. These information will be visible to other users in special info node. This information can be set only once. Setting these information after connecting to Verse server, because this information is negotiated only during handshake with Verse server.
 
-Descriptions of API follows:
+```c
+int vrs_set_client_info(char *name, char *version);
+```
+
+You can connect to Verse server with following function:
 
 ```c
  int vrs_send_connect_request(const char *hostname,
