@@ -38,5 +38,23 @@ Verse uses generic data model. All data are stored in Nodes organized to tree da
 ## Special Nodes
 Verse server automatically creates several nodes during start. It is **root node** with _ID=0_, **parent node of avatar nodes** with _ID=1_, **parent node of user nodes** with _ID=2_, **parent node of scene nodes** with _ID=3_ and **user nodes**. These special nodes are read-only except _parent node of scene nodes_. On the contrary everybody can write to this parent of scene nodes. It means that everybody can make child node there and create own scene.
 
+    Node:0.................Root Node
+     |
+     +->Node:1.............Parent of Avatar Nodes
+     |   |
+     |   +->Node:65537.....Example og Avatar Node
+     |
+     +->Node:2.............Parent of User Node
+     |   |
+     |   +->Node:100.......User Node of Fake User (Server)
+     |   |
+     |   +->Node:1000......Example of User Node
+     |   |
+     |   +->Node:65535.....User Node of Fake User (Other Users)
+     |
+     +->Node:3.............Parent of Scene Nodes
+         |
+         +->Node:65540.....Example of Scene Node
+
 ### User Nodes
 ID of user node is equal to ID of user. Such node includes special tag group holding other information about user (e.g. name)
