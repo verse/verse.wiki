@@ -59,10 +59,20 @@ Verse server automatically creates several nodes during start. It is **root node
 ### User Nodes
 ID of user node is equal to ID of user. Such node includes special tag group holding other information about user. Current implementation shares only real name of user.
 
+    Node:0
+     |
+     +->Node:2.............Parent of User Node
+     |   |
+     |   +->Node:1000......Example of User Node
+     .       |
+     .       +->TagGroup:0...Tag Group with User Info
+                 |
+                 +->Tag:0.....Real User Name (e.g.: "Rachel Green")
+
 ### Avatar Nodes
 ID of avatar is the same as avatar node. This ID is generated, when client is successfully authenticated at Verse server. Owner of avatar node is not user itself but owner is server. User can write to this node. Access permissions are set in this way, because this avatar node is essential for creating new nodes by client. Avatar node is parent node of new nodes created by client.
 
-Avatar nodes has one special child node owned by server. User does not have write permission to this node. Other users can read it and it contains simple description of client application. Current implementation creates tags with information of client hostname, time of login (long unit unix time in seconds), client name and version.
+Avatar nodes has one special child node owned by server. User does not have write permission to this node. Other users can read this node containing simple description of client application. Current implementation creates tags with information of client hostname, time of login (Unix time in seconds shared with long unsigned int), client name and version.
 
     Node:0.......................Root Node
      |
