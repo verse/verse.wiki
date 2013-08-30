@@ -84,10 +84,10 @@ Avatar nodes has one special child node owned by server. User does not have writ
      .           |
      .           +->TagGroup:0...Tag Group with Client Info
                     |
-                    +->Tag:0.....Client Hostname (e.g.: "127.0.0.1")
+                    +->Tag:0.....(custom_type:0) Client Hostname (e.g.: "127.0.0.1")
                     |
-                    +->Tag:2.....Login Time (e.g.: 1375733906)
+                    +->Tag:1.....(custom_type:1) Login Time (e.g.: 1375733906)
                     |
-                    +->Tag:3.....Client Name (e.g.: "Blender")
+                    +->Tag:2.....(custom_type:2) Client Name (e.g.: "Blender")
                     |
-                    +->Tag:4.....Client Version (e.g.: "2.68a")
+                    +->Tag:3.....(custom_type:3) Client Version (e.g.: "2.68a")
