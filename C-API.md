@@ -2,10 +2,10 @@
 
 C API is divided into four parts:
 
-* [[Basic Functions|C-API-Basic-functions]] These functions are required for connection/disconnection to Verse server. Note: all functions from this section are already implemented.
-* [[Node Functions|C-API-Node-functions]] These functions are used for basic data organisation into nodes. Note: all functions from this section are already implemented.
-* [[Tag Functions|C-API-Tag-functions]] These functions are used for basic data storage. Note: almost all functions from this section are already implemented.
-* [[Layer Functions|C-API-Layer-functions]] These functions are used for large data storage. (WIP)
+* [Basic Functions](C-API-Basic-functions) These functions are required for connection/disconnection to Verse server. Note: all functions from this section are already implemented.
+* [Node Functions](C-API-Node-functions) These functions are used for basic data organisation into nodes. Note: all functions from this section are already implemented.
+* [Tag Functions](C-API-Tag-functions) These functions are used for basic data storage. Note: almost all functions from this section are already implemented.
+* [Layer Functions](C-API-Layer-functions) These functions are used for large data storage. (WIP)
 
 > _Note:_
 > _Some parts of this new API was inspired by old [Verse specification](http://verse.blender.org/fileadmin/verse/spec/). The full Verse C API could be generated using Doxygen from source code._
