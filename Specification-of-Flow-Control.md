@@ -13,7 +13,7 @@ Type of flow control is negotiated between client and server during handshake at
 
 _Windows Size_ from Verse packet header is used for flow control, but there is only 16 bits reserved for this purpose. Thus, _Window Size_ could be only 2**16 Bytes. It is not enough for high speed network that are used in these days. For these reason Verse server and client could negotiate shifting _RWIN_SCALE_ of _Window Size_ at datagram connection.
 
-> _Note:_ More details about negotiation of flow control type and _Window Size_ shifting could be found in [[Negotiation|Specification-of-Negotiation]] section.
+> _Note:_ More details about negotiation of flow control type and _Window Size_ shifting could be found in [Negotiation](Specification-of-Negotiation) section.
 
 ## Rules ##
 

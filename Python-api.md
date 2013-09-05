@@ -19,7 +19,7 @@ while(True):
     time.sleep(1)
 ```
 
-The method _callback_update_ calls all callback functions. Callback function are not registered using special functions like [[C API|C-API]]. The object _session_ contains predefined callback methods which do only basic debug print. If you want to define your own callback functions, then child class of _verse.session_ has to be created:
+The method _callback_update_ calls all callback functions. Callback function are not registered using special functions like [C API](C-API). The object _session_ contains predefined callback methods which do only basic debug print. If you want to define your own callback functions, then child class of _verse.session_ has to be created:
 
 ```python
 import verse as vrs

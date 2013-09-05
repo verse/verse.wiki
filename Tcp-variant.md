@@ -67,7 +67,7 @@ Then it is also possible to remove commands with smaller command offset then cur
 
 ##Negotiation
 
-[[User authentication|Specification-of-User-Authentication]] is the same, when UDP is used for data connection. Difference is in [[negotiation|Specification-of-Negotiation]] of data connection, because data connection will be the existing TCP connection.
+[User authentication](Specification-of-User-Authentication) is the same, when UDP is used for data connection. Difference is in [negotiation](Specification-of-Negotiation) of data connection, because data connection will be the existing TCP connection.
 
             (1.2.3.4)                                          (5.6.7.8)
           TCP:[client]:A                                     TCP:[server]:B

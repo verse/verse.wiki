@@ -163,7 +163,7 @@ The parameter `debug_level` could have following values:
 > Client should be able to set maximal size of outgoing queue and it should be able to get information about current maximal size of outgoing queue and free space in outgoing queue.
 > It is important, when client want to 'upload' big data to Verse server. Client should not send everything in one step (put everything to outgoing queue). Proposed default size of outgoing queue is 1MB.
 >
-> Client should be able to control maximal size of incoming queue due to [[Flow Control|Specification-of-Flow-Control]].
+> Client should be able to control maximal size of incoming queue due to [Flow Control](Specification-of-Flow-Control).
 
 ```c
  int32_t vrs_get(const uint8_t session_id,
