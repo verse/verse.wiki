@@ -108,8 +108,8 @@ When client connects to Verse server, then hostname and port of Verse server is 
 
 There are two types of methods: _send_ methods, _receive_ methods and _callback_update_ method. _Send_ methods are called directly from Verse client. _Receive_ methods should never be called directly from Verse client. _Receive_ methods are callback functions. Default _receive_ methods of Session class do only debug print, when appropriate command is received and _callback_update()_ method is called. _Receive_ methods should be overloaded to do something useful in child class as it is demonstrated in previous example. All methods of Session class could be split to several several "sections":
 
- * [[Session methods|Python-API-Session]]
- * [[Node methods|Python-API-Nodes]]
- * [[TagGroup methods|Python-API-TagGroup]]
- * [[Tag methods|Python-API-Tag]]
- * [[Layer methods|Python-API-Layer]]
+ * [Session methods](Python-API-Session)
+ * [Node methods](Python-API-Nodes)
+ * [TagGroup methods](Python-API-TagGroup)
+ * [Tag methods](Python-API-Tag)
+ * [Layer methods](Python-API-Layer)
