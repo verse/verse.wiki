@@ -8,29 +8,29 @@ The Verse protocol uses client-server architecture. The server holds data and di
 
 The specification of Verse protocol is split into several parts:
 
-* [[Data Types|Specification-of-Data-Types]]
-* [[Transport Layer|Specification-of-Transport-Layer]]
-* [[Security|Specification-of-Security]]
-* [[Structure of Packet and Message|Specification-of-Structure-of-Packet-and-Message]]
-* [[User Authentication|Specification-of-User-Authentication]]
-* [[Negotiation|Specification-of-Negotiation]]
-* [[Handshake of Datagrame Connection|Specification-of-Handshake]]
-* [[Teardown of Datagrame Connection|Specification-of-Teardown]]
-* [[Resend Mechanism|Specification-of-Resend-Mechanism]]
-* [[Congestion Control|Specification-of-Congestion-Control]]
-* [[Flow Control|Specification-of-Flow-Control]]
+* [Data Types](Specification-of-Data-Types)
+* [Transport Layer](Specification-of-Transport-Layer)
+* [Security](Specification-of-Security)
+* [Structure of Packet and Message](Specification-of-Structure-of-Packet-and-Message)
+* [User Authentication](Specification-of-User-Authentication)
+* [Negotiation](Specification-of-Negotiation)
+* [Handshake of Datagrame Connection](Specification-of-Handshake)
+* [Teardown of Datagrame Connection](Specification-of-Teardown)
+* [Resend Mechanism](Specification-of-Resend-Mechanism)
+* [Congestion Control](Specification-of-Congestion-Control)
+* [Flow Control](Specification-of-Flow-Control)
 
 Proposal of WebSocket and TCP variant
 
-* [[TCP Variant|TCP-Variant]] **(WIP)**
-* [[Websocket Variant|WebSocket-Variant]] **(WIP)**
+* [TCP Variant](TCP-Variant) **(WIP)**
+* [Websocket Variant](WebSocket-Variant) **(WIP)**
 
 Following sections contains specification of commands:
 
-* [[Node Commands|Specification-of-Node-Commands]]
-* [[Tag Group Commands|Specification-of-Tag-Group-Commands]]
- * [[Tag Commands|Specification-of-Tag-Commands]]
-* [[Layer Commands|Specification-of-Layer-Commands]]
+* [Node Commands](Specification-of-Node-Commands)
+* [Tag Group Commands](Specification-of-Tag-Group-Commands)
+ * [Tag Commands](Specification-of-Tag-Commands)
+* [Layer Commands](Specification-of-Layer-Commands)
 
 ## Data Model
 Verse uses generic data model. All data are stored in Nodes organized to tree data structure. Each node could be identified by unique ID. Each node has also its parent node except root node. Nodes can contain tag groups and layers. Tag groups can contain tags used for sharing scalar or vector values. Layers are intended for sharing dictionaries or arrays of scalar or vector values.
