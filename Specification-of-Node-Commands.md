@@ -19,7 +19,7 @@ Following command is used for creating new node.
     +---------------+---------------+---------------+---------------+
     |                           Node ID                             |
     +---------------+---------------+---------------+---------------+
-    |             Type              |
+    |         Custom Type           |
     +---------------+---------------+
 
 Items of this command has following purpose:
@@ -30,7 +30,7 @@ Items of this command has following purpose:
 * *User ID:* the unique identifier of owner of this node. When verse client sends this command to the server, then this ID has to be same as ID of client user.
 * *Parent ID:* the unique identifier of node that is parent of this node. When verse client sends this command to the server, then this ID has to be same as ID of client avatar node.
 * *Node ID:* the unique identifier of node. When verse client sends this command to the server, then this item has to have value -1 (0xFFFFFFFF).
-* *Type:* user defined type of this node.
+* *Custom Type:* user defined type of this node. Nodes created by client can have *Custom Type* in range 32-65535. Lower values are reserved for special nodes created by server (User Nodes, Avatar Nodes, etc.).
 
 ## Node Destroy ##
 
