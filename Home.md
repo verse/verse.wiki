@@ -14,7 +14,7 @@ These wiki pages contains information about API for supported languages, proposa
 * [Specification of Verse protocol](wiki/Specification)
 
 ## Server Implementation Details ##
-* [MongoDB Backend](wiki/MongoDB) **(Proposal)**
+* [MongoDB Backend](wiki/MongoDB-Backend) **(Proposal)**
 
 ## Papers ##
 * Hnidek, J. [Network Protocols for Applications of Shared Virtual Reality](http://wscg.zcu.cz/WSCG2011/!_2011_WSCG-Short_Papers.pdf) Communications proceedings of 19th International Conference on Computer Graphics, Visualization and Computer Vision, ISBN 978-80-86943-82-4. Plzen, 2011, pp. 31-38.
