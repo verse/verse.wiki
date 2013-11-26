@@ -53,6 +53,7 @@ Own node data will be stored in following structure:
   "layers": [0, 1]
 }
 ```
+> **Note:** items `parent_node_id` and `child_node_ids` contains duplicity of information and could lead to inconsistency of data, when server crashes.
 
 ## Example ##
 
