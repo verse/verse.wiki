@@ -27,6 +27,34 @@ All Verse entities like node, tag groups, tags and layers will be stored in foll
 
 It means that all nodes will be stored in collection. Own data of node (owner, permissions, parent nodes, etc.) will be stored in collection called `versions`. Thus database will store last **N** versions of node due to Verse server configuration. Items `tag_groups` and `layers` will store collection of versioned tag groups and layers.
 
+### Node Data ###
+
+Own node data will be stored in following structure:
+
+```json
+{
+  "version": 4294967295,
+  "crc32": 587412,
+  "owner_id": 1001,
+  "custom_type": 54784,
+  "permissions": [
+    {
+      "user_id": 1002,
+      "perm": 3
+    },
+    {
+      "user_id": 65535,
+      "perm": 0
+    }
+  ],
+  "parent_node_id": 3,
+  "tag_groups": [0, 1, 4],
+  "layers": [0, 1]
+}
+```
+
+## Example ##
+
 Simple example of complete configuration could look like this:
 
 ```json
@@ -39,7 +67,7 @@ Simple example of complete configuration could look like this:
         {
           "version": 3,
           "crc32": 564892,
-          "tag_group": 0,
+          "tag_groups": [0]
         }
       ],
       "tag_groups": [
