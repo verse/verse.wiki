@@ -55,6 +55,34 @@ Own node data will be stored in following structure:
 ```
 > **Note:** items `parent_node_id` and `child_node_ids` contains duplicity of information and could lead to inconsistency of data, when server crashes.
 
+### Tag Group and Tag Data ###
+
+Tag groups and tags will be stored in following structure:
+
+```json
+{
+  "version": 0,
+  "crc32": 1384277,
+  "custom_type": 46972,
+  "tags": [
+    {
+      "tag_id": 0,
+      "data_type": "Uint8",
+      "count": 1,
+      "custom_type": 8752,
+      "data": [56]
+    },
+    {
+      "tag_id": 1,
+      "data_type": "Float32",
+      "count": 3,
+      "custom_type": 45127,
+      "data": [43.01, -23.34, 0.01]
+    }
+  ]
+}
+```
+
 ## Example ##
 
 Simple example of complete configuration could look like this:
