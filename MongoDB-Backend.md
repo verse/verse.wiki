@@ -48,6 +48,7 @@ Own node data will be stored in following structure:
     }
   ],
   "parent_node_id": 3,
+  "child_node_ids": [547514, 547515, 547516],
   "tag_groups": [0, 1, 4],
   "layers": [0, 1]
 }
