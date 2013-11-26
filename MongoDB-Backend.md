@@ -11,6 +11,30 @@ All Verse entities like node, tag groups, tags and layers will be stored in foll
   "nodes": [
     {
       "node_id": 70345,
+      "versions": [],
+      "tag_groups": [],
+      "layers": []
+    },
+    {
+      "node_id": 67374,
+      "versions": [],
+      "tag_groups": [],
+      "layers": []
+    },
+  ]
+}
+```
+
+It means that all nodes will be stored in collection. Own data of node (owner, permissions, parent nodes, etc.) will be stored in collection called `versions`. Thus database will store last **N** versions of node due to Verse server configuration. Items `tag_groups` and `layers` will store collection of versioned tag groups and layers.
+
+Simple example of complete configuration could look like this:
+
+```json
+{
+  "server_id": "verse.tul.cz:12345",
+  "nodes": [
+    {
+      "node_id": 70345,
       "versions": [
         {
           "version": 3,
