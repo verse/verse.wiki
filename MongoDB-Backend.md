@@ -91,21 +91,23 @@ Layers and items of layers could be stored in following structure:
 {
   "layer_id": 0,
   "versions": [
-    "parent_layer_id": null,
-    "child_layers": [],
-    "data_type": "Float32",
-    "vec_size": 3,
-    "custom_type": 372819,
-    "values": [
-      {
-        "id": 3,
-        "value": [8271.1910, 30283,001, -0,010121]
-      },
-      {
-        "id": 5,
-        "value": [0.0, 0.0, 1.0]
-      }
-    ]
+    {
+      "parent_layer_id": null,
+      "child_layers": [],
+      "data_type": "Float32",
+      "vec_size": 3,
+      "custom_type": 372819,
+      "values": [
+        {
+          "id": 3,
+          "value": [8271.1910, 30283,001, -0,010121]
+        },
+        {
+          "id": 5,
+          "value": [0.0, 0.0, 1.0]
+        }
+      ]
+    }
   ]
 }
 ```
