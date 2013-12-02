@@ -126,14 +126,18 @@ void cb_receive_connect_accept(const uint8_t session_id,
         const uint16_t user_id,
         const uint32_t avatar_id)
 {
-    /* TODO: Do something useful here */
+    /* When we are connected, then terminate connection. */
+    printf("Connection to Verse server established. Terminating this connection.\n");
+    vrs_send_connect_terminate(my_session_id);
 }
 
 /* My callback function for connect terminate */
 void cb_receive_connect_terminate(const uint8_t session_id,
         const uint8_t error_num)
 {
-    /* TODO: Do something useful here */
+    /* Connection to Verse server was terminated */
+    printf("Connection to Verse server terminated.\n");
+    my_session_id = -1;
 }
 
 int main(void)
@@ -153,7 +157,7 @@ int main(void)
     }
 
     /* Never ending loop */
-    while(1) {
+    while(my_session_id != -1) {
         vrs_callback_update(my_session_id);
         sleep(1);
     }
