@@ -2,6 +2,31 @@ Current implementation of Verse serve does not save any data on disk. Everything
 
 From previous reasons we plan to use NoSQL database called [MongoDB](http://www.mongodb.org/).
 
+## Proposed Document Structure ##
+All Verse entities like node, tag groups, tags and layers will be stored in following structure.
+
+```json
+{
+  "server_id": "verse.tul.cz:12345",
+  "nodes": [
+    {
+      "node_id": 4294967296,
+      "versions": [],
+      "tag_groups": [],
+      "layers": []
+    },
+    {
+      "node_id": 67374,
+      "versions": [],
+      "tag_groups": [],
+      "layers": []
+    },
+  ]
+}
+```
+
+It means that all nodes will be stored in collection. Own data of node (owner, permissions, parent nodes, etc.) will be stored in collection called `versions`. Thus database will store last **N** versions of node due to Verse server configuration. Items `tag_groups` and `layers` will store collection of versioned tag groups and layers.
+
 ## Versioning ##
 
 Following structures are designed with versioning in mind, but it could be also used for storing current state of data shared at Verse server. Structure of generic entity looks like this:
@@ -22,30 +47,7 @@ Following structures are designed with versioning in mind, but it could be also 
 }
 ```
 
-## Proposed Document Structure ##
-All Verse entities like node, tag groups, tags and layers will be stored in following structure.
-
-```json
-{
-  "server_id": "verse.tul.cz:12345",
-  "nodes": [
-    {
-      "node_id": 70345,
-      "versions": [],
-      "tag_groups": [],
-      "layers": []
-    },
-    {
-      "node_id": 67374,
-      "versions": [],
-      "tag_groups": [],
-      "layers": []
-    },
-  ]
-}
-```
-
-It means that all nodes will be stored in collection. Own data of node (owner, permissions, parent nodes, etc.) will be stored in collection called `versions`. Thus database will store last **N** versions of node due to Verse server configuration. Items `tag_groups` and `layers` will store collection of versioned tag groups and layers.
+Every entity could have 4294967296 (2^32) versions. Thus `version` equal 4294967296 will be the current version.
 
 ### Node Data ###
 
@@ -53,7 +55,7 @@ Own node data will be stored in following structure:
 
 ```json
 {
-  "version": 4294967296,
+  "version": 6,
   "crc32": 587412,
   "owner_id": 1001,
   "custom_type": 54784,
@@ -112,6 +114,8 @@ Layers and items of layers could be stored in following structure:
   "layer_id": 0,
   "versions": [
     {
+      "version": 4294967296,
+      "crc32": 0,
       "parent_layer_id": null,
       "child_layers": [],
       "data_type": "Float32",
