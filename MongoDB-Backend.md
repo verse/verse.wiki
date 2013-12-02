@@ -2,6 +2,26 @@ Current implementation of Verse serve does not save any data on disk. Everything
 
 From previous reasons we plan to use NoSQL database called [MongoDB](http://www.mongodb.org/).
 
+## Versioning ##
+
+Following structures are designed with versioning in mind, but it could be also used for storing current state of data shared at Verse server. Structure of generic entity looks like this:
+
+```json
+{
+  "entity_id": 54273,
+  "versions": [
+    {
+      "version": 4294967296,
+      "data": "Current data ..."
+    },
+    {
+      "version": 0,
+      "data": "First version of data ..."
+    },
+  ]
+}
+```
+
 ## Proposed Document Structure ##
 All Verse entities like node, tag groups, tags and layers will be stored in following structure.
 
@@ -33,7 +53,7 @@ Own node data will be stored in following structure:
 
 ```json
 {
-  "version": 4294967295,
+  "version": 4294967296,
   "crc32": 587412,
   "owner_id": 1001,
   "custom_type": 54784,
