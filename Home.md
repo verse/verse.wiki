@@ -7,7 +7,7 @@ These wiki pages contains information about API for supported languages, proposa
 * [Java API](wiki/Java-API) **(WIP)**
 
 ## Tutorials ##
-* [C Simple Verse Client](wiki/Tutorial---C-Verse-Client)
+* [C Simple Verse Client](wiki/Tutorial-Simple-C-Verse-Client)
 * [Python Verse Client](wiki/Tutorial-Python-Client)
 
 ## Specification ##
