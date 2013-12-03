@@ -1,6 +1,6 @@
 This tutorial describes implementation of Verse client in C language using [C API](C-API).
 
-The simplest Verse client could look lite this and we will name it _verse_client.c_:
+The simplest Verse client could look lite this and we will name it *verse_client.c*:
 
 ```c
 #include <verse.h>
