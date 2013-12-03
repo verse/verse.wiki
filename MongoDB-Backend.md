@@ -136,6 +136,22 @@ Layers and items of layers could be stored in following structure:
 }
 ```
 
+Versioning of layers would be done in different way. Each version of layer will not include all values, but it will include only changes. It is good to repeat that layers are like sparse vectors and you can indexed items with integer values.
+
+       0     1     2     3     4     5     6     7
+    +-----+-----+     +-----+           +-----+-----+
+    | 0.1 | 0.0 |     | 1.0 |           | 2.1 | 9.4 | ... version: 0
+    +-----+-----+-----+-----+-----+     +-----+-----+
+          | 0.3 | 2.6 | nil | 5.3 |           | 9.3 | ... version: 1
+          +-----+-----+-----+-----+           +-----+
+
+Previous visualization means that first version of layer includes values at indexes: {0: 0.1}, {1: 0.0}, {3: 1.0}, {6: 2.1}, {7: 9.4}. The second version has changed value at index {1: 0.3} and {7: 9.3}. The second version of layer has also new items at indexes: {2: 2.6} and {4: 5.3}. Finally second version of layer doesn't have value at index {3: _nil_}. These two versions will produce following current state of layer:
+
+       0     1     2     3     4     5     6     7
+    +-----+-----+-----+     +-----+     +-----+-----+
+    | 0.1 | 0.3 | 2.6 |     | 5.3 |     | 2.1 | 9.3 | ... current version
+    +-----+-----+-----+     +-----+     +-----+-----+
+
 ## Example ##
 
 Simple example of complete configuration could look like this:
