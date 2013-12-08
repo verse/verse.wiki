@@ -17,13 +17,13 @@ int main(void)
     /* Send connect request to the server */
     error_num = vrs_send_connect_request("localhost", "12345", 0, &my_session_id);
 
-    exit EXIT_SUCCESS;
+    return EXIT_SUCCESS;
 }
 ```
 
 If you installed verse library to the your system, then you can build previous code with following command:
 
-    gcc -o verse_client verse_client.c -lverse -lopenssl -lcrypto
+    gcc -o verse_client verse_client.c -lverse -lssl -lcrypto
 
 It is compiled now, but it will not work and it will not do anything useful. Why? We have to register several callback functions that will be called, when asynchronous event happens. Callback functions are called, when packet with come command was received from Verse server. Every type of command has corresponding callback function. We needn't to implement all callback function. It is required to add only three basic functions. OK, lets add callback functions to our _verse_client.c_.
 
