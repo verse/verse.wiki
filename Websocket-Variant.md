@@ -74,17 +74,17 @@ Scheme of proposed URI has to contain string **web** on the position of 'transpo
         USRAUTH +------auth_method=PASSWORD password=QX9#amD1----->+----+
         data    |                                                  |    |
                 |                USER_AUTH_SUCCESS                 |    V 
-           ₊----+<--------Change_R(COOKIE(Rt5#i0^f@&z2))-----------+ NEGOTIATE
-           |    |  Change_L(DED(http://khronos.org/collada.ded))   | cookie,ded
+           ₊----+<---------Change_R(TOKEN(Rt5#i0^f@&z2))-----------+ NEGOTIATE
+           |    |  Change_L(DED(http://khronos.org/collada.ded))   | token,ded
            |    |                                                  |
            V    |   Change_R(HOST(verse-web-tls://5.6.7.8:*))      |
-      NEGOTIATE +---------Confirm_R(COOKIE(Rt5#i0^f@&z2))--------->+-NEGOTIATE--+
-      cookie,ded|         Change_R(COOKIE(^DD31*$cZ6#t))           | newhost    |
+      NEGOTIATE +---------Confirm_R(TOKEN(Rt5#i0^f@&z2))---------->+-NEGOTIATE--+
+      token,ded |          Change_R(TOKEN(^DD31*$cZ6#t))           | newhost    |
                 | Confirm_L(DED(http://khronos.org/collada.ded))   |            |
                 |                                                  |            |
                 |                  Confirm_R(HOST())               |            |
     STREAM_OPEN +<---Change_L(HOST(verse-web-tls://5.6.7.8:B))-----+<-----------+
-           |    |         Confirm_R(COOKIE(^DD31*$cZ6#t))          |
+           |    |          Confirm_R(TOKEN(^DD31*$cZ6#t))          |
            |    |                                                  |
            |    |    Confirm_L(HOST(verse-web-tls://5.6.7.8:B))    |
            +--->+------------------------------------------------->+ STREAM_OPEN
