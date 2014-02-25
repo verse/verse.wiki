@@ -90,7 +90,7 @@ Following feature numbers are defined:
  * Value range: _0_ - _255_
 * *3*: URL of host defined in [RFC 1738](http://tools.ietf.org/html/rfc1738)
  * Value size: variable (string8)
-* *4*: Cookie
+* *4*: Token
  * Value size: variable (string)
 * *5*: Data Exchange Definition (DED)
  * Value size: variable (string8)
@@ -203,17 +203,17 @@ There is example of negotiation of new UDP connection using DTLS.
        USRAUTH +------auth_method=PASSWORD password=QX9#amD1----->+----+
        data    |                                                  |    |
                |                USER_AUTH_SUCCESS                 |    V 
-          ₊----+<--------Change_R(COOKIE(Rt5#i0^f@&z2))-----------+ NEGOTIATE
-          |    |  Change_L(DED(http://khronos.org/collada.ded))   | cookie,ded
+          ₊----+<---------Change_R(TOKEN(Rt5#i0^f@&z2))-----------+ NEGOTIATE
+          |    |  Change_L(DED(http://khronos.org/collada.ded))   | token,ded
           |    |                                                  |
           V    |   Change_R(HOST(verse-udp-dtls://5.6.7.8:*))     |
-     NEGOTIATE +---------Confirm_R(COOKIE(Rt5#i0^f@&z2))--------->+-NEGOTIATE--+
-     cookie,ded|         Change_R(COOKIE(^DD31*$cZ6#t))           | newhost    |
+     NEGOTIATE +---------Confirm_R(TOKEN(Rt5#i0^f@&z2))---------->+-NEGOTIATE--+
+     token,ded |          Change_R(TOKEN(^DD31*$cZ6#t))           | newhost    |
                | Confirm_L(DED(http://khronos.org/collada.ded))   |            |
                |                                                  |            |
                |                  Confirm_R(HOST())               |            |
           +----+<-Change_L(HOST(verse-udp-dtls://5.6.7.8:1234))---+<-----------|--+
-          |    |         Confirm_R(COOKIE(^DD31*$cZ6#t))          |            |  |
+          |    |         Confirm_R(TOKEN(^DD31*$cZ6#t))           |            |  |
           |    |                                                  |            |  |
           V    .                                                  .            |  |
      NEGOTIATE------>UDP:[client]:C                       UDP:[5.6.7.8]:1234<--+  |
@@ -224,14 +224,14 @@ There is example of negotiation of new UDP connection using DTLS.
                .     DTLS O-----------OPEN DTLS Connection---------->O DTLS
                .          |                                       .  |
                .          |             PAY SYN pay_id=0          .  |
-               .  REQUEST +-----Change_L(COOKIE(Rt5#i0^f@&z2))------>+----+
+               .  REQUEST +------Change_L(TOKEM(Rt5#i0^f@&z2))------>+----+
                .          |                                       .  |    |
                .          |     PAY SYN pay_id=0 ack_id=0 ack=0   .  |    v
-               .     +----+<----Confirm_L(COOKIE(Rt5#i0^f@&z2))------+ RESPOND
-               .     |    |     Change_L(COOKIE(^DD31*$cZ6#t))    .  |
+               .     +----+<-----Confirm_L(TOKEN(Rt5#i0^f@&z2))------+ RESPOND
+               .     |    |      Change_L(TOKEN(^DD31*$cZ6#t))    .  |
                .     |    |                                       .  |
                .     V    |     PAY ACK pay_id=1 ack_id=0 ack=0   .  |
-               . PARTOPEN +-----Confirm_L(COOKIE(^DD31*$cZ6#t))----->+----+
+               . PARTOPEN +------Confirm_L(TOKEN(^DD31*$cZ6#t))----->+----+
                .          |                                       .  |    |
                .          |     PAY ACK pay_id=1 ack_id=1 ack=1   .  |    V
           +----------+----+<-----------------------------------------+ OPEN
