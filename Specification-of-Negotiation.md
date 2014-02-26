@@ -206,25 +206,34 @@ There is example of negotiation of new UDP connection using DTLS.
           ₊----+<---------Change_R(TOKEN(Rt5#i0^f@&z2))-----------+ NEGOTIATE
           |    |  Change_L(DED(http://khronos.org/collada.ded))   | token,ded
           |    |                                                  |
+          |    |    UDP:[client]:1234                             |
+          |    |          o                                       |
+          |    |          |                                       |
+          |    |          .                                       |
+          |    |  Change_L(HOST(verse-udp-dtls://1.2.3.4:1234))   |
           V    |   Change_R(HOST(verse-udp-dtls://5.6.7.8:*))     |
      NEGOTIATE +---------Confirm_R(TOKEN(Rt5#i0^f@&z2))---------->+-NEGOTIATE--+
      token,ded |          Change_R(TOKEN(^DD31*$cZ6#t))           | newhost    |
                | Confirm_L(DED(http://khronos.org/collada.ded))   |            |
-               |                                                  |            |
-               |                  Confirm_R(HOST())               |            |
-          +----+<-Change_L(HOST(verse-udp-dtls://5.6.7.8:1234))---+<-----------|--+
+               |          .                                       |            |
+               |  Confirm_L(HOST(verse-udp-dtls://1.2.3.4:1234))  |            |
+               |          .       Confirm_R(HOST())               |            |
+          +----+<-Change_L(HOST(verse-udp-dtls://5.6.7.8:5678))---+<-----------|--+
           |    |         Confirm_R(TOKEN(^DD31*$cZ6#t))           |            |  |
-          |    |                                                  |            |  |
-          V    .                                                  .            |  |
-     NEGOTIATE------>UDP:[client]:C                       UDP:[5.6.7.8]:1234<--+  |
-     newhost   .          o                                       .  o            |
+          |    |          .                                       |            |  |
+          V    .          |                                       .            |  |
+     NEGOTIATE----------->+                               UDP:[5.6.7.8]:5678<--+  |
+     newhost   .          |                                       .  o            |
                .          |                                       .  |            |
+               .          |              PACKET WITHOUT COMMANDS  .  |            |
+               .          |       X<---------------------------------O            |
+               .          |    Firewall                           .  |            |
                .   CLOSED +                                       .  + LISTEN-----+
                .          |                                       .  |
                .     DTLS O-----------OPEN DTLS Connection---------->O DTLS
                .          |                                       .  |
                .          |             PAY SYN pay_id=0          .  |
-               .  REQUEST +------Change_L(TOKEM(Rt5#i0^f@&z2))------>+----+
+               .  REQUEST +------Change_L(TOKEN(Rt5#i0^f@&z2))------>+----+
                .          |                                       .  |    |
                .          |     PAY SYN pay_id=0 ack_id=0 ack=0   .  |    v
                .     +----+<-----Confirm_L(TOKEN(Rt5#i0^f@&z2))------+ RESPOND
@@ -252,7 +261,57 @@ There is example of negotiation of new UDP connection using DTLS.
                .                                                  .
 
 
-* New port could be random number from range 1000-65536, but this approach could bring some problems to state firewall configuration. Tricky solution use property of state firewalls. For every new connection client and server generates random port number using following code:
+New port could be random number from range 1000-65536, but this approach could bring some problems to firewall configuration. To avoid problems with firewall it is used property of state firewalls. When client sends new UDP packet, then client's state firewall remembers this UDP packet. It remembers following items: source address, source port, destination address and destination port. Server leaked in the UDP packet, because it's firewall configuration allow this. When response UDP packet is received from server, then state firewall will look to the table of UDP outgoing packets and it will find corresponding packet sent to the server. Thus this packet will be leaked in.
+
+
+      UDP client                                          UDP server
+    (1.2.3.4:1234)                                      (5.6.7.8:5678)
+          o                                                   o
+          |                                                   |
+          |             src_addr: 1.2.3.4 src_port:1234       |
+          O-+------------------------------------------------>+----+
+          | |           dst_addr: 5.6.7.8 dst_port:5678       |    |
+          | |                                                 |    |
+          | |  +-------------------------------------------+  |    |
+          | |  |        State Firewall Table (UDP)         |  |    |
+          | |  +----------+----------+----------+----------+  |    |
+          | |  | src_addr | src_port | dst_addr | dst_port |  |    |
+          | |  +----------+----------+----------+----------+  |    |
+          | +->|  1.2.3.4 |   1234   |  5.6.7.8 |   5678   |  |    |
+          |    +----------+----------+----------+----------+  |    |
+          |      |    ^                                       |    |
+          |      v    |   src_addr: 5.6.7.8 src_port:5678     |    |
+          +<-----+    +---------------------------------------O<---+
+          |               dst_addr: 1.2.3.4 dst_port:1234     |
+          |                                                   |
+          .                                                   .
+
+
+How to use this property to open random UDP port at server? When we don't use only UDP, but TCP connection is used for user authentication and negotiation as Verse protocol do, then UDP ports used by client and server can be negotiated at TCP connection. When server sends first UDP packet with negotiated destination and source port, then firewall at client will drop this packet, but state firewall of server will add this packet to it's table. Thus "response" from client will be leaked in and UDP communication can start.
+
+
+      UDP client                                          UDP server
+    (1.2.3.4:1234)                                      (5.6.7.8:5678)
+          o                                                   o
+          |                                                   |
+          | Drop       src_addr: 5.6.7.8 src_port:5678        |
+          | by X<-----------------------------------------+---+
+          | Firewall   dst_addr: 1.2.3.4 dst_port:1234    |   |
+          |                                               |   |
+          |    src_addr: 1.2.3.4 src_port:1234            V   |
+          +-----------------------------------------------+-->+----+
+          |    dst_addr: 5.6.7.8 dst_port:5678                |    |
+          |                                                   |    |
+          |            src_addr: 5.6.7.8 src_port:5678        |    |
+          +<--------------------------------------------------+<---+
+          |            dst_addr: 1.2.3.4 dst_port:1234        |
+          |                                                   |
+          .                                                   .
+
+
+What is benefit of previous solution? It is possible to have hundreds of UDP connection at server and each connection could use it's own socket. There can not be usually more then 1000 opened sockets, because operating system has limits for maximal number of opened files/sockets. This limitation could be tweaked at Linux using `ulimit -n <max_number_of_opened_sockets>`.
+
+Some implementation notes: for every new connection client and server has to generate random port number using following code:
 
 ```c
 struct sockaddr_in sock_addr;
@@ -270,4 +329,4 @@ getsockname(socketfd, (struct sockaddr *)&sock_addr, &addr_len);
 port = ntohs(sock_addr.sin_port);
 ```
 
-When verse server is behind firewall, then simple and reliable solution is following. Port number for new connection could be random number form smaller range (e.g.: 20000-20019). Then there could be only 20 UDP sockets, that has to be shared between connections.
+When verse server is behind stateless firewall, then previous solution could not be used. In this situation it is possible to use simple and reliable solution. Port number for new connection could be random number from smaller range (e.g.: 20000-20019). Then there could be only 20 UDP sockets, that has to be shared between connections.
