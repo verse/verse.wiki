@@ -251,4 +251,23 @@ There is example of negotiation of new UDP connection using DTLS.
                |                                                  |
                .                                                  .
 
-* New port could be random number from range 1000-65536, but this approach bring problems to firewall configuration. When verse server is behind firewall, then new port number could be random number form smaller range, for example 2000-2019, but there could be only 20 connection at once.
+
+* New port could be random number from range 1000-65536, but this approach could bring some problems to state firewall configuration. Tricky solution use property of state firewalls. For every new connection client and server generates random port number using following code:
+
+```c
+struct sockaddr_in sock_addr;
+socklen_t addr_len;
+unsigned short port;
+
+sock_addr.sin_family = AF_INET;
+sock_addr.sin_addr.s_addr = htonl(INADDR_ANY);
+sock_addr.sin_port = 0;
+
+bind(socketfd, (struct sockaddr *)&sock_addr, sizeof(sock_addr));
+
+addr_len = sizeof(sock_addr);
+getsockname(socketfd, (struct sockaddr *)&sock_addr, &addr_len);
+port = ntohs(sock_addr.sin_port);
+```
+
+When verse server is behind firewall, then simple and reliable solution is following. Port number for new connection could be random number form smaller range (e.g.: 20000-20019). Then there could be only 20 UDP sockets, that has to be shared between connections.
