@@ -261,7 +261,7 @@ There is example of negotiation of new UDP connection using DTLS.
                .                                                  .
 
 
-New port could be random number from range 1000-65536, but this approach could bring some problems to firewall configuration. To avoid problems with firewall it is used property of state firewalls. When client sends new UDP packet, then client's state firewall remembers this UDP packet. It remembers following items: source address, source port, destination address and destination port. Server leaked in the UDP packet, because it's firewall configuration allow this. When response UDP packet is received from server, then state firewall will look to the table of UDP outgoing packets and it will find corresponding packet sent to the server. Thus this packet will be leaked in.
+New port could be random number from range 1000-65536, but this approach could bring some problems to firewall configuration. To avoid problems with firewall it is used property of statefull firewalls. When client sends new UDP packet, then client's statefull firewall remembers this UDP packet. It remembers following items: source address, source port, destination address and destination port. Server leaked in the UDP packet, because it's firewall configuration allow this. When response UDP packet is received from server, then statefull firewall will look to the table of UDP outgoing packets and it will find corresponding packet sent to the server. Thus this packet will be leaked in.
 
 
       UDP client                                          UDP server
@@ -273,7 +273,7 @@ New port could be random number from range 1000-65536, but this approach could b
           | |           dst_addr: 5.6.7.8 dst_port:5678       |    |
           | |                                                 |    |
           | |  +-------------------------------------------+  |    |
-          | |  |        State Firewall Table (UDP)         |  |    |
+          | |  |      Statefull Firewall Table (UDP)       |  |    |
           | |  +----------+----------+----------+----------+  |    |
           | |  | src_addr | src_port | dst_addr | dst_port |  |    |
           | |  +----------+----------+----------+----------+  |    |
@@ -287,7 +287,7 @@ New port could be random number from range 1000-65536, but this approach could b
           .                                                   .
 
 
-How to use this property to open random UDP port at server? When we don't use only UDP, but TCP connection is used for user authentication and negotiation as Verse protocol do, then UDP ports used by client and server can be negotiated at TCP connection. When server sends first UDP packet with negotiated destination and source port, then firewall at client will drop this packet, but state firewall of server will add this packet to it's table. Thus "response" from client will be leaked in and UDP communication can start.
+How to use this property to open random UDP port at server? When we don't use only UDP, but TCP connection is used for user authentication and negotiation as Verse protocol do, then UDP ports used by client and server can be negotiated at TCP connection. When server sends first UDP packet with negotiated destination and source port, then firewall at client will drop this packet, but statefull firewall of server will add this packet to it's table. Thus "response" from client will be leaked in and UDP communication can start.
 
 
       UDP client                                          UDP server
