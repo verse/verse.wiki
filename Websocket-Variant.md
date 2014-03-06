@@ -91,3 +91,9 @@ Scheme of proposed URI has to contain string **web** on the position of 'transpo
                 |                                                  |
                 .                                                  .
                 .                                                  .
+
+### State Machine ###
+
+To simplify implementation of Verse WebSocket client library the state machine is described in following diagram:
+
+![WebSocket State Machine](https://dl.dropboxusercontent.com/u/369894/client_state_machine.png)
