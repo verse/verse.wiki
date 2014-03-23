@@ -115,7 +115,7 @@ To reconcile the preference lists, select the first entry in the server's list t
 
 ## Retransmission ##
 
-When negotiation is used at datagram connection, then only Change commands are retransmitted. The loss of packet is detected with timeout during handshake and bad Pyload ID during OPEN state. Confirm commands are never retransmitted.
+When negotiation is used at datagram connection, then only Change commands are retransmitted. The loss of packet is detected with timeout during handshake and bad Payload ID during OPEN state. Confirm commands are never retransmitted.
 
 ## Examples of Negotiation ##
 
@@ -154,7 +154,7 @@ Following example is similar to previous example, but client requests change of 
        .                                            .
 
 *Notes:*
-* Design of the negotiation was inspired by neogotiation of [DCCP protocol](http://tools.ietf.org/html/rfc4340#section-6)
+* Design of the negotiation was inspired by negotiation of [DCCP protocol](http://tools.ietf.org/html/rfc4340#section-6)
 * Number of values in preference list should be limited somehow. It is proposed to limit length of negotiate command to 48 bytes.
 
 ## Complete Negotiation of New UDP Connection ##
@@ -180,7 +180,9 @@ where *url* has several important parts:
 * *port number*: this could be _*_, number or string from _/etc/services_
  * client can use * in its request, then server has to pick some free port
 
-There is example of negotiation of new UDP connection using DTLS.
+### Negotiation of New UDP Connection and Statefull Firewalls ###
+
+There is example of negotiation of new UDP connection using DTLS using punch holing in statefull firewall. Disadvantage of this solution is that it doesn't work for clients behind NATs. It can be used only for client with public IP addresses.
 
 
            (1.2.3.4)                                          (5.6.7.8)
@@ -328,5 +330,7 @@ addr_len = sizeof(sock_addr);
 getsockname(socketfd, (struct sockaddr *)&sock_addr, &addr_len);
 port = ntohs(sock_addr.sin_port);
 ```
+
+### Negotiation of New UDP Connection and Stateless Firewalls ##
 
 When verse server is behind stateless firewall, then previous solution could not be used. In this situation it is possible to use simple and reliable solution. Port number for new connection could be random number from smaller range (e.g.: 20000-20019). Then there could be only 20 UDP sockets, that has to be shared between connections.
