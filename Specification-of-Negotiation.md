@@ -218,6 +218,7 @@ There is example of negotiation of new UDP connection using DTLS using punch hol
      token,ded |          Change_R(TOKEN(^DD31*$cZ6#t))           | newhost    |
                | Confirm_L(DED(http://khronos.org/collada.ded))   |            |
                |          .                                       |            |
+               |          .                                       |            |
                |  Confirm_L(HOST(verse-udp-dtls://1.2.3.4:1234))  |            |
                |          .       Confirm_R(HOST())               |            |
           +----+<-Change_L(HOST(verse-udp-dtls://5.6.7.8:5678))---+<-----------|--+
@@ -316,9 +317,12 @@ What is benefit of previous solution? It is possible to have hundreds of UDP con
 Some implementation notes: for every new connection client and server has to generate random port number using following code:
 
 ```c
+int socketfd;
 struct sockaddr_in sock_addr;
 socklen_t addr_len;
 unsigned short port;
+
+socketfd = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
 
 sock_addr.sin_family = AF_INET;
 sock_addr.sin_addr.s_addr = htonl(INADDR_ANY);
@@ -331,6 +335,12 @@ getsockname(socketfd, (struct sockaddr *)&sock_addr, &addr_len);
 port = ntohs(sock_addr.sin_port);
 ```
 
-### Negotiation of New UDP Connection and Stateless Firewalls ##
+When client is behind NAT and it is not possible to punch hole statefull firewall, because NAT changes source port of UDP packets, then Verse server should fallback for this client to solution described in following section about stateless firewalls. How to detect that client is behind NAT? The client should send it's own IP address in proposed ChangeL command. When this IP address is different from source IP address in TCP header, then it is clear that client is behind NAT. Client can get it's own IP address used for communication with Verse server from received TCP messages.
 
-When verse server is behind stateless firewall, then previous solution could not be used. In this situation it is possible to use simple and reliable solution. Port number for new connection could be random number from smaller range (e.g.: 20000-20019). Then there could be only 20 UDP sockets, that has to be shared between connections.
+### Negotiation of New UDP Connection and Stateless Firewalls ###
+
+When Verse server is behind stateless firewall, then previous solution could not be used. In this situation it is possible to use simple and reliable solution. Port number for new connection could be random number from smaller range (e.g.: 20000-20019). Then there could be only 20 UDP sockets, that has to be shared between connections.
+
+### Negotiation of New UDP Connection and Dynamic Firewalls ###
+
+The most solid solution would incorporate communication of Verse server and dynamic firewall (e.g.: [FirewallD](https://fedorahosted.org/firewalld/)). This solution could use range number of ports and thus UDP socket per connection and it could be also used for clients behind NATs.
