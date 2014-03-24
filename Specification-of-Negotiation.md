@@ -335,7 +335,60 @@ getsockname(socketfd, (struct sockaddr *)&sock_addr, &addr_len);
 port = ntohs(sock_addr.sin_port);
 ```
 
-When client is behind NAT and it is not possible to punch hole statefull firewall, because NAT changes source port of UDP packets, then Verse server should fallback for this client to solution described in following section about stateless firewalls. How to detect that client is behind NAT? The client should send it's own IP address in proposed ChangeL command. When this IP address is different from source IP address in TCP header, then it is clear that client is behind NAT. Client can get it's own IP address used for communication with Verse server from received TCP messages.
+When client is behind NAT and it is not possible to punch hole statefull firewall, because NAT changes source port of UDP packets, then Verse server should fallback for this client to solution described in following section about stateless firewalls. How to detect that client is behind NAT? The client should send it's own IP address in proposed ChangeL command. When this IP address is different from source IP address in TCP header, then it is clear that client is behind NAT. Client can get it's own IP address used for communication with Verse server after TCP handshake is performed (system call connect() was called) using following code:
+
+```c
+struct sockaddr_in server_tcp_sock_addr4;
+struct sockaddr_in client_tcp_sock_addr4;
+int tcp_socketdf;
+socklen_t addr_len;
+unsigned short port;
+char str_addr[INET_ADDRSTRLEN];
+
+tcp_socketfd = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP)
+
+memset(&server_tcp_sock_addr4, 0, sizeof(struct sockaddr_in));
+server_tcp_sock_addr4.sin_family = AF_INET;
+server_tcp_sock_addr4.sin_addr.s_addr = inet_addr("127.0.0.1");
+server_tcp_sock_addr4.sin_port = 12345;
+
+connect(tcp_socketfd, (struct sockaddr*)&server_tcp_sock_addr4, sizeof(client_tcp_sock_addr4));
+
+memset(&client_tcp_sock_addr4, 0, sizeof(client_tcp_sock_addr4));
+client_tcp_sock_addr4.sin_family = AF_INET;
+client_tcp_sock_addr4.sin_addr.s_addr = htonl(INADDR_ANY);;
+client_tcp_sock_addr4.sin_port = 0;
+
+bind(tcp_socketfd, (struct sockaddr *)&client_tcp_sock_addr4, sizeof(client_tcp_sock_addr4));
+
+addr_len = sizeof(client_tcp_sock_addr4);
+getsockname(socketfd, (struct sockaddr *)&client_tcp_sock_addr4, &addr_len);
+inet_ntop(AF_INET, &(client_tcp_sock_addr4.sin_addr), str_addr, sizeof(str_addr));
+port = ntohs(client_tcp_sock_addr4.sin_port);
+```
+
+Server gets client's IP address, when TCP handshake is performed and system call accept() is called:
+
+```c
+struct sockaddr_in client_tcp_sock_addr4;
+int tcp_socketdf, client_sockfd;
+socklen_t addr_len;
+
+tcp_socketfd = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+
+memset(&server_tcp_sock_addr4, 0, sizeof(struct sockaddr_in));
+server_tcp_sock_addr4.sin_family = AF_INET;
+server_tcp_sock_addr4.sin_addr.s_addr = htonl(INADDR_ANY);
+server_tcp_sock_addr4.sin_port = htons(PORT);
+
+bind(tcp_socketfd, (struct sockaddr*)&server_tcp_sock_addr4, sizeof(server_tcp_sock_addr4));
+
+listen(tcp_socketfd, 10);
+
+client_socketfd = accept(tcp_socketfd, (struct sockaddr*)&client_tcp_sock_addr4, &addr_len);
+```
+
+> Note: Previsou examples was simplified and uses only IPv4. Comparing addresses could be more complicated too, because server can use IPv6 and dualstack does address conversation when client uses onlu IPv4 e.g.: 127.0.0.1 is transformed to ::ffff:127.0.0.1.
 
 ### Negotiation of New UDP Connection and Stateless Firewalls ###
 
