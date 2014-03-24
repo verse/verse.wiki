@@ -314,7 +314,7 @@ How to use this property to open random UDP port at server? When we don't use on
 
 What is benefit of previous solution? It is possible to have hundreds of UDP connection at server and each connection could use it's own socket. There can not be usually more then 1000 opened sockets, because operating system has limits for maximal number of opened files/sockets. This limitation could be tweaked at Linux using `ulimit -n <max_number_of_opened_sockets>`.
 
-Some implementation notes: for every new connection client and server has to generate random port number using following code:
+Some implementation notes: for every new connection server has to generate random port number using following code:
 
 ```c
 int socketfd;
