@@ -1,8 +1,13 @@
 # Node Commands #
 
+Node commands are commands used for creating/destroying of nodes. This group of commands also includes commands used for changing properties nodes and relations between nodes and users.
+
 ## Node Create ##
 
-Following command is used for creating new node.
+Following command is used for creating new node. Client sends this command, when creating of new node at Verse server is requested. Creating of new node is guaranteed, when resource limit at Verse server are not exceeded. Verse server sends this command in two cases.
+
+1. New node is created at Verse server
+2. Client was subscribed to node including child nodes
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
@@ -25,7 +30,7 @@ Following command is used for creating new node.
 Items of this command has following purpose:
 
 * *OpCode:* identifier of this command type.
-* *Lenght:* minimal length of this command.
+* *Length:* minimal length of this command.
 * *Share:* the length of address in bytes that is shared between commands with same OpCode.
 * *User ID:* the unique identifier of owner of this node. When verse client sends this command to the server, then this ID has to be same as ID of client user.
 * *Parent ID:* the unique identifier of node that is parent of this node. When verse client sends this command to the server, then this ID has to be same as ID of client avatar node.
@@ -33,6 +38,8 @@ Items of this command has following purpose:
 * *Custom Type:* user defined type of this node. Nodes created by client can have *Custom Type* in range 32-65535. Lower values are reserved for special nodes created by server (User Nodes, Avatar Nodes, etc.).
 
 ## Node Destroy ##
+
+Following command is used for destroying existing node. Clients sends this command, when destroying of existing node is requested. Server send this command, when node was destroyed.
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
@@ -44,7 +51,13 @@ Items of this command has following purpose:
     |                            Node ID                            |
     +---------------+---------------+---------------+---------------+
 
+* *OpCode:* identifier of this command type.
+* *Length:* minimal length of this command.
+* *Node ID:* the unique identifier of node that will be deleted or was deleted.
+
 ## Node Subscribe ##
+
+Only client sends following command, when it wants to subscribe to data stored in node.
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
@@ -60,7 +73,15 @@ Items of this command has following purpose:
     |                             CRC32                             |
     +---------------+---------------+---------------+---------------+
 
+* *OpCode:* identifier of this command type.
+* *Length:* minimal length of this command.
+* *Node ID:* the unique identifier of node
+* *Version:* the version of node (not supported yet, should be 0)
+* *CRC32:* CRC32 sum of data stored in node (not supported yet, should be 0)
+
 ## Node Unsubscribe ##
+
+Client sends following code, when client is no more interested in data stored in node.
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
@@ -76,7 +97,15 @@ Items of this command has following purpose:
     |                             CRC32                             |
     +---------------+---------------+---------------+---------------+
 
+* *OpCode:* identifier of this command type.
+* *Length:* minimal length of this command.
+* *Node ID:* the unique identifier of node
+* *Version:* the version of node (not supported yet, should be 0)
+* *CRC32:* CRC32 sum of data stored in node (not supported yet, should be 0)
+
 ## Node Link ##
+
+This command is sent, when node changes it's own parent node. This command can be sent by client and server.
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -91,6 +120,12 @@ Items of this command has following purpose:
     +---------------+---------------+---------------+---------------+
     |                          Child Node ID                        |
     +---------------+---------------+---------------+---------------+
+
+* *OpCode:* identifier of this command type.
+* *Length:* minimal length of this command.
+* *Share:* the length of address in bytes that is shared between commands with same OpCode.
+* *Parent Node ID:* ID of new parent node
+* *Child Node ID:* ID of node changing it's own node
 
 ## Node Permissions ##
 
