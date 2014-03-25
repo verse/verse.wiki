@@ -9,6 +9,8 @@ Following command is used for creating new node. Client sends this command, when
 1. New node is created at Verse server
 2. Client was subscribed to node including child nodes
 
+Command for creating new node has following structure
+
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
     +---------------+
