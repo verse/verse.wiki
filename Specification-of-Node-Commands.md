@@ -1,6 +1,6 @@
 # Node Commands #
 
-Node commands are commands used for creating/destroying of nodes. This group of commands also includes commands used for changing properties nodes and relations between nodes and users.
+Node commands are commands used for creating/destroying of nodes. This group of commands also includes commands used for changing properties nodes and relations between nodes and users. Keep in mind that sending any of command does not guarantee changing setting required value. You can be sure about changing of node value only in situation, when server send corresponding command back to you.
 
 ## Node Create ##
 
@@ -36,6 +36,8 @@ Items of this command has following purpose:
 * *Parent ID:* the unique identifier of node that is parent of this node. When verse client sends this command to the server, then this ID has to be same as ID of client avatar node.
 * *Node ID:* the unique identifier of node. When verse client sends this command to the server, then this item has to have value -1 (0xFFFFFFFF).
 * *Custom Type:* user defined type of this node. Nodes created by client can have *Custom Type* in range 32-65535. Lower values are reserved for special nodes created by server (User Nodes, Avatar Nodes, etc.).
+
+> Node: All items of commands marked with * can be shared, when command compression is used.
 
 ## Node Destroy ##
 
@@ -129,6 +131,8 @@ This command is sent, when node changes it's own parent node. This command can b
 
 ## Node Permissions ##
 
+This commands is used for setting or changing user permissions for specific node.
+
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +---------------+
@@ -145,7 +149,16 @@ This command is sent, when node changes it's own parent node. This command can b
     |                           Node ID                             |
     +---------------+---------------+---------------+---------------+
 
+* *OpCode:* identifier of this command type.
+* *Length:* minimal length of this command.
+* *Share:* the length of address in bytes that is shared between commands with same OpCode.
+* *User ID:* permissions will be granted to user with this user ID
+* *Permissions:* new permissions
+* *Node ID:* ID of node with new permissions
+
 ## Node Umask ##
+
+When new node is created, then owner of the node can read and write to the node. Access permission for other users is influenced by access permission of fake user called "Other Users". Default access permissions for "Other Users" is read-only. Following command can be used for setting access permission for "other users" for new node.
 
      0 1 2 3 4 5 6 7
     +---------------+
@@ -156,7 +169,13 @@ This command is sent, when node changes it's own parent node. This command can b
     |  Permissions  |
     +---------------+
 
+* *OpCode:* identifier of this command type.
+* *Length:* minimal length of this command.
+* *Permissions:* new default permissions for other users
+
 ## Node Owner ##
+
+Following command can be used for setting new owner of node. Only owner of the node can change owner to other user.
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
@@ -172,7 +191,17 @@ This command is sent, when node changes it's own parent node. This command can b
     |                           Node ID                             |
     +---------------+---------------+---------------+---------------+
 
+* *OpCode:* identifier of this command type.
+* *Length:* minimal length of this command.
+* *Share:* the length of address in bytes that is shared between commands with same OpCode.
+* *User ID:* new owner of the node
+* *Node ID:* ID of node with new owner
+
+> Note: Changing of node owner will be changed in the future, because new owner can not decline ownership of the node. Thus new specification of changing node ownership will incorporate some negotiation between clients.
+
 ## Node Lock ##
+
+Following command could be used for locking node. Client can lock node, when client has write permissions to node and node is not already locked by other client.
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -188,7 +217,15 @@ This command is sent, when node changes it's own parent node. This command can b
     |                           Node ID                             |
     +---------------+---------------+---------------+---------------+
 
+* *OpCode:* identifier of this command type.
+* *Length:* minimal length of this command.
+* *Share:* the length of address in bytes that is shared between commands with same OpCode.
+* *Avatar ID:* ID of client locking node. When client sends this command, then this value has to be equal to it's own avatar ID.
+* *Node ID:* ID of node that will be locked
+
 ## Node Unlock ##
+
+Following code could be used for unlocking node. Client can unlock node, which is already locked by this client.
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -204,7 +241,15 @@ This command is sent, when node changes it's own parent node. This command can b
     |                           Node ID                             |
     +---------------+---------------+---------------+---------------+
 
+* *OpCode:* identifier of this command type.
+* *Length:* minimal length of this command.
+* *Share:* the length of address in bytes that is shared between commands with same OpCode.
+* *Avatar ID:* ID of client unlocking node. When client sends this command, then this value has to be equal to it's own avatar ID.
+* *Node ID:* ID of node that will be unlocked
+
 ## Node Priority ##
+
+When client change priority of node, then this information will be sent to the server by following command. This code is never received from server. Node priority is property that is session specific.
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -219,3 +264,9 @@ This command is sent, when node changes it's own parent node. This command can b
     +---------------+---------------+---------------+---------------+
     |                           Node ID                             |
     +---------------+---------------+---------------+---------------+
+
+* *OpCode:* identifier of this command type.
+* *Length:* minimal length of this command.
+* *Share:* the length of address in bytes that is shared between commands with same OpCode.
+* *Priority:* new priority of the node
+* *Node ID:* ID of node that will have new priority for this session
