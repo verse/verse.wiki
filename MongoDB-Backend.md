@@ -3,26 +3,26 @@ Current implementation of Verse serve does not save any data on disk. Everything
 From previous reasons we plan to use NoSQL database called [MongoDB](http://www.mongodb.org/).
 
 ## Proposed Document Structure ##
-All Verse entities like node, tag groups, tags and layers will be stored in following structure.
+
+All Verse entities like node, tag groups, tags and layers will be stored in collections. There will be collection for nodes, collection for tag groups and collection for layers.
 
 ```json
-{
-  "server_id": "verse.tul.cz:12345",
-  "nodes": [
-    {
-      "node_id": 4294967296,
-      "versions": [],
-      "tag_groups": [],
-      "layers": []
-    },
-    {
-      "node_id": 67374,
-      "versions": [],
-      "tag_groups": [],
-      "layers": []
-    },
-  ]
-}
+"nodes": [
+  {
+    "node_id": 4294967296,
+    "custom_type": 54784,
+    "versions": [],
+    "tag_groups": [],
+    "layers": []
+  },
+  {
+    "node_id": 67374,
+    "custom_type": 54785,
+    "versions": [],
+    "tag_groups": [],
+    "layers": []
+  }
+]
 ```
 
 It means that all nodes will be stored in collection. Own data of node (owner, permissions, parent nodes, etc.) will be stored in collection called `versions`. Thus database will store last **N** versions of node due to Verse server configuration. Items `tag_groups` and `layers` will store collection of versioned tag groups and layers.
@@ -58,7 +58,6 @@ Own node data will be stored in following structure:
   "version": 6,
   "crc32": 587412,
   "owner_id": 1001,
-  "custom_type": 54784,
   "permissions": [
     {
       "user_id": 1002,
@@ -69,13 +68,11 @@ Own node data will be stored in following structure:
       "perm": 0
     }
   ],
-  "parent_node_id": 3,
   "child_node_ids": [547514, 547515, 547516],
   "tag_groups": [0, 1, 4],
   "layers": [0, 1]
 }
 ```
-> **Note:** items `parent_node_id` and `child_node_ids` contains duplicity of information and could lead to inconsistency of data, when server crashes.
 
 ### Tag Group and Tag Data ###
 
@@ -83,6 +80,7 @@ Tag groups and tags will be stored in following structure:
 
 ```json
 {
+  "node_id": 65540,
   "version": 0,
   "crc32": 1384277,
   "custom_type": 46972,
@@ -111,12 +109,12 @@ Layers and items of layers could be stored in following structure:
 
 ```json
 {
+  "node_id": 65540,
   "layer_id": 0,
   "versions": [
     {
       "version": 4294967296,
       "crc32": 0,
-      "parent_layer_id": null,
       "child_layers": [],
       "data_type": "Float32",
       "vec_size": 3,
@@ -158,46 +156,53 @@ Simple example of complete configuration could look like this:
 
 ```json
 {
-  "server_id": "verse.tul.cz:12345",
-  "nodes": [
-    {
-      "node_id": 70345,
-      "versions": [
-        {
-          "version": 3,
-          "crc32": 564892,
-          "tag_groups": [0]
-        }
-      ],
-      "tag_groups": [
-        {
-          "tg_id": 0,
-          "versions": [
-            {
-              "version": 0,
-              "tags": [
-                {
-                  "tag_id": 0,
-                  "data_type": "Uint8",
-                  "count": 1,
-                  "custom_type": 8752,
-                  "data": [56]
-                },
-                {
-                  "tag_id": 1,
-                  "data_type": "Float32",
-                  "count": 3,
-                  "custom_type": 45127,
-                  "data": [43.01, -23.34, 0.01]
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "layers": [
-      ]
-    }
-  ]
+"nodes": [
+  {
+    "node_id": 70345,
+    "versions": [
+      {
+        "version": 3,
+        "crc32": 564892,
+        "tag_groups": [0]
+      }
+    ]
+  }
+],
+"tag_groups": [
+  {
+    "tg_id": 0,
+    "versions": [
+      {
+        "version": 0,
+        "tags": [
+          {
+            "tag_id": 0,
+            "data_type": "Uint8",
+            "count": 1,
+            "custom_type": 8752,
+            "data": [56]
+          },
+          {
+            "tag_id": 1,
+            "data_type": "Float32",
+            "count": 3,
+            "custom_type": 45127,
+            "data": [43.01, -23.34, 0.01]
+          }
+        ]
+      }
+    ]
+  }
+],
+"layers": []
 }
 ```
+
+### User Authentication ###
+
+It is recommended to protect database with username and password.
+
+### Important Links ###
+
+* http://docs.mongodb.org/manual/tutorial/add-user-administrator/
+* http://docs.mongodb.org/manual/tutorial/add-user-to-database/
