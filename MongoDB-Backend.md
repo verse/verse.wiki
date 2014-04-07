@@ -9,7 +9,7 @@ All Verse entities like node, tag groups, tags and layers will be stored in coll
 ```json
 "nodes": [
   {
-    "node_id": 4294967296,
+    "node_id": 67370,
     "custom_type": 54784,
     "versions": [],
     "tag_groups": [],
@@ -55,22 +55,28 @@ Own node data will be stored in following structure:
 
 ```json
 {
-  "version": 6,
-  "crc32": 587412,
-  "owner_id": 1001,
-  "permissions": [
+  "node_id": 67374,
+  "custom_type": 54785,
+  "versions:" [
     {
-      "user_id": 1002,
-      "perm": 3
+      "version": 6,
+      "crc32": 587412,
+      "owner_id": 1001,
+      "permissions": [
+        {
+          "user_id": 1002,
+          "perm": 3
+        },
+        {
+          "user_id": 65535,
+          "perm": 0
+        }
+      ],
+      "child_node_ids": [547514, 547515, 547516],
+      "tag_groups": [0, 1, 4],
+      "layers": [0, 1]
     },
-    {
-      "user_id": 65535,
-      "perm": 0
-    }
-  ],
-  "child_node_ids": [547514, 547515, 547516],
-  "tag_groups": [0, 1, 4],
-  "layers": [0, 1]
+  ]
 }
 ```
 
@@ -200,7 +206,12 @@ Simple example of complete configuration could look like this:
 
 ### User Authentication ###
 
-It is recommended to protect database with username and password.
+It is recommended to protect database with username and password. It is possible
+to do this using command Mongo console `mongo`:
+
+    $ mongo
+    use verse_server_localhost
+    db.addUser( { user: "verse", pwd: "super_secret_pass", roles: [ "readWrite" ] } )
 
 ### Important Links ###
 
