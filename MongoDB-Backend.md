@@ -93,7 +93,7 @@ Tag groups and tags will be stored in following structure:
     {
       "version": 0,
       "crc32": 1384277,
-        "tags": [
+      "tags": [
         {
           "tag_id": 0,
           "data_type": "Uint8",
