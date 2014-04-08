@@ -87,24 +87,27 @@ Tag groups and tags will be stored in following structure:
 ```json
 {
   "node_id": 65540,
-  "version": 0,
-  "crc32": 1384277,
+  "taggroup_id": 2,
   "custom_type": 46972,
-  "tags": [
-    {
-      "tag_id": 0,
-      "data_type": "Uint8",
-      "count": 1,
-      "custom_type": 8752,
-      "data": [56]
-    },
-    {
-      "tag_id": 1,
-      "data_type": "Float32",
-      "count": 3,
-      "custom_type": 45127,
-      "data": [43.01, -23.34, 0.01]
-    }
+  "versions": [
+    "version": 0,
+    "crc32": 1384277,
+      "tags": [
+      {
+        "tag_id": 0,
+        "data_type": "Uint8",
+        "count": 1,
+        "custom_type": 8752,
+        "data": [56]
+      },
+      {
+        "tag_id": 1,
+        "data_type": "Float32",
+        "count": 3,
+        "custom_type": 45127,
+        "data": [43.01, -23.34, 0.01]
+      }
+    ]
   ]
 }
 ```
@@ -117,14 +120,14 @@ Layers and items of layers could be stored in following structure:
 {
   "node_id": 65540,
   "layer_id": 0,
+  "custom_type": 372819,
+  "data_type": "Float32",
+  "vec_size": 3,
   "versions": [
     {
       "version": 4294967296,
       "crc32": 0,
       "child_layers": [],
-      "data_type": "Float32",
-      "vec_size": 3,
-      "custom_type": 372819,
       "values": [
         {
           "id": 3,
