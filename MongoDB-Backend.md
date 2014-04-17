@@ -208,7 +208,12 @@ Simple example of complete configuration could look like this:
 
 ### User Authentication ###
 
-It is recommended to protect database with username and password.
+It is recommended to protect database with username and password. It is possible
+to do this using command Mongo console `mongo`:
+
+    $ mongo
+    use verse_server_localhost
+    db.addUser( { user: "verse", pwd: "super_secret_pass", roles: [ "readWrite" ] } )
 
 ### Important Links ###
 
