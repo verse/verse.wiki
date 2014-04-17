@@ -4,25 +4,25 @@ From previous reasons we plan to use NoSQL database called [MongoDB](http://www.
 
 ## Proposed Document Structure ##
 
-All Verse entities like node, tag groups, tags and layers will be stored in collections. There will be collection for nodes, collection for tag groups and collection for layers.
+All Verse entities like node, tag groups, tags and layers will be stored in collections. There will be collection for nodes, collection for tag groups and collection for layers. This is example of node collection:
 
 ```json
-"nodes": [
-  {
-    "node_id": 4294967296,
-    "custom_type": 54784,
-    "versions": [],
-    "tag_groups": [],
-    "layers": []
-  },
-  {
-    "node_id": 67374,
-    "custom_type": 54785,
-    "versions": [],
-    "tag_groups": [],
-    "layers": []
-  }
-]
+{
+  "_id": ObjectId("534833910feb4b0700000001"),
+  "node_id": 67373,
+  "custom_type": 54784,
+  "versions": [],
+  "tag_groups": [],
+  "layers": []
+},
+{
+  "_id": ObjectId("534833910feb4b07000000543"),
+  "node_id": 67374,
+  "custom_type": 54785,
+  "versions": [],
+  "tag_groups": [],
+  "layers": []
+}
 ```
 
 It means that all nodes will be stored in collection. Own data of node (owner, permissions, parent nodes, etc.) will be stored in collection called `versions`. Thus database will store last **N** versions of node due to Verse server configuration. Items `tag_groups` and `layers` will store collection of versioned tag groups and layers.
@@ -33,16 +33,17 @@ Following structures are designed with versioning in mind, but it could be also 
 
 ```json
 {
+  "_id": ObjectId("534833910feb4b07000000543"),
   "entity_id": 54273,
-  "versions": [
-    {
-      "version": 4294967296,
-      "data": "Current data ..."
-    },
-    {
-      "version": 0,
-      "data": "First version of data ..."
-    },
+  "current_version": 5,
+  "versions": {
+      "4294967296": {
+        "data": "The latest saved version of data ..."
+      },
+      "3": {
+        "data": "Saving this version of data was requested by some client ..."
+      },
+    }
   ]
 }
 ```
@@ -55,22 +56,28 @@ Own node data will be stored in following structure:
 
 ```json
 {
-  "version": 6,
-  "crc32": 587412,
+  "_id": ObjectId("534833910feb4b07000000543"),
+  "node_id": 65545,
+  "current_version": 6,
   "owner_id": 1001,
-  "permissions": [
-    {
-      "user_id": 1002,
-      "perm": 3
-    },
-    {
-      "user_id": 65535,
-      "perm": 0
+  "versions": {
+    "4294967296": {
+      "crc32": 587412,
+      "permissions": [
+        {
+          "user_id": 1002,
+          "perm": 3
+        },
+        {
+          "user_id": 65535,
+          "perm": 0
+        }
+      ],
+      "child_node_ids": [547514, 547515, 547516],
+      "tag_groups": [ObjectId("534833910feb4b07000000621")],
+      "layers": [ObjectId("534833910feb4b07000001111")]
     }
-  ],
-  "child_node_ids": [547514, 547515, 547516],
-  "tag_groups": [0, 1, 4],
-  "layers": [0, 1]
+  }
 }
 ```
 
@@ -80,26 +87,29 @@ Tag groups and tags will be stored in following structure:
 
 ```json
 {
-  "node_id": 65540,
-  "version": 0,
-  "crc32": 1384277,
+  "_id": ObjectId("534833910feb4b07000000621"),
+  "taggroup_id": 65540,
+  "current_version": 0,
   "custom_type": 46972,
-  "tags": [
-    {
-      "tag_id": 0,
-      "data_type": "Uint8",
-      "count": 1,
-      "custom_type": 8752,
-      "data": [56]
-    },
-    {
-      "tag_id": 1,
-      "data_type": "Float32",
-      "count": 3,
-      "custom_type": 45127,
-      "data": [43.01, -23.34, 0.01]
+  {
+    "crc32": 1384277,
+    "tags": {
+      "0": {
+        "tag_id": 0,
+        "data_type": "Uint8",
+        "count": 1,
+        "custom_type": 8752,
+        "data": [56]
+      },
+      "1": {
+        "tag_id": 1,
+        "data_type": "Float32",
+        "count": 3,
+        "custom_type": 45127,
+        "data": [43.01, -23.34, 0.01]
+      }
     }
-  ]
+  }
 }
 ```
 
@@ -109,28 +119,25 @@ Layers and items of layers could be stored in following structure:
 
 ```json
 {
-  "node_id": 65540,
+  "_id": ObjectId("534833910feb4b07000001111"),
   "layer_id": 0,
-  "versions": [
-    {
-      "version": 4294967296,
+  "data_type": "Float32",
+  "custom_type": 372819,
+  "vec_size": 3,
+  "versions": {
+    "4294967296": {
       "crc32": 0,
       "child_layers": [],
-      "data_type": "Float32",
-      "vec_size": 3,
-      "custom_type": 372819,
-      "values": [
-        {
-          "id": 3,
+      "values": {
+        "3": {
           "value": [8271.1910, 30283,001, -0,010121]
         },
-        {
-          "id": 5,
+        "5": {
           "value": [0.0, 0.0, 1.0]
         }
-      ]
+      }
     }
-  ]
+  }
 }
 ```
 
@@ -154,47 +161,48 @@ Previous visualization means that first version of layer includes values at inde
 
 Simple example of complete configuration could look like this:
 
+    > db.nodes.find()
+
 ```json
 {
-"nodes": [
-  {
-    "node_id": 70345,
-    "versions": [
-      {
-        "version": 3,
-        "crc32": 564892,
-        "tag_groups": [0]
-      }
-    ]
-  }
-],
-"tag_groups": [
-  {
-    "tg_id": 0,
-    "versions": [
-      {
-        "version": 0,
-        "tags": [
-          {
-            "tag_id": 0,
-            "data_type": "Uint8",
-            "count": 1,
-            "custom_type": 8752,
-            "data": [56]
-          },
-          {
-            "tag_id": 1,
-            "data_type": "Float32",
-            "count": 3,
-            "custom_type": 45127,
-            "data": [43.01, -23.34, 0.01]
-          }
-        ]
-      }
-    ]
-  }
-],
-"layers": []
+  "node_id": 70345,
+  "versions": [
+    {
+      "version": 3,
+      "crc32": 564892,
+      "tag_groups": [0]
+    }
+  ]
+}
+```
+
+    > db.tag_groups.find()
+
+```json
+{
+  "_id":
+  "tg_id": 0,
+  "versions": [
+    {
+      "version": 0,
+      "tags": [
+        {
+          "tag_id": 0,
+          "data_type": "Uint8",
+          "count": 1,
+          "custom_type": 8752,
+          "data": [56]
+        },
+        {
+          "tag_id": 1,
+          "data_type": "Float32",
+          "count": 3,
+          "custom_type": 45127,
+          "data": [43.01, -23.34, 0.01]
+        }
+      ]
+    }
+  ]
 }
 ```
 
