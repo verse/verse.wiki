@@ -1,3 +1,3 @@
 **Verse Protocol**
 
-[Home](http://verse.github.io/) | [Mailing list](verse-dev@blender.org)
+[Home](http://verse.github.io/) | [Mailing list](mailto:verse-dev@blender.org)
