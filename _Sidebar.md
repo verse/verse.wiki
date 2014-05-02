@@ -1,4 +1,8 @@
 * [Home](/verse/verse/wiki)
 * [C/C++ API](/verse/verse/wiki/C-API)
+ * [Basic Functions](/verse/verse/wiki/C-API-Basic-functions)
+ * [Node Functions](/verse/verse/wiki/C-API-Node-functions)
+ * [Tag Functions](/verse/verse/wiki/C-API-Tag-functions)
+ * [Layer Functions](/verse/verse/wiki/C-API-Layer-functions)
 * [Python API](/verse/verse/wiki/Python-API)
 * [Specification](/verse/verse/wiki/Specification)
