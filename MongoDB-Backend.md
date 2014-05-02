@@ -91,7 +91,7 @@ Tag groups and tags will be stored in following structure:
   "taggroup_id": 65540,
   "current_version": 0,
   "custom_type": 46972,
-  {
+  "versions": {
     "crc32": 1384277,
     "tags": {
       "0": {
@@ -120,21 +120,18 @@ Layers and items of layers could be stored in following structure:
 ```json
 {
   "_id": ObjectId("534833910feb4b07000001111"),
-  "layer_id": 0,
+  "layer_id": 2,
+  "parent_layer_id": 0,
   "data_type": "Float32",
   "custom_type": 372819,
   "vec_size": 3,
   "versions": {
     "4294967296": {
       "crc32": 0,
-      "child_layers": [],
       "values": {
-        "3": {
-          "value": [8271.1910, 30283,001, -0,010121]
-        },
-        "5": {
-          "value": [0.0, 0.0, 1.0]
-        }
+        "3": [8271.1910, 30283,001, -0,010121],
+        "5": [0.0, 0.0, 1.0],
+        "8": [1.0, 0.001, -2.1],
       }
     }
   }
