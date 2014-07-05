@@ -33,18 +33,21 @@ class MySession(vrs.Session):
               ", methods: ", methods)
         if username=="":
             username = input('username: ')
-            self.send_user_authenticate(username, vrs.UA_METHOD_NONE, "")
+            self.send_user_authenticate(username, \
+                vrs.UA_METHOD_NONE, "")
         else:
             if methods.count(vrs.UA_METHOD_PASSWORD)>=1:
                 password = input('password: ')
-                self.send_user_authenticate(username, vrs.UA_METHOD_PASSWORD, password)
+                self.send_user_authenticate(username, \
+                    vrs.UA_METHOD_PASSWORD, password)
             else:
                 print("Unsuported authenticate method")
 
     def _receive_connect_accept(self, user_id, avatar_id):
         """Custom callback function for connect accept"""
         # Subscribe to node that is root of node tree
-        self.send_node_subscribe(prio=vrs.DEFAULT_PRIORITY, node_id=0, version=0)
+        self.send_node_subscribe(prio=vrs.DEFAULT_PRIORITY, \
+            node_id=0, version=0)
 
     def _receive_node_create(self, node_id, parent_id, user_id, custom_type):
         """Custom callback function that is called, when client received"""
