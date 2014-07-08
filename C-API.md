@@ -19,6 +19,7 @@ This is minimal terminal verse client that connect to the verse server running a
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 /* My session ID */
 static uint8_t my_session_id = -1;
