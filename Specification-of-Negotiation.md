@@ -13,10 +13,10 @@ All these commands have the same format:
       0                   1         1         2     2             3
       0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2
      +---------------+---------------+---------------+---------------+--------
-     |       ID      |    Length     |    Feature    |     Value(s) ...
+     |     OpCode    |    Length     |    Feature    |     Value(s) ...
      +---------------+---------------+---------------+---------------+--------
 
-The first byte of command is command *ID*. *Length* specifies how many length of this command in octets (bytes). Minimal length of command is 3. The exact format of the feature value are depends on the *Feature* type. When unknown type of feature is received, then this command could be ignored, because length of command is specified in _Length_ item.
+The first byte of command is command *OpCode*. *Length* specifies how many length of this command in octets (bytes). Minimal length of command is 3. The exact format of the feature value are depends on the *Feature* type. When unknown type of feature is received, then this command could be ignored, because length of command is specified in _Length_ item.
 
 ## Change commands ##
 
@@ -29,7 +29,7 @@ The first byte of command is command *ID*. *Length* specifies how many length of
       0                   1         1         2     2             3
       0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2
      +---------------+---------------+---------------+---------------+--------
-     |     ID=3      |    Length     |    Feature    |     Value(s) ...
+     |   OpCode=3    |    Length     |    Feature    |     Value(s) ...
      +---------------+---------------+---------------+---------------+--------
 
 *Change R* command has following structure:
@@ -38,7 +38,7 @@ The first byte of command is command *ID*. *Length* specifies how many length of
       0                   1         1         2     2             3
       0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2
      +---------------+---------------+---------------+---------------+--------
-     |     ID=4      |    Length     |    Feature    |     Value(s) ...
+     |   OpCode=4    |    Length     |    Feature    |     Value(s) ...
      +---------------+---------------+---------------+---------------+--------
 
 ## Confirm commands ##
@@ -51,7 +51,7 @@ The first byte of command is command *ID*. *Length* specifies how many length of
       0                   1         1         2     2             3
       0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2
      +---------------+---------------+---------------+---------------+--------
-     |     ID=5      |    Length     |    Feature    |     Value(s) ...
+     |   OpCode=5    |    Length     |    Feature    |     Value(s) ...
      +---------------+---------------+---------------+---------------+--------
 
 *Confirm R* command has following structure:
@@ -60,7 +60,7 @@ The first byte of command is command *ID*. *Length* specifies how many length of
       0                   1         1         2     2             3
       0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2
      +---------------+---------------+---------------+---------------+--------
-     |     ID=6      |    Length     |    Feature    |     Value(s) ...
+     |   OpCode=6    |    Length     |    Feature    |     Value(s) ...
      +---------------+---------------+---------------+---------------+--------
 
 If an endpoint receives an invalid Change command with an unknown feature number, or an invalid value(s) - it will respond with an empty Confirm command containing the problematic feature number, but no value. Such command have *Length* 3.
@@ -71,7 +71,7 @@ Example of empty *Confirm L* command:
       0                   1         1         2     2
       0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3
      +---------------+---------------+---------------+
-     |     ID=5      |   Length=3    |   Feature=1   |
+     |   OpCode=5    |   Length=3    |   Feature=1   |
      +---------------+---------------+---------------+
 
 ## Feature Numbers ##
