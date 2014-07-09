@@ -77,3 +77,4 @@ var node = new session.Node(my_node_custom_type);
 ##References
 
 1. http://dev.w3.org/html5/websockets/
+2. http://www.w3schools.com/html/html5_webworkers.asp
