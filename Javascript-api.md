@@ -1,11 +1,13 @@
+The Verse Javascript library should be able to receive messages from Verse server and call corresponding callback functions.
+
 This is proposal of simple Javascript code using Verse library:
 
 ```javascript
 var session = new verse.Session({
-         url: 'ws://127.0.0.1:9000/',
-         username: 'joe',
-         password: 'secretpasswd'
-      });
+    url: 'ws://127.0.0.1:9000/',
+    username: 'joe',
+    password: 'secret_password'
+});
 
 session.on_connect = function (session) {
 
@@ -13,10 +15,12 @@ session.on_connect = function (session) {
     function on_connect_accept(session_id, avatar_id) {
         session.session_id = session_id; // ?
         session.avatar_id = avatar_id;  // ?
-        console.log('Connection accepted', session_id, avatar_id);
+        // Create test node
         var my_node_custom_type = 3333;
-        var node = new session.Node(my_node_custom_type);
-        session.my_node = node;
+        session.send_node_create(my_node_custom_type);
+        // Create hash table for nodes
+        session.nodes = new Object;
+        console.log('Connection accepted', session_id, avatar_id);
     }
 
     // Callback function called, when connection is terminated by Verse server
@@ -26,13 +30,16 @@ session.on_connect = function (session) {
 
     // Callback function called, when new node was created at Verse server
     function on_node_create(node_id, parent_id, user_id, custom_type) {
+        // Create test tag group
         if(session.avatar_id == parent_id && custom_type == 3333) {
             var tag_group_custom_type = 4444;
             var tag_group = new session.TagGroup(node_id,
                 tag_group_custom_type);
-            session.my_node.id = node_id;
-            session.my_tag_group = tag_group;
+            session.my_node_id = node_id;
         }
+        // Save reference on node
+        session.nodes[node_id] = new session.Node(node_id, parent_id,
+            user_id, custom_type);
         console.log('Node created: ', node_id, parent_id, user_id,
             custom_type);
     }
@@ -40,27 +47,45 @@ session.on_connect = function (session) {
     // Callback function called, when new tag group was created at
     // Verse server
     function on_tag_group_create(node_id, tag_group_id, custom_type) {
-        if(node_id == session.my_node.id) {
+        // Create test tag
+        if(node_id == session.my_node_id) {
             var value_type = 'UINT32';
             var value_count = 1;
             var tag_custom_type = 5555;
-            var tag = new session.Tag(node_id, tag_group_id, value_type,
+            session.send_tag_create(node_id, tag_group_id, value_type,
                 value_count, tag_custom_type);
-            session.my_tag_group.id = tag_group_id;
+            session.my_tag_group_id = tag_group_id;
             session.my_tag = tag;
         }
+        // Save reference at tag group
+        node = session.nodes[node_id];
+        if(!'tag_groups' in node) {
+            node.tag_groups = new Object();
+        }
+        node.tag_groups[tag_group_id] = new session.TagGroup(node_id,
+            tag_group_id, custom_type);
         console.log('Tag group created: ', node_id, tag_group_id,
             custom_type);
     }
 
     function on_tag_create(node_id, tag_group_id, tag_id, data_type, count,
-        custom_type) {
+        custom_type)
+    {
+        // Send value to test tag
         if(node_id == session.my_node.id &&
             tag_group_id == session.my_tag_group.id)
         {
             // Send value
             session.my_tag.set_value(10);
         }
+        // Save reference at tag
+        node = session.nodes[node_id];
+        tag_group = node.tag_groups[tag_group_id];
+        if(!'tags' in tag_group) {
+            tag_groups.tags = new Object();
+        }
+        tag_groups.tags[tag_id] = new session.Tag(node_id,
+            tag_group_id, tag_id, data_type, count, custom_type);
         console.log('Tag created: ', node_id, tag_group_id, tag_id, data_type,
             count, custom_type);
     }
@@ -70,7 +95,7 @@ session.connect();
 
 /*
 var my_node_custom_type = 3333;
-var node = new session.Node(my_node_custom_type);
+var node = new session.send_node_create(my_node_custom_type);
 */
 ```
 
