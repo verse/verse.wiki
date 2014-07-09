@@ -113,7 +113,8 @@ var node = new session.send_node_create(my_node_custom_type);
 var session = new verse.Session({
     url: 'ws://127.0.0.1:9000/',
     username: 'joe',
-    password: 'secret_password'
+    password: 'secret_password',
+    subscribe: {node: '*', tg: '*', layer: ''}
 });
 
 session.connect();
