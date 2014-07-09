@@ -15,6 +15,8 @@ session.on_connect = function (session) {
     function on_connect_accept(session_id, avatar_id) {
         session.session_id = session_id; // ?
         session.avatar_id = avatar_id;  // ?
+        // Important: subscribe to Root node
+        session.send_node_subscribe(0, 0, 0);
         // Create test node
         var my_node_custom_type = 3333;
         session.send_node_create(my_node_custom_type);
@@ -38,8 +40,10 @@ session.on_connect = function (session) {
             session.my_node_id = node_id;
         }
         // Save reference on node
-        session.nodes[node_id] = new session.Node(node_id, parent_id,
+        session.nodes[node_id] = node = new session.Node(node_id, parent_id,
             user_id, custom_type);
+        // Subscribe to node
+        session.send_node_subscribe(node_id, 0, 0);
         console.log('Node created: ', node_id, parent_id, user_id,
             custom_type);
     }
@@ -64,6 +68,8 @@ session.on_connect = function (session) {
         }
         node.tag_groups[tag_group_id] = new session.TagGroup(node_id,
             tag_group_id, custom_type);
+        // Subscribe to tag group
+        session.send_tag_group_subscribe(node_id, tag_group_id, 0, 0);
         console.log('Tag group created: ', node_id, tag_group_id,
             custom_type);
     }
@@ -72,11 +78,11 @@ session.on_connect = function (session) {
         custom_type)
     {
         // Send value to test tag
-        if(node_id == session.my_node.id &&
-            tag_group_id == session.my_tag_group.id)
+        if(node_id == session.my_node_id &&
+            tag_group_id == session.my_tag_group_id)
         {
             // Send value
-            session.my_tag.set_value(10);
+            session.send_tag_set_value(node_id, tag_group_id, tag_id, 10);
         }
         // Save reference at tag
         node = session.nodes[node_id];
