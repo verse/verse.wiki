@@ -37,7 +37,8 @@ session.on_connect = function (session) {
             custom_type);
     }
 
-    // Callback function called, when new tag group was created at Verse server
+    // Callback function called, when new tag group was created at
+    // Verse server
     function on_tag_group_create(node_id, tag_group_id, custom_type) {
         if(node_id == session.my_node.id) {
             var value_type = 'UINT32';
@@ -48,7 +49,8 @@ session.on_connect = function (session) {
             session.my_tag_group.id = tag_group_id;
             session.my_tag = tag;
         }
-        console.log('Tag group created: ', node_id, tag_group_id, custom_type);
+        console.log('Tag group created: ', node_id, tag_group_id,
+            custom_type);
     }
 
     function on_tag_create(node_id, tag_group_id, tag_id, data_type, count,
