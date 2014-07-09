@@ -1,6 +1,8 @@
 The Verse Javascript library should be able to receive messages from Verse server and call corresponding callback functions.
 
-This is proposal of simple Javascript code using Verse library:
+There are two proposal of API. Both APIs are demonstrated on example of simple application that is able to subscribes to all nodes and tag groups and create one node with one tag group and one tag.
+
+## Low Level Proposal
 
 ```javascript
 var session = new verse.Session({
@@ -103,6 +105,23 @@ session.connect();
 var my_node_custom_type = 3333;
 var node = new session.send_node_create(my_node_custom_type);
 */
+```
+
+## High Level Proposal
+
+```javascript
+var session = new verse.Session({
+    url: 'ws://127.0.0.1:9000/',
+    username: 'joe',
+    password: 'secret_password'
+});
+
+session.connect();
+
+var node = new session.Node(3333);
+var tag_group = new session.TagGroup(node, 4444);
+var tag = new.Tag(tag_group, 'UINT32', 1, 5555);
+tag.value(10);
 ```
 
 ##References
