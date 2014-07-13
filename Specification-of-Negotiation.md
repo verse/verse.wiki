@@ -89,11 +89,11 @@ Following feature numbers are defined:
  * Value size: _1_ octet (1 byte)
  * Value range: _0_ - _255_
 * *3*: URL of host defined in [RFC 1738](http://tools.ietf.org/html/rfc1738)
- * Value size: variable (string8)
+ * Value size: variable ([string8](/verse/verse/wiki/Specification-of-Data-Types#strings))
 * *4*: Token
- * Value size: variable (string)
+ * Value size: variable ([string8](/verse/verse/wiki/Specification-of-Data-Types#strings))
 * *5*: Data Exchange Definition (DED)
- * Value size: variable (string8)
+ * Value size: variable ([string8](/verse/verse/wiki/Specification-of-Data-Types#strings))
 * *6*: Scale factor of RWIN used in Flow Control
  * Default value: _1_
  * Value size: _1_
