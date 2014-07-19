@@ -19,3 +19,9 @@ yum -y install git cmake clang doxygen python-devel.x86_64 check.x86_64 \
 check-devel.x86_64 iniparser.x86_64 iniparser-devel.x86_64 \
 openssl-libs.x86_64 openssl-devel.x86_64
 ```
+
+Some libraries are not part of repository and have to be compiled from source code:
+
+* WSLay: https://github.com/jirihnidek/wslay
+* Python 3.4: http://python.org
+* MongoDB C-Driver: https://github.com/mongodb/mongo-c-driver
