@@ -74,6 +74,24 @@ Example of empty *Confirm L* command:
      |   OpCode=5    |   Length=3    |   Feature=1   |
      +---------------+---------------+---------------+
 
+Example of *Confirm L* command containing one uint8 value.
+
+      0                   1         1         2     2             3
+      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+     +---------------+---------------+---------------+---------------+
+     |   OpCode=5    |   Length=4    |   Feature=1   |    Value=1    |
+     +---------------+---------------+---------------+---------------+
+
+Example of *Confirm L* command containing one ([string8](/verse/verse/wiki/Specification-of-Data-Types#strings)) value (client name).
+
+      0                   1         1         2     2             3
+      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+     +---------------+---------------+---------------+---------------+
+     |   OpCode=5    |   Length=4    |   Feature=9   |   StrLen=4    |
+     +---------------+---------------+---------------+---------------+
+     |      'T'      |      'r'      |      'o'      |      'n'      |
+     +---------------+---------------+---------------+---------------+
+
 ## Feature Numbers ##
 
 Following feature numbers are defined:
@@ -106,6 +124,10 @@ Following feature numbers are defined:
  * Default value: _1_ (None Compression)
  * Value size: _1_ octet (1 byte)
  * Value range: _0_ - _255_
+* *9*: Client Name
+ * Value size: variable ([string8](/verse/verse/wiki/Specification-of-Data-Types#strings))
+* *10*: Client Version
+ * Value size: variable ([string8](/verse/verse/wiki/Specification-of-Data-Types#strings))
 
 ## Reconcilation Rule ##
 
