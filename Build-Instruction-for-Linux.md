@@ -15,5 +15,7 @@ Most of libraries and developer tools could be installed from repositories. This
 
 ```bash
 su -
-yum -y install git cmake clang doxygen python-devel.x86_64 check.x86_64 check-devel.x86_64 iniparser.x86_64 iniparser-devel.x86_64 openssl-libs.x86_64 openssl-devel.x86_64
+yum -y install git cmake clang doxygen python-devel.x86_64 check.x86_64 \
+check-devel.x86_64 iniparser.x86_64 iniparser-devel.x86_64 \
+openssl-libs.x86_64 openssl-devel.x86_64
 ```
