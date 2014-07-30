@@ -29,7 +29,7 @@ It means that all nodes will be stored in collection. Own data of node (owner, p
 
 ## Versioning ##
 
-Following structures are designed with versioning in mind, but it could be also used for storing current state of data shared at Verse server. Structure of generic entity looks like this:
+Following structures are designed with [versioning](Specification-of-Versioning) in mind, but it could be also used for storing current state of data shared at Verse server. Structure of generic entity looks like this:
 
 ```json
 {
