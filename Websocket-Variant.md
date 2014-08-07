@@ -83,7 +83,7 @@ Scheme of proposed URI has to be **ws** or **wss** (e.g. wss://verse.tul.cz:2345
       token,ded |          Change_R(TOKEN(^DD31*$cZ6#t))           |    |
                 | Confirm_L(DED(http://khronos.org/collada.ded))   |    |
                 |                                                  |    V
-    STREAM_OPEN +<---------Change_L(HOST(wss://5.6.7.8:B))---------+ STREAM_OPEN
+    STREAM_OPEN +<--------Confirm_R(HOST(wss://5.6.7.8:B))---------+ STREAM_OPEN
                 |          Confirm_R(TOKEN(^DD31*$cZ6#t))          |
                 |                                                  |
                 .                                                  .
