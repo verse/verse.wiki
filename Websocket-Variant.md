@@ -44,7 +44,8 @@ Data are sent over WebSocket in [message](https://github.com/verse/verse/wiki/Sp
 
 Verse handshake over WebSocket is similar to handshake, when [TCP protocol](https://github.com/verse/verse/wiki/Tcp-variant#negotiation) is used for data exchange. This handshake includes [user authentication](https://github.com/verse/verse/wiki/Specification-of-User-Authentication) and [negotiation](https://github.com/verse/verse/wiki/Specification-of-Negotiation) of some features. Verse handshake contains negotiation of URI for two reason. Original Verse protocol uses TCP connection for user authentication and UDP for data exchange. Thus UDP connection has to be negotiated. The second reason is ability to delegate data connection to different server (it is not implemented now).
 
-Scheme of proposed URI has to contain string **web** on the position of 'transport protocol' (e.g. verse-web-tls://verse.tul.cz:23456).
+Scheme of proposed URI has to be **ws** or **wss** (e.g. wss://verse.tul.cz:23456).
+
 
             (1.2.3.4)                                          (5.6.7.8)
           TCP:[client]:A                                     TCP:[server]:B
@@ -77,17 +78,62 @@ Scheme of proposed URI has to contain string **web** on the position of 'transpo
            ₊----+<---------Change_R(TOKEN(Rt5#i0^f@&z2))-----------+ NEGOTIATE
            |    |  Change_L(DED(http://khronos.org/collada.ded))   | token,ded
            |    |                                                  |
-           V    |   Change_R(HOST(verse-web-tls://5.6.7.8:*))      |
-      NEGOTIATE +---------Confirm_R(TOKEN(Rt5#i0^f@&z2))---------->+-NEGOTIATE--+
-      token,ded |          Change_R(TOKEN(^DD31*$cZ6#t))           | newhost    |
-                | Confirm_L(DED(http://khronos.org/collada.ded))   |            |
-                |                                                  |            |
-                |                  Confirm_R(HOST())               |            |
-    STREAM_OPEN +<---Change_L(HOST(verse-web-tls://5.6.7.8:B))-----+<-----------+
-           |    |          Confirm_R(TOKEN(^DD31*$cZ6#t))          |
+           V    |         Change_R(HOST(wss://5.6.7.8:B))          |
+      NEGOTIATE +---------Confirm_R(TOKEN(Rt5#i0^f@&z2))---------->+-STREAM_OPEN-+
+      token,ded |          Change_R(TOKEN(^DD31*$cZ6#t))           |             |
+                | Confirm_L(DED(http://khronos.org/collada.ded))   |             |
+                |                                                  |             |
+                |                                                  |             |
+    STREAM_OPEN +<---------Change_L(HOST(wss://5.6.7.8:B))---------+<------------+
+                |          Confirm_R(TOKEN(^DD31*$cZ6#t))          |
+                |                                                  |
+                .                                                  .
+                .                                                  .
+
+When Verse server wants to delegate data connection to some other port or host, then following command exchange is considered, but it is not implemented yet.
+
+            (1.2.3.4)                                          (5.6.7.8)
+          TCP:[client]:A                                     TCP:[server]:B
+                o                                                  o
+                |                                                  |
+         CLOSED +                                                  + LISTEN
+                |                                                  |
+            TLS O----------------OPEN TLS Connection-------------->O TLS
+                |                                                  |
+                |          GET / HTTP/1.1                          |
+           HTTP +----------Host: 5.6.7.8-------------------------->+----+
+      handshake |          ...                                     |    |
+                |                                                  |    |
+                |          HTTP/1.1 101 Switching Protocols        |    V
+           +----+<---------Upgrade: websocket----------------------+ HTTP
+           |    |          ...                                     | handshake
            |    |                                                  |
-           |    |    Confirm_L(HOST(verse-web-tls://5.6.7.8:B))    |
-           +--->+------------------------------------------------->+ STREAM_OPEN
+           |    |                                                  + RESPOND
+           |    |                                                  | methods
+           V    | USER_AUTH_REQUEST user_name=joe auth_method=NONE |
+        USRAUTH +------------------------------------------------->+----+
+        none    |                                                  |    |
+                |  USER_AUTH_FAILURE count=1 auth_method=PASSWORD  |    V
+           +----+<-------------------------------------------------+ RESPOND
+           |    |                                                  | usrauth
+           V    |        USER_AUTH_REQUEST user_name=joe           |
+        USRAUTH +------auth_method=PASSWORD password=QX9#amD1----->+----+
+        data    |                                                  |    |
+                |                USER_AUTH_SUCCESS                 |    V 
+           ₊----+<---------Change_R(TOKEN(Rt5#i0^f@&z2))-----------+ NEGOTIATE
+           |    |  Change_L(DED(http://khronos.org/collada.ded))   | token,ded
+           |    |                                                  |
+           V    |         Change_R(HOST(wss://5.6.7.8:*))          |
+      NEGOTIATE +---------Confirm_R(TOKEN(Rt5#i0^f@&z2))---------->+-NEGOTIATE--+     (6.7.8.9)
+      token,ded |          Change_R(TOKEN(^DD31*$cZ6#t))           | newhost    |   TCP:[server]:C
+                | Confirm_L(DED(http://khronos.org/collada.ded))   |            |         O
+                |                                                  |            |         |
+                |                  Confirm_R(HOST())               |            |     STREAM_OPEN
+    STREAM_OPEN +<---------Change_L(HOST(wss://6.7.8.9:C))---------+<-----------+         |
+           |    |          Confirm_R(TOKEN(^DD31*$cZ6#t))          |                      |
+           |    |                                                  |                      |
+           |    |          Confirm_L(HOST(wss://5.6.7.8:B))        |                      .
+           +--->+------------------------------------------------->+                      .
                 |                                                  |
                 .                                                  .
                 .                                                  .
