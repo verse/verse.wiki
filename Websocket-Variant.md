@@ -79,12 +79,11 @@ Scheme of proposed URI has to be **ws** or **wss** (e.g. wss://verse.tul.cz:2345
            |    |  Change_L(DED(http://khronos.org/collada.ded))   | token,ded
            |    |                                                  |
            V    |         Change_R(HOST(wss://5.6.7.8:B))          |
-      NEGOTIATE +---------Confirm_R(TOKEN(Rt5#i0^f@&z2))---------->+-STREAM_OPEN-+
-      token,ded |          Change_R(TOKEN(^DD31*$cZ6#t))           |             |
-                | Confirm_L(DED(http://khronos.org/collada.ded))   |             |
-                |                                                  |             |
-                |                                                  |             |
-    STREAM_OPEN +<---------Change_L(HOST(wss://5.6.7.8:B))---------+<------------+
+      NEGOTIATE +---------Confirm_R(TOKEN(Rt5#i0^f@&z2))---------->+----+
+      token,ded |          Change_R(TOKEN(^DD31*$cZ6#t))           |    |
+                | Confirm_L(DED(http://khronos.org/collada.ded))   |    |
+                |                                                  |    V
+    STREAM_OPEN +<---------Change_L(HOST(wss://5.6.7.8:B))---------+ STREAM_OPEN
                 |          Confirm_R(TOKEN(^DD31*$cZ6#t))          |
                 |                                                  |
                 .                                                  .
@@ -124,19 +123,19 @@ When Verse server wants to delegate data connection to some other port or host, 
            |    |  Change_L(DED(http://khronos.org/collada.ded))   | token,ded
            |    |                                                  |
            V    |         Change_R(HOST(wss://5.6.7.8:*))          |
-      NEGOTIATE +---------Confirm_R(TOKEN(Rt5#i0^f@&z2))---------->+-NEGOTIATE--+     (6.7.8.9)
-      token,ded |          Change_R(TOKEN(^DD31*$cZ6#t))           | newhost    |   TCP:[server]:C
-                | Confirm_L(DED(http://khronos.org/collada.ded))   |            |         O
-                |                                                  |            |         |
-                |                  Confirm_R(HOST())               |            |     STREAM_OPEN
-    STREAM_OPEN +<---------Change_L(HOST(wss://6.7.8.9:C))---------+<-----------+         |
-           |    |          Confirm_R(TOKEN(^DD31*$cZ6#t))          |                      |
-           |    |                                                  |                      |
-           |    |          Confirm_L(HOST(wss://5.6.7.8:B))        |                      .
-           +--->+------------------------------------------------->+                      .
-                |                                                  |
-                .                                                  .
-                .                                                  .
+      NEGOTIATE +---------Confirm_R(TOKEN(Rt5#i0^f@&z2))---------->+-NEGOTIATE--+
+      token,ded |          Change_R(TOKEN(^DD31*$cZ6#t))           | newhost    |
+                | Confirm_L(DED(http://khronos.org/collada.ded))   |            |
+                |                                                  |            |
+                |                  Confirm_R(HOST())               |            |
+    STREAM_OPEN +<---------Change_L(HOST(wss://6.7.8.9:C))---------+<-----------+
+           |    |          Confirm_R(TOKEN(^DD31*$cZ6#t))          |     (6.7.8.9)
+           |    |                                                  |   TCP:[server]:C
+           |    |          Confirm_L(HOST(wss://5.6.7.8:B))        |         O
+           +--->+------------------------------------------------->+         |
+                |                                                  |     STREAM_OPEN
+                .                                                  .         |
+                .                                                  .         .
 
 ### State Machine ###
 
