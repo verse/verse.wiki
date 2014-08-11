@@ -209,8 +209,14 @@ It is recommended to protect database with username and password. It is possible
 to do this using command Mongo console `mongo`:
 
     $ mongo
-    use verse_server_localhost
-    db.addUser( { user: "verse", pwd: "super_secret_pass", roles: [ "readWrite" ] } )
+    use verse_server_localhost;
+    db.addUser( { user: "verse", pwd: "super_secret_pass", roles: [ "readWrite" ] } );
+
+On new version of MongoDB method `addUsers` is deprecated and it is recommended to use
+
+    db.createUser( { user: "verse", pwd: "super_secret_pass", roles: [ "readWrite" ] } );
+
+For more information look at http://docs.mongodb.org/manual/reference/method/db.createUser/
 
 ### Important Links ###
 
