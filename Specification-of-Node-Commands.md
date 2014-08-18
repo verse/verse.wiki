@@ -48,6 +48,17 @@ Items of this command has following purpose:
 
 > Node: All items of commands marked with * can be shared, when command compression is used.
 
+### Example of Address Sharing ###
+
+User ID and Parent ID is shared in the following example:
+
+      0   1   2   3   4   5   6   7   8   9   10  11  12  13  14  15  16  17  18  19  20
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+    | 32| 21| 6 |  100  |     10000     |     20001     |  101  |     20002     |  102  |
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+
+Thus two node_create commands with same _User ID=100_ and _Parent ID=1000_ were compressed into the one node command.
+
 ## Node Destroy ##
 
 Following command is used for destroying existing node. Clients sends this command, when destroying of existing node is requested. Server send this command, when node was destroyed.
