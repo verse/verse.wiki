@@ -62,16 +62,14 @@ Consider sending two following commands:
     | 32| 15| 0 |  100  |     10000     |     20002     |  102  |
     +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
 
-It is a little inefficient, because first 8 bytes in both commands are the same. Thus it would be nice to compress two commands into the one command. It is possible, because each command has item _length_ and command _node create_ has even item _share_. Item _share_ tells how many bytes of address is shared between commands compressed into one command.
+It is a little inefficient, because first 9 bytes in both commands are the same. Thus it would be nice to compress two commands into the one command. It is possible, because each command has item _length_ and command _node create_ has even item _share_. Item _share_ tells how many bytes of address is shared between commands compressed into one command.
 
-User ID and Parent ID is shared in the following example. Thus item _share_ has value 6:
+Two _node create_ commands can be then compressed into the one _node create_ command. Item _share_ has value 6 in this case, because two items of address: _User ID=100_ and _Parent ID=1000_ are the same between two original commands:
 
       0   1   2   3   4   5   6   7   8   9   10  11  12  13  14  15  16  17  18  19  20
     +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
     | 32| 21| 6 |  100  |     10000     |     20001     |  101  |     20002     |  102  |
     +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
-
-Thus two node_create commands with same _User ID=100_ and _Parent ID=1000_ were compressed into the one node command.
 
 ## Node Destroy ##
 
