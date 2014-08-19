@@ -100,7 +100,7 @@ More detail description:
 
 ### Example of Command Compression ###
 
-Despite this command does not have item _share_ command compression could be used in this case too. Example of two commands _node destroy_ follows:
+Despite this command does not have item _share_ command compression could be used in this case too. Example of two commands _node destroy_ compressed into the one command follows:
 
       0   1   2   3   4   5   6   7   8   9
     +---+---+---+---+---+---+---+---+---+---+
