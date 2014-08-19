@@ -82,7 +82,7 @@ Command has following structure:
     | O | L |    Node ID    |
     +---+---+---+---+---+---+
 
-More detail description:
+More detail description of structure:
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
@@ -111,6 +111,13 @@ Despite this command does not have item _share_ command compression could be use
 
 Only client sends following command, when it wants to subscribe to data stored in node.
 
+      0   1   2   3   4   5   6   7   8   9   10  11  12  13
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+    | O | L |    Node ID    |    Version    |     CRC32     |
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+
+More detail description of structure:
+
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
     +---------------+
@@ -134,6 +141,13 @@ Only client sends following command, when it wants to subscribe to data stored i
 ## Node Unsubscribe ##
 
 Client sends following code, when client is no more interested in data stored in node.
+
+      0   1   2   3   4   5   6   7   8   9   10  11  12  13
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+    | O | L |    Node ID    |    Version    |     CRC32     |
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+
+More detail description:
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
@@ -159,6 +173,13 @@ Client sends following code, when client is no more interested in data stored in
 
 This command is sent, when node changes it's own parent node. This command can be sent by client and server.
 
+      0   1   2   3   4   5   6   7   8   9   10
+    +---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |   Parent ID   |    Child ID   |
+    +---+---+---+---+---+---+---+---+---+---+---+
+
+More detail description:
+
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +---------------+
@@ -182,6 +203,13 @@ This command is sent, when node changes it's own parent node. This command can b
 ## Node Permissions ##
 
 This commands is used for setting or changing user permissions for specific node.
+
+      0   1   2   3   4   5   6   7   8   9
+    +---+---+---+---+---+---+---+---+---+---+
+    | O | L | S | UsrId | P |    Node ID    |
+    +---+---+---+---+---+---+---+---+---+---+
+
+More detail description of structure:
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -210,6 +238,13 @@ This commands is used for setting or changing user permissions for specific node
 
 When new node is created, then owner of the node can read and write to the node. Access permission for other users is influenced by access permission of fake user called "Other Users". Default access permissions for "Other Users" is read-only. Following command can be used for setting access permission for "other users" for new node.
 
+      0   1   2
+    +---+---+---+
+    | O | L | P |
+    +---+---+---+
+
+More detail description of structure:
+
      0 1 2 3 4 5 6 7
     +---------------+
     |   OpCode=39   |
@@ -226,6 +261,13 @@ When new node is created, then owner of the node can read and write to the node.
 ## Node Owner ##
 
 Following command can be used for setting new owner of node. Only owner of the node can change owner to other user.
+
+      0   1   2   3   4   5   6   7   8
+    +---+---+---+---+---+---+---+---+---+
+    | O | L | S | UsrId |    Node ID    |
+    +---+---+---+---+---+---+---+---+---+
+
+More detail description of structure:
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
@@ -253,6 +295,13 @@ Following command can be used for setting new owner of node. Only owner of the n
 
 Following command could be used for locking node. Client can lock node, when client has write permissions to node and node is not already locked by other client.
 
+      0   1   2   3   4   5   6   7   8   9   10
+    +---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |   Avatar ID   |    Node ID    |
+    +---+---+---+---+---+---+---+---+---+---+---+
+
+More detail description of structure:
+
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +---------------+
@@ -277,6 +326,13 @@ Following command could be used for locking node. Client can lock node, when cli
 
 Following code could be used for unlocking node. Client can unlock node, which is already locked by this client.
 
+      0   1   2   3   4   5   6   7   8   9   10
+    +---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |   Avatar ID   |    Node ID    |
+    +---+---+---+---+---+---+---+---+---+---+---+
+
+More detail description of structure:
+
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +---------------+
@@ -300,6 +356,13 @@ Following code could be used for unlocking node. Client can unlock node, which i
 ## Node Priority ##
 
 When client change priority of node, then this information will be sent to the server by following command. This code is never received from server. Node priority is property that is session specific.
+
+      0   1   2   3   4   5   6   7
+    +---+---+---+---+---+---+---+---+
+    | O | L | S | P |    Node ID    |
+    +---+---+---+---+---+---+---+---+
+
+More detail description of structure:
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
