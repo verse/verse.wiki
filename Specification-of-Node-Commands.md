@@ -48,9 +48,23 @@ Items of this command has following purpose:
 
 > Node: All items of commands marked with * can be shared, when command compression is used.
 
-### Example of Address Sharing ###
+### Example of Command Compression and Address Sharing ###
 
-User ID and Parent ID is shared in the following example:
+Consider sending two following commands:
+
+      0   1   2   3   4   5   6   7   8   9   10  11  12  13  14
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+    | 32| 15| 0 |  100  |     10000     |     20001     |  101  |
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+
+      0   1   2   3   4   5   6   7   8   9   10  11  12  13  14
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+    | 32| 15| 0 |  100  |     10000     |     20002     |  102  |
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+
+It is a little inefficient, because first 8 bytes in both commands are the same. Thus it would be nice to compress two commands into the one command. It is possible, because each command has item _length_ and command _node create_ has even item _share_. Item _share_ tells how many bytes of address is shared between commands compressed into one command.
+
+User ID and Parent ID is shared in the following example. Thus item _share_ has value 6:
 
       0   1   2   3   4   5   6   7   8   9   10  11  12  13  14  15  16  17  18  19  20
     +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
@@ -62,6 +76,15 @@ Thus two node_create commands with same _User ID=100_ and _Parent ID=1000_ were 
 ## Node Destroy ##
 
 Following command is used for destroying existing node. Clients sends this command, when destroying of existing node is requested. Server send this command, when node was destroyed.
+
+Command has following structure:
+
+      0   1   2   3   4   5
+    +---+---+---+---+---+---+
+    | O | L |    Node ID    |
+    +---+---+---+---+---+---+
+
+More detail description:
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
@@ -76,6 +99,15 @@ Following command is used for destroying existing node. Clients sends this comma
 * *OpCode:* identifier of this command type.
 * *Length:* minimal length of this command.
 * *Node ID:* the unique identifier of node that will be deleted or was deleted.
+
+### Example of Command Compression ###
+
+Despite this command does not have item _share_ command compression could be used in this case too. Example of two commands _node destroy_ follows:
+
+      0   1   2   3   4   5   6   7   8   9
+    +---+---+---+---+---+---+---+---+---+---+
+    | 33| 9 |     10001     |     10007     |
+    +---+---+---+---+---+---+---+---+---+---+
 
 ## Node Subscribe ##
 
