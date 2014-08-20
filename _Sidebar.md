@@ -24,3 +24,7 @@
  * [Flow Control](/verse/verse/wiki/Specification-of-Flow-Control)
  * [TCP Variant](/verse/verse/wiki/TCP-Variant)
  * [Websocket Variant](/verse/verse/wiki/WebSocket-Variant)
+ * [Node Commands](Specification-of-Node-Commands)
+ * [Tag Group Commands](Specification-of-Tag-Group-Commands)
+ * [Tag Commands](Specification-of-Tag-Commands)
+ * [Layer Commands](Specification-of-Layer-Commands)
