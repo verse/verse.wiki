@@ -163,7 +163,6 @@ The parameter `debug_level` could have following values:
 
     VRS_PRINT_NONE, VRS_PRINT_INFO, VRS_PRINT_ERROR, VRS_PRINT_WARNING, VRS_PRINT_DEBUG_MSG:
 
-
 > _Note: Following functions are only proposals and are not implemented yet._
 >
 > Client should be able to set maximal size of outgoing queue and it should be able to get information about current maximal size of outgoing queue and free space in outgoing queue.
@@ -172,7 +171,7 @@ The parameter `debug_level` could have following values:
 > Client should be able to control maximal size of incoming queue due to [Flow Control](Specification-of-Flow-Control).
 
 ```c
-int32_t vrs_get(const uint8_t session_id,
+uint32_t vrs_get(const uint8_t session_id,
     const uint8_t flag);
 ```
 
@@ -186,7 +185,7 @@ Previous function could set some parameters of session. The _flag_ could have fo
 ```
 
 ```c
-int32_t vrs_set(const uint8_t session_id,
+uint32_t vrs_set(const uint8_t session_id,
     const uint8_t flag,
     const uint32_t value);
 ```
