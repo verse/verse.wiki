@@ -179,9 +179,9 @@ Previous function could set some parameters of session. The _flag_ could have fo
 
 ```c
 #define VRS_SESSION_IN_QUEUE_MAX_SIZE    1
-#define VRS_SESSION_IN_QUEUE_FREE_SIZE  2
+#define VRS_SESSION_IN_QUEUE_FREE_SIZE   2
 #define VRS_SESSION_OUT_QUEUE_MAX_SIZE   3
-#define VRS_SESSION_OUT_QUEUE_FREE_SIZE 4
+#define VRS_SESSION_OUT_QUEUE_FREE_SIZE  4
 ```
 
 ```c
