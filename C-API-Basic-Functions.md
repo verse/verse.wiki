@@ -56,7 +56,7 @@ int vrs_set_client_info(char *name, char *version);
 You can connect to Verse server with following function:
 
 ```c
-int vrs_send_connect_request(const char *hostname,
+int32_t vrs_send_connect_request(const char *hostname,
     const char *service,
     const uint16_t flags,
     uint8_t *session_id);
@@ -85,7 +85,7 @@ void vrs_register_receive_user_authenticate(
 This function is used for registration a callback function, which is called, when user is asked for password. When username has zero length (this callback function is called at the first time), then client is asked by server only for username and client has to send only username in following function call:
 
 ```c
-int vrs_send_user_authenticate(const uint8_t session_id,
+int32_t vrs_send_user_authenticate(const uint8_t session_id,
     const char *username,
     const uint8_t auth_type,
     const uint8_t data_length,
@@ -107,7 +107,7 @@ void vrs_register_receive_connect_accept(
 This function is used for registering *cb_connect_accept()* callback function. *cb_connect_accept()* is executed, when handshake between client and server is finished and new communication thread is created. *session_id* unambiguously identify connection corresponding connection request, because it is the same value as value returned by vrs_send_connect_request(). *user_id* is unique user ID. *avatar_id* is unique ID of avatar node, which represents client application at server.
 
 ```c
-int vrs_send_connect_terminate(const uint8_t session_id,
+int32_t vrs_send_connect_terminate(const uint8_t session_id,
     const char error_num);
 ```
 
@@ -134,21 +134,21 @@ This function is used for registering *cb_connect_terminate()* callback function
 ```
 
 ```c
-int vrs_callback_update(uint8_t session_id);
+int32_t vrs_callback_update(uint8_t session_id);
 ```
 
 This function is called from main application thread. When this function is called and there are some system or node commands in queue, then appropriate callback functions are executed.
 
 ```c
-char *vrs_strerror(const int error_num);
+char *vrs_strerror(const int32_t error_num);
 ```
 
-Some functions called from main thread can return some int variable with error number. This function could be used to get the string of the error. (Not fully implemented yet)
+Some functions called from main thread can return some int32_t variable with error number. This function could be used to get the string of the error. (Not fully implemented yet)
 
 Following function could be used to set current FPS of client application. This value is then negotiated with Verse server and Verse server will send with negotiated FPS rate (higher rate of sending then negotiated FPS would be useless).
 
 ```c
-int vrs_send_fps(const uint8_t session_id,
+int32_t vrs_send_fps(const uint8_t session_id,
     const uint8_t prio,
     const float fps);
 ```
@@ -156,7 +156,7 @@ int vrs_send_fps(const uint8_t session_id,
 When you want to see more debug messages, then you can adjust it with following function:
 
 ```c
-int vrs_set_debug_level(uint8_t debug_level);
+int32_t vrs_set_debug_level(uint8_t debug_level);
 ```
 
 The parameter `debug_level` could have following values:
@@ -171,7 +171,7 @@ The parameter `debug_level` could have following values:
 > Client should be able to control maximal size of incoming queue due to [Flow Control](Specification-of-Flow-Control).
 
 ```c
-uint32_t vrs_get(const uint8_t session_id,
+int32_t vrs_get(const uint8_t session_id,
     const uint8_t flag);
 ```
 
@@ -185,7 +185,7 @@ Previous function could set some parameters of session. The _flag_ could have fo
 ```
 
 ```c
-uint32_t vrs_set(const uint8_t session_id,
+int32_t vrs_set(const uint8_t session_id,
     const uint8_t flag,
     const uint32_t value);
 ```
