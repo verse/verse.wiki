@@ -178,9 +178,9 @@ uint32_t vrs_get(const uint8_t session_id,
 Previous function could set some parameters of session. The _flag_ could have following values:
 
 ```c
-#define VRS_SESSION_IN_QUEUE_MAXSIZE    1
+#define VRS_SESSION_IN_QUEUE_MAX_SIZE    1
 #define VRS_SESSION_IN_QUEUE_FREE_SIZE  2
-#define VRS_SESSION_OUT_QUEUE_MAXSIZE   3
+#define VRS_SESSION_OUT_QUEUE_MAX_SIZE   3
 #define VRS_SESSION_OUT_QUEUE_FREE_SIZE 4
 ```
 
@@ -193,6 +193,6 @@ uint32_t vrs_set(const uint8_t session_id,
 Previous function could be used for setting some parameters of session. The _flag_ could have following values:
 
 ```c
-#define VRS_SESSION_IN_QUEUE_MAXSIZE    1
-#define VRS_SESSION_OUT_QUEUE_MAXSIZE   3
+#define VRS_SESSION_IN_QUEUE_MAX_SIZE    1
+#define VRS_SESSION_OUT_QUEUE_MAX_SIZE   3
 ```
