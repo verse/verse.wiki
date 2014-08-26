@@ -163,34 +163,33 @@ The parameter `debug_level` could have following values:
 
     VRS_PRINT_NONE, VRS_PRINT_INFO, VRS_PRINT_ERROR, VRS_PRINT_WARNING, VRS_PRINT_DEBUG_MSG:
 
-> _Note: Following functions are only proposals and are not implemented yet._
->
-> Client should be able to set maximal size of outgoing queue and it should be able to get information about current maximal size of outgoing queue and free space in outgoing queue.
-> It is important, when client want to 'upload' big data to Verse server. Client should not send everything in one step (put everything to outgoing queue). Proposed default size of outgoing queue is 1MB.
->
-> Client should be able to control maximal size of incoming queue due to [Flow Control](Specification-of-Flow-Control).
+Client should be able to set maximal size of outgoing queue and it should be able to get information about current maximal size of outgoing queue and free space in outgoing queue. It is important, when client want to 'upload' big data to Verse server. Client should not send everything in one step (put everything to outgoing queue). Default size of outgoing queue is 1MB. Client should be able to control maximal size of incoming queue due to [Flow Control](Specification-of-Flow-Control).
+
+Call following function to get parameters of session:
 
 ```c
 int32_t vrs_get(const uint8_t session_id,
-    const uint8_t flag);
+    const uint8_t param);
 ```
 
-Previous function could set some parameters of session. The _flag_ could have following values:
+Previous function can set some parameters of session. The _param_ can have following values:
 
 ```c
-#define VRS_SESSION_IN_QUEUE_MAX_SIZE    1
-#define VRS_SESSION_IN_QUEUE_FREE_SIZE   2
-#define VRS_SESSION_OUT_QUEUE_MAX_SIZE   3
-#define VRS_SESSION_OUT_QUEUE_FREE_SIZE  4
+#define VRS_SESSION_IN_QUEUE_MAX_SIZE     1
+#define VRS_SESSION_IN_QUEUE_FREE_SPACE   2
+#define VRS_SESSION_OUT_QUEUE_MAX_SIZE    3
+#define VRS_SESSION_OUT_QUEUE_FREE_SPACE  4
 ```
+
+It is possible to set maximal size of incoming and outgoing queue using following function. It will be possible to set other parametrs of session in the future.
 
 ```c
 int32_t vrs_set(const uint8_t session_id,
-    const uint8_t flag,
+    const uint8_t param,
     const uint32_t value);
 ```
 
-Previous function could be used for setting some parameters of session. The _flag_ could have following values:
+Previous function can be used for setting some parameters of session. The _param_ can have following values:
 
 ```c
 #define VRS_SESSION_IN_QUEUE_MAX_SIZE    1
