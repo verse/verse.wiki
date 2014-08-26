@@ -5,7 +5,7 @@
 When client wants to create new layer, then following function has to be called:
 
 ```c
- int vrs_send_layer_create(const uint8_t session_id,
+ int32_t vrs_send_layer_create(const uint8_t session_id,
       const uint8_t prio,
       const uint32_t node_id,
       const uint16_t parent_layer_id,
@@ -41,7 +41,7 @@ Previous function has corresponding registration of callback function:
 When client wants to destroy layer and all its data, then following function has to be called:
 
 ```c
- int vrs_send_layer_destroy(const uint8_t session_id,
+ int32_t vrs_send_layer_destroy(const uint8_t session_id,
       const uint8_t prio,
       const uint32_t node_id,
       const uint16_t layer_id)
@@ -60,7 +60,7 @@ Previous function has corresponding registration of callback function:
 When client wants to subscribe to changes of data in layer, then it has to call fallowing function:
 
 ```c
- int vrs_send_layer_subscribe(const uint8_t session_id,
+ int32_t vrs_send_layer_subscribe(const uint8_t session_id,
       const uint8_t prio,
       const uint32_t node_id,
       const uint16_t layer_id,
@@ -80,7 +80,7 @@ Previous function has corresponding registration of callback function:
 When client doesn't want to receive changes from layer anymore, then it has to call following function:
 
 ```c
- void vrs_send_layer_unsubscribe(const uint8_t session_id,
+ int32_t vrs_send_layer_unsubscribe(const uint8_t session_id,
       const uint8_t prio,
       const uint32_t node_id,
       const uint16_t layer_id,
@@ -102,7 +102,7 @@ Previous function has corresponding registration of callback function:
 When Verse client wants to set (create or change existing) value, then it has to call following function.
 
 ```c
- int vrs_send_layer_set_value(const uint8_t session_id,
+ int32_t vrs_send_layer_set_value(const uint8_t session_id,
       const uint8_t prio,
       const uint32_t node_id,
       const uint16_t layer_id,
@@ -129,7 +129,7 @@ Previous function has corresponding registration of callback function:
 When client wants to unset (destroy) one value in layer, then it has to call following function. Keep in mind, that values in child layers will be considered as unset (destroyed) too.
 
 ```c
- int vrs_send_layer_unset_value(const uint8_t session_id,
+ int32_t vrs_send_layer_unset_value(const uint8_t session_id,
       const uint8_t prio,
       const uint32_t node_id,
       const uint16_t layer_id,

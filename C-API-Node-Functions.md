@@ -7,7 +7,7 @@ Node commands are used to create and destroy nodes. These functions are used for
 When we want to create new nodes, then it is necessary to call following function:
 
 ```c
- int vrs_send_node_create(const uint8_t session_id,
+ int32_t vrs_send_node_create(const uint8_t session_id,
       const int8_t prio,
       const uint16_t custom_type);
 ```
@@ -33,7 +33,7 @@ When we receive *node_create* command, then we know id assigned to the new node 
 When the node does not have any children node, then it is possible to destroy it with following function:
 
 ```c
- int vrs_send_node_destroy(const uint8_t session_id,
+ int32_t vrs_send_node_destroy(const uint8_t session_id,
       const int8_t prio,
       const uint32_t node_id);
 ```
@@ -50,7 +50,7 @@ Previous function has corresponding registration of callback function:
 When we want to subscribe to the node and receive information about the node, then it is necessary to call following function:
 
 ```c
- int vrs_send_node_subscribe(const uint8_t session_id,
+ int32_t vrs_send_node_subscribe(const uint8_t session_id,
       const int8_t prio,
       const uint32_t node_id,
       const uint32_t version,
@@ -77,7 +77,7 @@ Previous function has corresponding registration of callback function:
 When client is not interested in this node anymore, then it can unsubscribe from the node with following function:
 
 ```c
- int vrs_send_node_unsubscribe(const uint8_t session_id,
+ uint32_t vrs_send_node_unsubscribe(const uint8_t session_id,
       const int8_t prio,
       const uint32_t node_id,
       const uint32_t version);
@@ -107,7 +107,7 @@ When Verse server or Verse client call some *vrs_send_* command, then appropriat
 When client wants to change priority of node, then it has to call following function.
 
 ```c
- int vrs_send_node_priority(const uint8_t session_id,
+ int32_t vrs_send_node_priority(const uint8_t session_id,
       const int8_t prio,
       const uint32_t node_id,
       const uint8_t priority);
@@ -120,7 +120,7 @@ It sends appropriate command to the server, where priority is changed.
 When client wants to change parent of the node with ID equal to the `child_node_id`, then it has to send following command to the server, where `parent_node_id` is the ID of the new parent
 
 ```c
- int vrs_send_link_set(const uint8_t session_id,
+ int32_t vrs_send_link_set(const uint8_t session_id,
       const int8_t prio,
       const uint32_t parent_node_id,
       const uint32_t child_node_id);
@@ -141,7 +141,7 @@ When client wants to be informed about changes of links between nodes, then it h
 An access permissions are evaluated at nodes. User of node can do all operations (send and receive node commands). It is possible to grant access permissions to all user or for each user with following command
 
 ```c
- int vrs_send_node_perm(const uint8_t session_id,
+ int32_t vrs_send_node_perm(const uint8_t session_id,
       const int8_t prio,
       const uint32_t node_id,
       const uint16_t user_id,
@@ -167,7 +167,7 @@ Previous function has corresponding registration of callback function:
 When owner of the node wants to pass property of the node to other user, then verse client has to call following function:
 
 ```c
- int vrs_send_node_owner(const uint8_t session_id,
+ int32_t vrs_send_node_owner(const uint8_t session_id,
       const int8_t prio,
       const uint32_t node_id,
       const uint16_t user_id);
@@ -186,7 +186,7 @@ Previous function has corresponding registration of callback function:
 This function could be used for locking the node. Client has to have write permission for the node. *Important note:* the locking is atomic operation. Two ore more clients can not lock one node at once. When *node_lock* command is received, then check, what avatar is locker of the node.
 
 ```c
- int vrs_send_node_lock(const uint8_t session_id,
+ int32_t vrs_send_node_lock(const uint8_t session_id,
       const int8_t prio,
       const uint32_t node_id)
 ```
@@ -202,7 +202,7 @@ Previous function has corresponding registration of callback function:
 When client doesn't need to have the node locked, then the node could be unlocked with following function.
 
 ```c
- int vrs_send_node_unlock(const uint32_t session_id,
+ int32_t vrs_send_node_unlock(const uint32_t session_id,
       const int8_t prio,
       const uint32_t node_id,
       const uint32_t version)
