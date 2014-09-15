@@ -42,9 +42,21 @@ Items of command have following purpose:
 * _Length_: minimal length of this command
 * _Share_: the length of address in bytes that is shared between commands with same OpCode.
 * _Node ID_: the ID of node, where was created new tag group
-* _TagGroup ID_: the ID of new tag group (it is unique inside of node).
+* _TagGroup ID_: the ID of new tag group (it is unique inside of node). When client sends this command, then this value has to be -1 (0xFFFF).
+* _Custom Type_: user defined type of this node.
 
 ## Tag Group Destroy ##
+
+Following command is sent, when client wants to destroy some tag group and it is also sent by Verse server, when tag group was destroyed at Verse server and client was subscribed to the node, where tag group was destroyed.
+
+Command for destroying tag group has following structure:
+
+      0   1   2   3   4   5   6   7   8
+    +---+---+---+---+---+---+---+---+---+
+    | O | L | S |    Node ID    | Tg ID |
+    +---+---+---+---+---+---+---+---+---+ 
+
+More detail description of structure:
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
