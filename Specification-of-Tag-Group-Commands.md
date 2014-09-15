@@ -1,11 +1,29 @@
 # Tag Group Commands #
 
+Tag groups is data structure that is stored inside node and client can subscribe to inner content of tag group in similar way as it is subscribed to node.
+
+Tag group encapsulates group of tags. Tag could be simple scalar value or vector of values (maximal length of such vector can be 4). Thus tag group is like a C structure or Object in Python/Javascript. Typical example of using tag group is transformation of 3D object. Transformation of 3D object could be assembled from vector of _position_, vector of _scale_ and quaternion of _rotation_. It is recommended to have previous vectors in one tag group, because clients can subscribe to this tag group and other tag groups (e.g. tag group with meta informations) can be ignored.
+
 ## Tag Group Create ##
+
+Following command is used for creating new tag group. Client sends this command, when it wants to create new tag group at Verse server. Tag group is then created at Verse server, when client has permissions to write to the node. Verse server send this command in two cases:
+
+1. New tag group is created at Verse server and client is subscribed in the node, where tag group was created.
+2. Client was subscribed to node containing tag group.
+
+Command for creating new tag group has following structure:
+
+      0   1   2   3   4   5   6   7   8   9   10
+    +---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |    Node ID    | Tg ID |   CT  |
+    +---+---+---+---+---+---+---+---+---+---+---+
+
+More detail description of structure:
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +---------------+
-    |     ID=64     |
+    |   OpCode=64   |
     +---------------+
     |   Length=11   |
     +---------------+
@@ -18,12 +36,20 @@
     |          Custom Type          |
     +---------------+---------------+
 
+Items of command have following purpose:
+
+* _OpCode_: identifier of this command
+* _Length_: minimal length of this command
+* _Share_: the length of address in bytes that is shared between commands with same OpCode.
+* _Node ID_: the ID of node, where was created new tag group
+* _TagGroup ID_: the ID of new tag group (it is unique inside of node).
+
 ## Tag Group Destroy ##
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
     +---------------+
-    |     ID=65     |
+    |   OpCode=65   |
     +---------------+
     |   Length=9    |
     +---------------+
@@ -34,12 +60,20 @@
     |          TagGroup ID          |
     +---------------+---------------+
 
+Items of command have following purpose:
+
+* _OpCode_: identifier of this command.
+* _Length_: minimal length of this command.
+* _Share_: the length of address in bytes that is shared between commands with same OpCode.
+* _Node ID_: the ID of node, where was destroyed existing tag group.
+* _TagGroup ID_: the ID of destroyed tag group.
+
 ## Tag Group Subscribe ##
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +---------------+
-    |     ID=66     |
+    |   OpCode=66   |
     +---------------+
     |   Length=17   |
     +---------------+
@@ -59,7 +93,7 @@
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +---------------+
-    |     ID=67     |
+    |   OpCode=67   |
     +---------------+
     |   Length=17   |
     +---------------+
