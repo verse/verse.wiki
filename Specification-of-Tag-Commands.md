@@ -1,6 +1,17 @@
 # Tag Commands #
 
+Verse server uses tags for storing simple scalar and vector values. Maximal length of vector stored in tag is 4.
+
 ## Tag Create ##
+
+This command is sent by Verse server to client, when client subscribed to tag group. This client can be also sent from client to Verse server, when client wants to create new tag. The command has following structure:
+
+      0   1   2   3   4   5   6   7   8   9   10  11  12  13  14
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |    Node ID    | Tg ID | TagID | D | C |   CT  |
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+
+More detail description of structure:
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
@@ -23,6 +34,20 @@
     +---------------+---------------+
     |         Custom Type           |
     +---------------+---------------+
+
+Items of command have following purpose:
+
+* _OpCode_: identifier of this command.
+* _Length_: minimal length of this command.
+* _Share_: the length of address in bytes that is shared between commands with same OpCode.
+* _Node ID_: the ID of node, where client wants to create new tag
+* _TagGroup ID_: the ID of tag group, where client wants to create new tag.
+* _Tag ID_: the ID of new tag (it is unique inside of tag group). When client sends this command, then this value has to be -1 (0xFFFF).
+* _Data Type_: data type of new tag as it is described in [Data Types](/verse/verse/wiki/Specification-of-Data-Types).
+* _Count_: count of values shared in new tag. It could be: 1, 2, 3, 4.
+* _Custom Type_: user defined type of this tag group.
+
+> *Note*: any property of tag (_ID_, _Data Type_, _Count_ of values or _Custom Type_) could not be changed. It is only possible to change value or values of tag. Value of tag can be sent in special command, when client knows ID id of tag.
 
 ## Tag Destroy ##
 
