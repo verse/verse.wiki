@@ -47,9 +47,18 @@ Items of command have following purpose:
 * _Count_: count of values shared in new tag. It could be: 1, 2, 3, 4.
 * _Custom Type_: user defined type of this tag group.
 
-> *Note*: any property of tag (_ID_, _Data Type_, _Count_ of values or _Custom Type_) could not be changed. It is only possible to change value or values of tag. Value of tag can be sent in special command, when client knows ID id of tag.
+> **Note**: any property of tag (_ID_, _Data Type_, _Count_ of values or _Custom Type_) could not be changed. It is only possible to change value or values of tag. Value of tag can be sent in special command, when client knows ID id of tag.
 
 ## Tag Destroy ##
+
+This command can be sent by client, when client wants to destroy some tag and it has write asses to the node containing this tag. This command is also sent by server, when some tag is destroyed. The command has following structure:
+
+      0   1   2   3   4   5   6   7   8   9   10
+    +---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |    Node ID    | Tg ID | TagID |
+    +---+---+---+---+---+---+---+---+---+---+---+
+
+More detail description of structure:
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
@@ -67,11 +76,42 @@ Items of command have following purpose:
     |            Tag ID             |
     +---------------+---------------+
 
+* _OpCode_: identifier of this command.
+* _Length_: minimal length of this command.
+* _Share_: the length of address in bytes that is shared between commands with same OpCode.
+* _Node ID_: the ID of node, where client wants to destroy tag
+* _TagGroup ID_: the ID of tag group, where client wants to destroy tag.
+* _Tag ID_: the ID of the tag that will be destroyed.
+
 ## Tag Set Value ##
 
 There are several tag set value commands. Every command differs in data type and count of values.
 
 ### Uint8 ###
+
+When client wants to create tag containing _uint8_ (in C it is `uint8_t`), then there are four variant of this command. These variants differs in count of values. The number of values could be: 1, 2, 3, 4. In other words you can create: scalar, 2D vector, 3D vector or 4D vector (quaternion). Command have following structures:
+
+      0   1   2   3   4   5   6   7   8   9   10  11 
+    +---+---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |    Node ID    | Tg ID | TagID | V |
+    +---+---+---+---+---+---+---+---+---+---+---+---+
+
+      0   1   2   3   4   5   6   7   8   9   10  11  12
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |    Node ID    | Tg ID | TagID | V | V |
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+
+
+      0   1   2   3   4   5   6   7   8   9   10  11  12  13
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |    Node ID    | Tg ID | TagID | V | V | V |
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+
+      0   1   2   3   4   5   6   7   8   9   10  11  12  13  14
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |    Node ID    | Tg ID | TagID | V | V | V | V |
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+
+More detail description of structures:
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
@@ -96,6 +136,16 @@ There are several tag set value commands. Every command differs in data type and
     +---------------+
     | Value (uint8) | (73)
     +---------------+
+
+* _OpCode_: identifier of this command.
+* _Length_: minimal length of this command.
+* _Share_: the length of address in bytes that is shared between commands with same OpCode.
+* _Node ID_: the ID of node, where client/server wants to set value of tag.
+* _TagGroup ID_: the ID of tag group, where client/server wants to set value of tag.
+* _Tag ID_: the ID of the tag, where will be set/changed value.
+* _Value_: value(s) of tag. Command with _OpCode_ equal to 70 has only one value. Command with _OpCode_ equal to 71 has two values, etc.
+
+> **Note**: Commands for setting other data types are analogous. Thus there is only detail description of commands structures for following commands.
 
 ### Uint16 ###
 
