@@ -82,7 +82,7 @@ Items of command have following purpose:
 
 ## Tag Group Subscribe ##
 
-When client wants to subscribe to tag group, then it has to send following command to the Verse server. When client has at least read access right to node containing tag group, then Verse server will send to the client _Tag Create_ and _Tag Set_ commands corresponding to tags stored in the tag group. Client will also receive any change of tags until client is unsubscribed from the tag group or tag group/node is destroyed.
+When client wants to subscribe to tag group, then it has to send following command to the Verse server. When client has at least read access right to node containing tag group, then Verse server will send to the client [Tag Create](/verse/verse/wiki/Specification-of-Tag-Commands#tag-create) and [Tag Set](/verse/verse/wiki/Specification-of-Tag-Commands#tag-set-value) commands corresponding to tags stored in the tag group. Client will also receive any change of tags until client is unsubscribed from the tag group or tag group/node is destroyed.
 
       0   1   2   3   4   5   6   7   8   9   10  11  12  13  14  15  16
     +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
