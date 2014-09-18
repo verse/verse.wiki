@@ -82,6 +82,15 @@ Items of command have following purpose:
 
 ## Tag Group Subscribe ##
 
+When client wants to subscribe to tag group, then it has to send following command to the Verse server. When client has at least read access right to node containing tag group, then Verse server will send to the client _Tag Create_ and _Tag Set_ commands corresponding to tags stored in the tag group. Client will also receive any change of tags until client is unsubscribed from the tag group or tag group/node is destroyed.
+
+      0   1   2   3   4   5   6   7   8   9   10  11  12  13  14  15  16
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |    Node ID    | Tg ID |    Version    |     CRC32     |
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+
+More detail description of structure:
+
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
     +---------------+
@@ -100,7 +109,26 @@ Items of command have following purpose:
     |                             CRC32                             |
     +---------------+---------------+---------------+---------------+
 
+Items of command have following purpose:
+
+* _OpCode_: identifier of this command.
+* _Length_: minimal length of this command.
+* _Share_: the length of address in bytes that is shared between commands with same OpCode.
+* _Node ID_: the ID of node, where client wants to subscribe to tag group
+* _TagGroup ID_: the ID of tag group client wants to subscribe.
+* _Version_: Version of tag group (not supported yet and should be 0).
+* _CRC32_: CRC32 of tag group (not supported yet and should be 0).
+
 ## Tag Group Unsubscribe ##
+
+When client is not interested in tag group any more, then it has to send following command to the Verse server.
+
+      0   1   2   3   4   5   6   7   8   9   10  11  12  13  14  15  16
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |    Node ID    | Tg ID |    Version    |     CRC32     |
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+
+More detail description of structure:
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -119,3 +147,13 @@ Items of command have following purpose:
     +---------------+---------------+---------------+---------------+
     |                             CRC32                             |
     +---------------+---------------+---------------+---------------+
+
+Items of command have following purpose:
+
+* _OpCode_: identifier of this command.
+* _Length_: minimal length of this command.
+* _Share_: the length of address in bytes that is shared between commands with same OpCode.
+* _Node ID_: the ID of node, where client wants to unsubscribe from tag group
+* _TagGroup ID_: the ID of tag group client wants unsubscribe.
+* _Version_: Version of tag group (not supported yet and should be 0).
+* _CRC32_: CRC32 of tag group (not supported yet and should be 0).
