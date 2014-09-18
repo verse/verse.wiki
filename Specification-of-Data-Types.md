@@ -1,19 +1,15 @@
 # Data types #
 
-Several data types are used in this proposal of new specification. [C variable types](http://en.wikipedia.org/wiki/C_variable_types_and_declarations) are used for description of data types:
+Several data types are used in this proposal of new specification. [C variable types](http://en.wikipedia.org/wiki/C_variable_types_and_declarations) are used for description of data types. Each data type has identifier, name and C equivalent.
 
-* *int8*: signed char
-* *uint8*: unsigned char
-* *int16*: signed short
-* *uint16*: unsigned short
-* *int32*: signed int
-* *uint32*: unsigned int
-* *int64*: signed long int
-* *uint64*: unsigned long int
-* *real16*: [half float](http://en.wikipedia.org/wiki/Half_precision_floating-point_format)
-* *real32*: float
-* *real64*: double
-* *string8*: unsigned char, array of chars without terminating char '\0'
+* `1`, *uint8*: unsigned char
+* `2`, *uint16*: unsigned short
+* `3`, *uint32*: unsigned int
+* `4`, *uint64*: unsigned long int
+* `5`, *real16*: [half float](http://en.wikipedia.org/wiki/Half_precision_floating-point_format)
+* `6`, *real32*: float
+* `7`, *real64*: double
+* `8`, *string8*: unsigned char, array of chars without terminating char '\0'
 
 ## Strings ##
 
