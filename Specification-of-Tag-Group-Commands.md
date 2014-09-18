@@ -43,7 +43,7 @@ Items of command have following purpose:
 * _Share_: the length of address in bytes that is shared between commands with same OpCode.
 * _Node ID_: the ID of node, where was created new tag group
 * _TagGroup ID_: the ID of new tag group (it is unique inside of node). When client sends this command, then this value has to be -1 (0xFFFF).
-* _Custom Type_: user defined type of this node.
+* _Custom Type_: user defined type of this tag group.
 
 ## Tag Group Destroy ##
 
