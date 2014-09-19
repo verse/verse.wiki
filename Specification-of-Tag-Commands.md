@@ -89,7 +89,7 @@ There are several tag set value commands. Every command differs in data type and
 
 ### Uint8 ###
 
-When client wants to create tag containing _uint8_ (in C it is `uint8_t`), then there are four variant of this command. These variants differs in count of values. The number of values could be: 1, 2, 3, 4. In other words you can create: scalar, 2D vector, 3D vector or 4D vector (quaternion). Command have following structures:
+When client wants to set value of tag containing _uint8_ (in C it is `uint8_t`), then there are four variant of this command. These variants differs in count of values. A number of values could be: 1, 2, 3, 4. In other words you can set: scalar, 2D vector, 3D vector or 4D vector (quaternion). Command have following structures:
 
       0   1   2   3   4   5   6   7   8   9   10  11 
     +---+---+---+---+---+---+---+---+---+---+---+---+
