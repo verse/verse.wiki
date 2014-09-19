@@ -102,6 +102,15 @@ Items of command have following purpose:
 
 ## Layer Subscribe ##
 
+When client wants to subscribe to layer, then it has to send following command to the Verse server. When client has at least read access right to node containing layer, then Verse server will send to the client set of Layer Set commands that are described later on this page. The command has following structure:
+
+      0   1   2   3   4   5   6   7   8   9   10  11  12  13  14  15  16
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |    Node ID    | LayID |    Version    |     CRC32     |
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+
+More detail description of structure:
+
     +---------------+
     |   OpCode=130  |
     +---------------+
@@ -118,7 +127,24 @@ Items of command have following purpose:
     |                             CRC32                             |
     +---------------+---------------+---------------+---------------+
 
+* _OpCode_: identifier of this command.
+* _Length_: minimal length of this command.
+* _Share_: the length of address in bytes that is shared between commands with same OpCode.
+* _Node ID_: the ID of node, where client wants to subscribe to the layer
+* _Layer ID_: the ID of subscribed layer.
+* _Version_: Version of layer (not supported yet and should be 0).
+* _CRC32_: CRC32 of layer (not supported yet and should be 0).
+
 ## Layer Unsubscribe ##
+
+When client does not want to receive changes of layer anymore, then it has to send layer unsubscribe command:
+
+      0   1   2   3   4   5   6   7   8   9   10  11  12  13  14  15  16
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |    Node ID    | LayID |    Version    |     CRC32     |
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+
+More detail description of structure:
 
     +---------------+
     |   OpCode=131  |
@@ -136,12 +162,29 @@ Items of command have following purpose:
     |                             CRC32                             |
     +---------------+---------------+---------------+---------------+
 
+* _OpCode_: identifier of this command.
+* _Length_: minimal length of this command.
+* _Share_: the length of address in bytes that is shared between commands with same OpCode.
+* _Node ID_: the ID of node, where client wants to unsibscribe from layer
+* _Layer ID_: the ID of unsubscribing layer.
+* _Version_: Version of layer (not supported yet and should be 0).
+* _CRC32_: CRC32 of layer (not supported yet and should be 0).
+
 ## Layer Unset Data ##
+
+When client send following command, then one item of layer will be destroyed and it will have default or unset value. Implementation details are at developers. When item is destroyed, then rest of layer is unchanged, but when layer has at least one child layer, then all items with same item ID are considered as destroyed in all child layers. This command can send Verse server too, when item is destroyed at server. Command has following structure:
+
+      0   1   2   3   4   5   6   7   8   9   10  11  12
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |    Node ID    | LayID |    Item ID    |
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+
+
+More detail description of structure:
 
     +---------------+
     |   OpCode=132  |
     +---------------+
-    |   Length=17   |
+    |   Length=13   |
     +---------------+
     |  Share=0/4/6  |
     +---------------+---------------+---------------+---------------+
@@ -152,9 +195,58 @@ Items of command have following purpose:
     |                           Item ID                             |
     +---------------+---------------+---------------+---------------+
 
+* _OpCode_: identifier of this command.
+* _Length_: minimal length of this command.
+* _Share_: the length of address in bytes that is shared between commands with same OpCode.
+* _Node ID_: the ID of node, where client wants to destroy item.
+* _Layer ID_: the ID of layer, where client wants to destroy item.
+* _Item ID_: the ID of item that client wants to destroy.
+
 ## Layer Set Data ##
 
+There are several layer set value commands. Every command differs in data type and count of values stored in one item of layer. The same command for creating new item of layer is also used for changing value of item.
+
 ### Uint8 ###
+
+      0   1   2   3   4   5   6   7   8   9   10  11  12  13
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |    Node ID    | LayID |    Item ID    | V |
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+
+      0   1   2   3   4   5   6   7   8   9   10  11  12  13  14
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |    Node ID    | LayID |    Item ID    | V | V |
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+
+      0   1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |    Node ID    | LayID |    Item ID    | V | V | V |
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+
+      0   1   2   3   4   5   6   7   8   9   10  11  12  13  14  15  16
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |    Node ID    | LayID |    Item ID    | V | V | V | V |
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+
+
+      0   1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |    Node ID    | LayID |   Item ID=5   | V | V | V |
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |    Node ID    | LayID |   Item ID=6   | V | V | V |
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+    
+      0   1   2   3   4   5   6   7   8   9   10  11  12  13  14  15  16  17  18
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |    Node ID    | LayID |   Item ID=5   | V | V | V | V | V | V |
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+     \                                                  /
+      +-----------------------+------------------------+
+                              |
+                         shared address
+
+More detail description of structure:
 
     +---------------+
     |   OpCode=133  | (134,135,136)
