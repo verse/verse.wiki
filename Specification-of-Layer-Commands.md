@@ -1,6 +1,39 @@
 # Layer Commands #
 
+## Introduction to Layers ##
+
+Layers are used for array or hash table like data structures. All items in one layer have to have same type. It is allowed to have in layers all verse [data types](/verse/verse/wiki/Specification-of-Data-Types) except string8. When client subscribes to layer, then Verse server starts to send to client all items from the layer and all further changes from this layer.
+
+Two layers can have parent-child relation between each other. It is useful, when you share 3D geometry with other properties (e.g.: color of vertices). Imagine that we have parent layer with position of vertices and child layer with colors:
+
+                        0   1   2   3   4   5   6
+                      +---+---+---+   +---+---+---+
+                      |   |   |   |   |   |   |   | x
+    Parent            +---+---+---+   +---+---+---+
+    layer vertex pos: |   |   |   |   |   |   |   | y
+      |               +---+---+---+   +---+---+---+
+      |               |   |   |   |   |   |   |   | z
+      |               +---+---+---+   +---+---+---+
+      |               +---+   +---+       +---+---+
+      V               |   |   |   |       |   |   | r
+    Child             +---+   +---+       +---+---+
+    layer vertex col: |   |   |   |       |   |   | g
+                      +---+   +---+       +---+---+
+                      |   |   |   |       |   |   | b
+                      +---+   +---+       +---+---+
+
+Previous ascii art image shows that layer can include holes, because some vertex was for instance deleted or it was not created yet. Child layer need not to have same number of items as parent layer. Unset items have some default valued specified in application. When item is destroyed in parent layer, then all items with same item ID are considered as destroyed in all child layers.
+
 ## Layer Create ##
+
+This command is sent by Verse server to client, when client subscribed to node containing layer. This command can be also sent from client to Verse server, when client wants to create new empty layer. The command has following structure:
+
+      0   1   2   3   4   5   6   7   8   9   10  11  12  13  14
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+    | O | L | S |    Node ID    | PL ID | LayID | D | C |   CT  |
+    +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+
+More detail description of structure:
 
      0                   1         1         2     2             3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
@@ -24,7 +57,28 @@
     |         Custom Type           |
     +---------------+---------------+
 
+Items of command have following purpose:
+
+* _OpCode_: identifier of this command.
+* _Length_: minimal length of this command.
+* _Share_: the length of address in bytes that is shared between commands with same OpCode.
+* _Node ID_: the ID of node, where client wants to create new layer
+* _Parent Layer ID_: the ID of parent layer.
+* _Layer ID_: the ID of new layer (it is unique inside node). When client sends this command, then this value has to be -1 (0xFFFF).
+* _Data Type_: data type of all items in new layer as it is described in [Data Types](/verse/verse/wiki/Specification-of-Data-Types). Note: string8 can't be item of layer.
+* _Count_: count of values stored in one item of layer. It could be: 1, 2, 3, 4.
+* _Custom Type_: user defined type of this layer.
+
 ## Layer Destroy ##
+
+This command can be sent by client, when client wants to destroy some layer and it has write asses to the node containing this layer. This command is also sent by server, when some layer is destroyed. When parent layer is destroyed, then Verse server will destroy all child layers too and clients will receive corresponding commands about this destroying. The command has following structure:
+
+      0   1   2   3   4   5   6   7   8
+    +---+---+---+---+---+---+---+---+---+
+    | O | L | S |    Node ID    | TayID |
+    +---+---+---+---+---+---+---+---+---+
+
+More detail description of structure:
 
     +---------------+
     |   OpCode=129  |
@@ -37,6 +91,14 @@
     +---------------+---------------+---------------+---------------+
     |           Layer ID            |
     +---------------+---------------+
+
+Items of command have following purpose:
+
+* _OpCode_: identifier of this command.
+* _Length_: minimal length of this command.
+* _Share_: the length of address in bytes that is shared between commands with same OpCode.
+* _Node ID_: the ID of node, where client wants to destroy layer
+* _Layer ID_: the ID of destroyed layer.
 
 ## Layer Subscribe ##
 
