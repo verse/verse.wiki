@@ -4,7 +4,7 @@ Verse server uses tags for storing simple scalar and vector values. Maximal leng
 
 ## Tag Create ##
 
-This command is sent by Verse server to client, when client subscribed to tag group. This client can be also sent from client to Verse server, when client wants to create new tag. The command has following structure:
+This command is sent by Verse server to client, when client subscribed to tag group. This command can be also sent from client to Verse server, when client wants to create new tag. The command has following structure:
 
       0   1   2   3   4   5   6   7   8   9   10  11  12  13  14
     +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
