@@ -1,4 +1,4 @@
-This tutorial describes implementation of Verse client in C language using [C API](C-API).
+This tutorial describes implementation of Verse client in C language using [C API](C-API). Complete code created in this tutorial can be downloaded from [this reposotory](https://github.com/jirihnidek/tutorial-c-verse-client-simple).
 
 The simplest Verse client could look lite this and we will name it *verse_client.c*:
 
