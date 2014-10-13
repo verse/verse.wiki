@@ -15,7 +15,10 @@ int main(void)
     int error_num;
 
     /* Send connect request to the server */
-    error_num = vrs_send_connect_request("localhost", "12345", 0, &my_session_id);
+    error_num = vrs_send_connect_request("localhost",
+        "12345",
+        0,
+        &my_session_id);
 
     return EXIT_SUCCESS;
 }
@@ -61,12 +64,18 @@ int main(void)
     int error_num;
 
     /* Register basic callback functions */
-    vrs_register_receive_user_authenticate(cb_receive_user_authenticate);
-    vrs_register_receive_connect_accept(cb_receive_connect_accept);
-    vrs_register_receive_connect_terminate(cb_receive_connect_terminate);
+    vrs_register_receive_user_authenticate(
+        cb_receive_user_authenticate);
+    vrs_register_receive_connect_accept(
+        cb_receive_connect_accept);
+    vrs_register_receive_connect_terminate(
+        cb_receive_connect_terminate);
 
     /* Send connect request to the server */
-    error_num = vrs_send_connect_request("localhost", "12345", 0, &my_session_id);
+    error_num = vrs_send_connect_request("localhost",
+        "12345",
+        0,
+        &my_session_id);
 }
 ```
 
@@ -76,7 +85,10 @@ The last thing we have to do is to periodically call function `vrs_callback_upda
 
 ```c
     /* Send connect request to the server */
-    error_num = vrs_send_connect_request("localhost", "12345", 0, &my_session_id);
+    error_num = vrs_send_connect_request("localhost",
+        "12345",
+        0,
+        &my_session_id);
 
     if(error_num == VRS_SUCCESS) {
         /* Never ending loop */
@@ -87,9 +99,7 @@ The last thing we have to do is to periodically call function `vrs_callback_upda
     }
 ```
 
-TODO.
-
-Complete Verse client could like this:
+Complete Verse client could look like this:
 
 ```c
 #include <verse.h>
@@ -113,11 +123,15 @@ void cb_receive_user_authenticate(const uint8_t session_id,
         scanf("%s", name);
         vrs_send_user_authenticate(session_id, name, 0, NULL);
     } else {
-        /* We assume that VRS_UA_METHOD_PASSWORD is in methods array */
+        /* We assume that VRS_UA_METHOD_PASSWORD is included
+         * in array of methods */
         strcpy(name, username);
         /* Get password from user */
         password = getpass("Password: ");
-        vrs_send_user_authenticate(session_id, name, VRS_UA_METHOD_PASSWORD, password);
+        vrs_send_user_authenticate(session_id,
+            name,
+            VRS_UA_METHOD_PASSWORD,
+            password);
     }
 }
 
@@ -127,7 +141,8 @@ void cb_receive_connect_accept(const uint8_t session_id,
         const uint32_t avatar_id)
 {
     /* When we are connected, then terminate connection. */
-    printf("Connection to Verse server established. Terminating this connection.\n");
+    printf("Connection to Verse server established.\n");
+    printf("Terminating this connection ...\n");
     vrs_send_connect_terminate(my_session_id);
 }
 
@@ -145,12 +160,18 @@ int main(void)
     int error_num;
 
     /* Register basic callback functions */
-    vrs_register_receive_user_authenticate(cb_receive_user_authenticate);
-    vrs_register_receive_connect_accept(cb_receive_connect_accept);
-    vrs_register_receive_connect_terminate(cb_receive_connect_terminate);
+    vrs_register_receive_user_authenticate(
+        cb_receive_user_authenticate);
+    vrs_register_receive_connect_accept(
+        cb_receive_connect_accept);
+    vrs_register_receive_connect_terminate(
+        cb_receive_connect_terminate);
 
     /* Send connect request to the server */
-    error_num = vrs_send_connect_request("localhost", "12345", 0, &my_session_id);
+    error_num = vrs_send_connect_request("localhost",
+        "12345",
+        0,
+        &my_session_id);
     if(error_num != VRS_SUCCESS) {
         printf("ERROR: %s\n", vrs_strerror(error_num));
         return EXIT_FAILURE;
