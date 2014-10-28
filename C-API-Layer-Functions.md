@@ -18,16 +18,19 @@ The argument _parent_layer_id_ is the id of layer that can drive values in new l
 
 Layer could be following _data_type_:
 * uint8_t
-* uint16_t, binary16
-* uint32_t, binary32
-* uint64_t, binary64
+* uint16_t
+* uint32_t
+* uint64_t
+* float
+* double
 
 Layers are unnamed too and the _custom_type_ has same meaning as _custom_type_ of nodes, tag groups and tags. The _custom_type_ has to be unique inside one node and developer can define several types of layer (e.g. #define VERTEX_COORDS_LAYER 1)
 
 Previous function has corresponding registration of callback function:
 
 ```c
- void vrs_register_receive_layer_create(void (*func)(const uint8_t session_id,
+ void vrs_register_receive_layer_create(
+      void (*func)(const uint8_t session_id,
       const uint32_t node_id,
       const uint16_t parent_layer_id,
       const uint16_t layer_id,
@@ -41,7 +44,8 @@ Previous function has corresponding registration of callback function:
 When client wants to destroy layer and all its data, then following function has to be called:
 
 ```c
- int32_t vrs_send_layer_destroy(const uint8_t session_id,
+ int32_t vrs_send_layer_destroy(
+      const uint8_t session_id,
       const uint8_t prio,
       const uint32_t node_id,
       const uint16_t layer_id)
@@ -50,7 +54,8 @@ When client wants to destroy layer and all its data, then following function has
 Previous function has corresponding registration of callback function:
 
 ```c
- void vrs_register_receive_layer_destroy(void (*func)(const uint8_t session_id,
+ void vrs_register_receive_layer_destroy(
+      void (*func)(const uint8_t session_id,
       const uint32_t node_id,
       const uint16_t layer_id))
 ```
@@ -60,7 +65,8 @@ Previous function has corresponding registration of callback function:
 When client wants to subscribe to changes of data in layer, then it has to call fallowing function:
 
 ```c
- int32_t vrs_send_layer_subscribe(const uint8_t session_id,
+ int32_t vrs_send_layer_subscribe(
+      const uint8_t session_id,
       const uint8_t prio,
       const uint32_t node_id,
       const uint16_t layer_id,
@@ -70,7 +76,8 @@ When client wants to subscribe to changes of data in layer, then it has to call 
 Previous function has corresponding registration of callback function:
 
 ```c
- void vrs_register_receive_layer_subscribe(void (*func)(const uint8_t session_id,
+ void vrs_register_receive_layer_subscribe(
+      void (*func)(const uint8_t session_id,
       const uint32_t node_id,
       const uint16_t layer_id,
       const uint32_t version,
@@ -80,7 +87,8 @@ Previous function has corresponding registration of callback function:
 When client doesn't want to receive changes from layer anymore, then it has to call following function:
 
 ```c
- int32_t vrs_send_layer_unsubscribe(const uint8_t session_id,
+ int32_t vrs_send_layer_unsubscribe(
+      const uint8_t session_id,
       const uint8_t prio,
       const uint32_t node_id,
       const uint16_t layer_id,
@@ -90,7 +98,8 @@ When client doesn't want to receive changes from layer anymore, then it has to c
 Previous function has corresponding registration of callback function:
 
 ```c
- void vrs_register_receive_layer_unsubscribe(void (*func)(const uint8_t session_id,
+ void vrs_register_receive_layer_unsubscribe(
+      void (*func)(const uint8_t session_id,
       const uint32_t node_id,
       const uint16_t layer_id,
       const uint32_t version,
@@ -102,7 +111,8 @@ Previous function has corresponding registration of callback function:
 When Verse client wants to set (create or change existing) value, then it has to call following function.
 
 ```c
- int32_t vrs_send_layer_set_value(const uint8_t session_id,
+ int32_t vrs_send_layer_set_value(
+      const uint8_t session_id,
       const uint8_t prio,
       const uint32_t node_id,
       const uint16_t layer_id,
@@ -115,7 +125,8 @@ When Verse client wants to set (create or change existing) value, then it has to
 Previous function has corresponding registration of callback function:
 
 ```c
- void vrs_register_receive_layer_set_value(void (*func)(const uint8_t session_id,
+ void vrs_register_receive_layer_set_value(
+      void (*func)(const uint8_t session_id,
       const uint32_t node_id,
       const uint16_t layer_id,
       const uint32_t item_id,
@@ -129,7 +140,8 @@ Previous function has corresponding registration of callback function:
 When client wants to unset (destroy) one value in layer, then it has to call following function. Keep in mind, that values in child layers will be considered as unset (destroyed) too.
 
 ```c
- int32_t vrs_send_layer_unset_value(const uint8_t session_id,
+ int32_t vrs_send_layer_unset_value(
+      const uint8_t session_id,
       const uint8_t prio,
       const uint32_t node_id,
       const uint16_t layer_id,
@@ -139,7 +151,8 @@ When client wants to unset (destroy) one value in layer, then it has to call fol
 Previous function has corresponding registration of callback function:
 
 ```c
- void vrs_register_receive_layer_unset_value(void (*func)(const uint8_t session_id,
+ void vrs_register_receive_layer_unset_value(
+      void (*func)(const uint8_t session_id,
       const uint32_t node_id,
       const uint16_t layer_id,
       const uint32_t item_id));
