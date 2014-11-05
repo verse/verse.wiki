@@ -135,8 +135,6 @@ Previous function has corresponding registration of callback function:
       const void *value));
 ```
 
-> Note: Previous function will be considered as obsolete soon, because these functions are not effective. Real applications sends lot of commands _layer set value_ with same **node_id**, **layer_id**, **type** and **count**. Thus it is necessary to call previous functions several times with same values, when one UDP packet or TCP message is received. It would be better to modify previous functions and pass many values with item IDs into one function call.
-
 ## Unset Data in Layer
 
 When client wants to unset (destroy) one value in layer, then it has to call following function. Keep in mind, that values in child layers will be considered as unset (destroyed) too.
@@ -158,4 +156,27 @@ Previous function has corresponding registration of callback function:
       const uint32_t node_id,
       const uint16_t layer_id,
       const uint32_t item_id));
+```
+
+> Note: Previous functions (set_value and unset_value) will be considered as obsolete in the future, because these functions are not effective. Real applications sends lot of commands _layer set value_ with same **node_id**, **layer_id**, **type** and **count**. Thus it is necessary to call previous functions several times with same values, when one UDP packet or TCP message is received. It would be better to modify previous functions and pass many values with item IDs into one function call.
+
+Proposed variants of functions intended for setting and unsetting values:
+
+```c
+ void vrs_register_receive_layer_set_values(
+      void (*func)(const uint8_t session_id,
+      const uint32_t node_id,
+      const uint16_t layer_id,
+      const uint8_t item_type,
+      const void **values));
+```
+
+The argument `**values` would contain array of pointers at item_id and value(s) of item.
+
+```c
+ void vrs_register_receive_layer_unset_values(
+      void (*func)(const uint8_t session_id,
+      const uint32_t node_id,
+      const uint16_t layer_id,
+      const uint32_t *item_ids));
 ```
