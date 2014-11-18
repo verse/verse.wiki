@@ -8,7 +8,7 @@ All Verse entities like node, tag groups, tags and layers will be stored in coll
 
 ```json
 {
-  "_id": ObjectId("534833910feb4b0700000001"),
+  "_id": "ObjectId(534833910feb4b0700000001)",
   "node_id": 67373,
   "custom_type": 54784,
   "versions": [],
@@ -16,7 +16,7 @@ All Verse entities like node, tag groups, tags and layers will be stored in coll
   "layers": []
 },
 {
-  "_id": ObjectId("534833910feb4b07000000543"),
+  "_id": "ObjectId(534833910feb4b07000000543)",
   "node_id": 67374,
   "custom_type": 54785,
   "versions": [],
@@ -33,7 +33,7 @@ Following structures are designed with [versioning](Specification-of-Versioning)
 
 ```json
 {
-  "_id": ObjectId("534833910feb4b07000000543"),
+  "_id": "ObjectId(534833910feb4b07000000543)",
   "entity_id": 54273,
   "current_version": 5,
   "versions": {
@@ -44,7 +44,7 @@ Following structures are designed with [versioning](Specification-of-Versioning)
         "data": "Saving this version of data was requested by some client ..."
       },
     }
-  ]
+  }
 }
 ```
 
@@ -56,7 +56,7 @@ Own node data will be stored in following structure:
 
 ```json
 {
-  "_id": ObjectId("534833910feb4b07000000543"),
+  "_id": "ObjectId(534833910feb4b07000000543)",
   "node_id": 65545,
   "current_version": 6,
   "owner_id": 1001,
@@ -74,8 +74,8 @@ Own node data will be stored in following structure:
         }
       ],
       "child_node_ids": [547514, 547515, 547516],
-      "tag_groups": [ObjectId("534833910feb4b07000000621")],
-      "layers": [ObjectId("534833910feb4b07000001111")]
+      "tag_groups": ["ObjectId(534833910feb4b07000000621)"],
+      "layers": ["ObjectId(534833910feb4b07000001111)"]
     }
   }
 }
@@ -87,7 +87,7 @@ Tag groups and tags will be stored in following structure:
 
 ```json
 {
-  "_id": ObjectId("534833910feb4b07000000621"),
+  "_id": "ObjectId(534833910feb4b07000000621)",
   "taggroup_id": 65540,
   "current_version": 0,
   "custom_type": 46972,
@@ -119,7 +119,7 @@ Layers and items of layers could be stored in following structure:
 
 ```json
 {
-  "_id": ObjectId("534833910feb4b07000001111"),
+  "_id": "ObjectId(534833910feb4b07000001111)",
   "layer_id": 2,
   "parent_layer_id": 0,
   "data_type": "Float32",
@@ -177,7 +177,7 @@ Simple example of complete configuration could look like this:
 
 ```json
 {
-  "_id":
+  "_id": "ObjectId(534833910feb4b07000001111)",
   "tg_id": 0,
   "versions": [
     {
