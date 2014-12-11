@@ -22,8 +22,8 @@ The specification of Verse protocol is split into several parts
 
 Proposal of WebSocket and TCP variant
 
-* [TCP Variant](TCP-Variant) **(WIP)**
-* [Websocket Variant](WebSocket-Variant) **(WIP)**
+* [TCP Variant](TCP-Variant)
+* [Websocket Variant](WebSocket-Variant)
 
 Following sections contains specification of commands
 
