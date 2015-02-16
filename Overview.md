@@ -24,6 +24,20 @@ Verse also has strong user authentications, a permission system, TLS secured con
 
 #Verse Fundamentals
 
+#Custom_type
+
+Every picce of data in verse has a custom_type integer assigned to it. This let's all the client libraries know what type of data a given node/tag/layer/etc is.
+
+Imagine that you want to save a JPEG file to a verse tree. You know that everyone is using "444" as the custom_type for JPEG files. So you create a class that converts a Python Image Libary image into a JPEG formatted in a way that verse understands, starting with the C variable types and building more complex. You know that the custom_type is "444" so the last thing your class does is save your data into a verse node with the id "444".
+
+Your friend is writing a javascript app that looks at all the JPEGS that get attached to a verse node. He subscribes to the node, and whenever it gets updated the verse server alerts him. He checks the node's custom_type to see if it's "444" (JPEG). If it is, he subscribes to that too.
+
+When she subscribes to the JPEG, his client library looks at the custom_type and realizes it's a JPEG. It wraps the data in an instance of her JPEG object, so that she doesn't have to deal with the JPEG as if it's just a collection of compressed pixel data. This also serves to set up callbacks, so he can run code whenever that instance if the JPEG is modified. These callbacks are where most of the real time capabilites of verse come from.
+
+But every piece of data has a custom_type, not just high level stuff like JPEG. Maybe the JPEG has a name, so the JPEG contains a sub node, with the custom_type "33" meaning "filename". Maybe is has exif data, so it contains a node with the custom_type "678", meaning "EXIF data", and that Exif data has a Camera manufacturer (with a custom_type "22" meaning "string") and a timestamp (with a custom_type "44" meaning "time since unix epoch"). Of course it also includes an array of compressed pixel data (with the custom_type "445" meaning "JPEG-compressed" or maybe "446" meaning "JPEG-Progressive-compressed"), or any other data.
+
+Of course that's just one way to use the custom_types system. Used properly, it's like you're seamlessly storing an instance of an object in the verse server.
+
 ##Tag
 
 A tag is your fundamental data type in verse. Each tag is essentially a "value". For the sake of network performance, you're limited to making values one of several C variable types defined in the [Data Type Specification](https://github.com/verse/verse/wiki/Specification-of-Data-Types)
