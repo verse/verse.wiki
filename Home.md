@@ -8,7 +8,7 @@ These wiki pages contains information about API for supported languages, proposa
 
 ## Tutorials ##
 * [C Simple Verse Client](wiki/Tutorial-Simple-C-Verse-Client)
-* [Python Verse Client](wiki/Tutorial-Python-Client)
+* [Python Verse Client](wiki/Tutorial-Python-Client) (todo)
 
 ## Specification ##
 * [Specification of Verse protocol](wiki/Specification)
