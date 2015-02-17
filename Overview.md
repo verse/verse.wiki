@@ -1,18 +1,18 @@
 #What is verse?
 
-Verse is a protocol for keeping the state of different programs in sync. Similar to how google docs allows multiple users to edit the same document at the same time. Only verse isn't limited to just the web. Client libraries lets your C/C++, Python, and JavaSript programs talk to a verse server and share data with eachother. Write your fast simulation code in C++ and display the results in an interactive web app!
+Verse is a protocol for keeping the state of different programs in sync. Similar to how google docs allows multiple users to edit the same document at the same time. Only verse isn't limited to just the web. Client libraries let your C/C++, Python, and JavaSript programs talk to a verse server and share data with eachother. Write your fast simulation code in C++ and display the results in an interactive web app!
 
 Verse was originally created to allow you to edit 3D data with multiple different tools at the same time. This allows for faster creation of task specific programs, without having to recreate the entire 3D editing toolchain every time. Integrate your experemental animation program with your existing geometry editor, or use your favorite art program to edit textures and see the changes on your model in real time.
 
 ![](http://www.quelsolaar.com/verse/loq_and_blender.gif)
 
-Modern verse is pretty different from the original conception as a 3D data interchange format. In the original verse you had geometry "primtitives" and other relativly high level data representations, as opposed to current verse's more generic C variable types as primitives. This, allong with other protocol changes, has broken compatibility with both the original verse protocol and the European Commission's [uni-verse](https://web.archive.org/web/20110718202523/http://www.uni-verse.org/) protocol. Technically this is the verse2 protocol, but since both the original verse and uni-verse are no longer maintained and are losing their web service, we feel confident in taking up the mantle.
+Modern verse is pretty different from the original conception as a 3D data interchange format. In the original verse you had geometry "primtitives" and other relativly high level data representations, as opposed to current verse's more generic C variable types as primitives. This, allong with other protocol changes, has broken compatibility with both the original verse protocol and the European Commission's [uni-verse](https://web.archive.org/web/20110718202523/http://www.uni-verse.org/) protocol. Technically this is the verse2 protocol, but since both the original verse and uni-verse are no longer maintained and are losing their web services, we feel confident in taking up the mantle.
 
 New verse is faster then ever, and a simiplified datamodel allows you to store and synchronize any type of data you want instead of just data types that verse explicitly supports.
 
 #How does verse work?
 
-Verse stores data in a tree data structure, like a file system or the HTML in your web browser. A subscription system makes sure that you only use network resources for data you actually want, helping you keep your bandwidth usage low. Data prioritization makes sure that the data that's important to you arrives quickly, but still allows you to synchronize staggering ammounts of data (eventually).
+Verse stores data in a tree data structure, like a file system or the HTML in your web browser. A subscription system makes sure that you only use network resources for data you actually want, helping you keep your bandwidth utilization low. Data prioritization makes sure that the data that's important to you arrives quickly, but still allows you to synchronize staggering ammounts of data (eventually).
 
 The verse server keeps track of your various subscriptions and priorities, making sure you get the right data as fast as possible.
 
@@ -30,7 +30,7 @@ Every picce of data in verse has a custom_type integer assigned to it. This let'
 
 Imagine that you want to save a JPEG file to a verse tree. You know that everyone is using "444" as the custom_type for JPEG files. So you create a class that converts a Python Image Libary image into a JPEG formatted in a way that verse understands, starting with the C variable types and building more complex. You know that the custom_type is "444" so the last thing your class does is save your data into a verse node with the id "444".
 
-Your friend is writing a javascript app that looks at all the JPEGS that get attached to a verse node. She subscribes to the node, and whenever it gets updated the verse server alerts him. She checks the node's custom_type to see if it's "444" (JPEG). If it is, he subscribes to that too.
+Your friend is writing a javascript app that looks at all the JPEGS that get attached to a verse node. She subscribes to the node, and whenever it gets updated the verse server alerts her. She checks the node's custom_type to see if it's "444" (JPEG). If it is, she subscribes to that too.
 
 When she subscribes to the JPEG, his client library looks at the custom_type and realizes it's a JPEG. It wraps the data in an instance of her JPEG object/instance, so that she doesn't have to deal with the JPEG as if it's just a collection of compressed pixel data. This also serves to set up callbacks, so she can run code whenever that instance if the JPEG object is modified. These callbacks are where most of the real time capabilites of verse come from.
 
@@ -43,6 +43,10 @@ Of course that's just one way to use the custom_types system. Used properly, it'
 A tag is your fundamental data type in verse. Each tag is essentially a "value". For the sake of network performance, you're limited to making values one of several C variable types defined in the [Data Type Specification](https://github.com/verse/verse/wiki/Specification-of-Data-Types)
 
 A tag is a "leaf node". You can't attach anything to a tag. Tags are attached-to/contained-in nodes.
+
+##Tag group
+
+A tag groups lets you bundle a bunch of together. It's often used to encapsulate a bunch of data along with specific metadata. It's useful when you want a verse level "instance", an object that is mostly the same as another object (for example, a copy of a 3D file), but with custom attributes (for example, size and position). Your base 3D file could be part of more then one tag group, showing it from multiple angles or just showing multiple copies of the same data in different places.
 
 ##Node
 
