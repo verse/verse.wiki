@@ -30,7 +30,7 @@ Every picce of data in verse has a custom_type integer assigned to it. This let'
 
 Imagine that you want to save a JPEG file to a verse tree. You know that everyone is using "444" as the custom_type for JPEG files. So you create a class that converts a Python Image Libary image into a JPEG formatted in a way that verse understands, starting with the C variable types and building more complex. You know that the custom_type is "444" so the last thing your class does is save your data into a verse node with the id "444".
 
-Your friend is writing a javascript app that looks at all the JPEGS that get attached to a verse node. He subscribes to the node, and whenever it gets updated the verse server alerts him. He checks the node's custom_type to see if it's "444" (JPEG). If it is, he subscribes to that too.
+Your friend is writing a javascript app that looks at all the JPEGS that get attached to a verse node. She subscribes to the node, and whenever it gets updated the verse server alerts him. She checks the node's custom_type to see if it's "444" (JPEG). If it is, he subscribes to that too.
 
 When she subscribes to the JPEG, his client library looks at the custom_type and realizes it's a JPEG. It wraps the data in an instance of her JPEG object/instance, so that she doesn't have to deal with the JPEG as if it's just a collection of compressed pixel data. This also serves to set up callbacks, so she can run code whenever that instance if the JPEG object is modified. These callbacks are where most of the real time capabilites of verse come from.
 
