@@ -48,6 +48,8 @@ A tag is a "leaf node". You can't attach anything to a tag. Tags are attached-to
 
 A tag groups lets you bundle a bunch of together. It's often used to encapsulate a bunch of data along with specific metadata. It's useful when you want a verse level "instance", an object that is mostly the same as another object (for example, a copy of a 3D file), but with custom attributes (for example, size and position). Your base 3D file could be part of more then one tag group, showing it from multiple angles or just showing multiple copies of the same data in different places.
 
+This is more efficient then just creating a new node that points to a node or group of tags, because verse can manage subscriptions automatically.
+
 ##Node
 
 A verse node is a container, containing any number of tags and other nodes.
