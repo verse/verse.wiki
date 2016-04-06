@@ -1,7 +1,7 @@
 Verse server can be build simply using following commands:
 
 ```bash
-mkdir buiild
+mkdir build
 cd build
 cmake ../
 make
