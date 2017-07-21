@@ -30,7 +30,7 @@ It is also useful to know the maximal size of socket buffer for outgoing data:
 int tcp_socket_fd;
 int buffer_size, int_size;
 int_size = sizeof(int_size);
-getsockopt(tcp_socket_fd, SOL_SOCKET, SO_RCVBUF, (void *)&buffer_size, &int_size);
+getsockopt(tcp_socket_fd, SOL_SOCKET, SO_SNDBUF, (void *)&buffer_size, &int_size);
 ```
 
 When congestion is detected, then passing more data to TCP stack is useless. Passing data to TCP stack will be delayed until congestion pass (the `queue_size` is decreased under limit). Thus obsolete data could be filtered out using queue in application layer (Command queue).
